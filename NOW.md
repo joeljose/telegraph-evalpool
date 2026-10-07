@@ -29,7 +29,7 @@ None has a champion as of 2026-10-07. Re-check before building: unclaimed intent
 
 ## Next steps
 
-1. Bring a gate emulator into `tools/gate/` (touchstone `tsc`, MIT, Go with wazero) and build the default scorer, so we can run the full gate locally inside Docker.
+1. Done 2026-10-07: gate emulator in `tools/gate/` and the default scorer builds in Docker. First run in `tools/gate/README.md`.
 2. Collect real rows (question, ground truth, converted answer) per target intent from the public API into fixtures.
 3. Build the first module for the top intent. Measure self-match, margin, spread and Spearman against the default scorer locally.
 4. Register on testnet only after the user says go. Registration is public and spends testnet gas.
