@@ -1,0 +1,62 @@
+# Cloned repos
+
+Shallow clones read on 2026-10-07, kept locally in `raw/github/` and not committed. To rebuild: `git clone --depth 1 <url> raw/github/<folder>`, then delete its `.git`. What each repo is for is in `research/code.md`.
+
+| Folder | URL |
+|---|---|
+| `0xWick__Telegraph-api-docs` | https://github.com/0xWick/Telegraph-api-docs |
+| `0xWick__telegraph-examples` | https://github.com/0xWick/telegraph-examples |
+| `Bsh54__telegraph-scorers` | https://github.com/Bsh54/telegraph-scorers |
+| `Datwebguy__onlookout` | https://github.com/Datwebguy/onlookout |
+| `devIykee__addressguard` | https://github.com/devIykee/addressguard |
+| `drained69__DegenLens` | https://github.com/drained69/DegenLens |
+| `egbujor-emmanuel__telegraph-url-scan-scorer` | https://github.com/egbujor-emmanuel/telegraph-url-scan-scorer |
+| `fore-site__kore` | https://github.com/fore-site/kore |
+| `GreatSage-dev__Assay` | https://github.com/GreatSage-dev/Assay |
+| `Harshyadav442277__miner` | https://github.com/Harshyadav442277/miner |
+| `Harshyadav442277__Telegraph` | https://github.com/Harshyadav442277/Telegraph |
+| `Harshyadav442277__telegraph-factscore` | https://github.com/Harshyadav442277/telegraph-factscore |
+| `IamHarrie-Labs__telegraph-typed-scorer` | https://github.com/IamHarrie-Labs/telegraph-typed-scorer |
+| `jadonamite__Brier` | https://github.com/jadonamite/Brier |
+| `MachineLearning-Nerd__textguard-eval` | https://github.com/MachineLearning-Nerd/textguard-eval |
+| `mrnetwork0001__Truvian` | https://github.com/mrnetwork0001/Truvian |
+| `neromtoobad__telegraph-wasm-check` | https://github.com/neromtoobad/telegraph-wasm-check |
+| `pawansatoshi__Veridex` | https://github.com/pawansatoshi/Veridex |
+| `PugarHuda__amanat` | https://github.com/PugarHuda/amanat |
+| `RaYYeR220__touchstone` | https://github.com/RaYYeR220/touchstone |
+| `Ruddxxy__tg-spike` | https://github.com/Ruddxxy/tg-spike |
+| `shreshth006__Preflight` | https://github.com/shreshth006/Preflight |
+| `shreshth006__telegraph-factscore` | https://github.com/shreshth006/telegraph-factscore |
+| `Sireadell__onchain-tx` | https://github.com/Sireadell/onchain-tx |
+| `sneg55__verdictlock` | https://github.com/sneg55/verdictlock |
+| `ssoni4751__telegraph-wasm-scoring` | https://github.com/ssoni4751/telegraph-wasm-scoring |
+| `telegraphprotocol__telegraph-api-docs` | https://github.com/telegraphprotocol/telegraph-api-docs |
+| `telegraphprotocol__telegraph-chatbot` | https://github.com/telegraphprotocol/telegraph-chatbot |
+| `telegraphprotocol__telegraph-cloudflare-plugin` | https://github.com/telegraphprotocol/telegraph-cloudflare-plugin |
+| `telegraphprotocol__telegraph-docs` | https://github.com/telegraphprotocol/telegraph-docs |
+| `telegraphprotocol__telegraph-docs__history` | https://github.com/telegraphprotocol/telegraph-docs |
+| `telegraphprotocol__telegraph-examples` | https://github.com/telegraphprotocol/telegraph-examples |
+| `telegraphprotocol__telegraph-guide` | https://github.com/telegraphprotocol/telegraph-guide |
+| `telegraphprotocol__telegraph-hackathon-submissions` | https://github.com/telegraphprotocol/telegraph-hackathon-submissions |
+| `telegraphprotocol__telegraph-mcp` | https://github.com/telegraphprotocol/telegraph-mcp |
+| `telegraphprotocol__Telegraph-Node-UI` | https://github.com/telegraphprotocol/Telegraph-Node-UI |
+| `telegraphprotocol__telegraph-polymarket-bot` | https://github.com/telegraphprotocol/telegraph-polymarket-bot |
+| `telegraphprotocol__telegraph-reviewradar` | https://github.com/telegraphprotocol/telegraph-reviewradar |
+| `telegraphprotocol__telegraph-scholarguard` | https://github.com/telegraphprotocol/telegraph-scholarguard |
+| `telegraphprotocol__telegraph-skills` | https://github.com/telegraphprotocol/telegraph-skills |
+| `telegraphprotocol__telegraph-subnet` | https://github.com/telegraphprotocol/telegraph-subnet |
+| `telegraphprotocol__telegraph-trustfilter` | https://github.com/telegraphprotocol/telegraph-trustfilter |
+| `telegraphprotocol__telegraph-usecases` | https://github.com/telegraphprotocol/telegraph-usecases |
+| `telegraphprotocol__telegraph-wasm-baseline` | https://github.com/telegraphprotocol/telegraph-wasm-baseline |
+| `telegraphprotocol__tg-miner-integration` | https://github.com/telegraphprotocol/tg-miner-integration |
+| `telegraphprotocol__tg-terminal-frontend` | https://github.com/telegraphprotocol/tg-terminal-frontend |
+| `telegraphprotocol__tg-website-backend` | https://github.com/telegraphprotocol/tg-website-backend |
+| `telegraphprotocol__tg-website-frontend` | https://github.com/telegraphprotocol/tg-website-frontend |
+| `udirobert__elcaro` | https://github.com/udirobert/elcaro |
+| `uyscuttyy__telegraph-trust-risk-miner` | https://github.com/uyscuttyy/telegraph-trust-risk-miner |
+| `vip-ultr__optivis-telegraph-miners` | https://github.com/vip-ultr/optivis-telegraph-miners |
+| `vishal10menon__vernier` | https://github.com/vishal10menon/vernier |
+| `xyzbutworse__interlock-telegraph-wasm` | https://github.com/xyzbutworse/interlock-telegraph-wasm |
+| `zkasuran__telegraph-empanel` | https://github.com/zkasuran/telegraph-empanel |
+| `zkasuran__telegraph-salience-scorer` | https://github.com/zkasuran/telegraph-salience-scorer |
+| `zkasuran__telegraph-scorer-lab` | https://github.com/zkasuran/telegraph-scorer-lab |
