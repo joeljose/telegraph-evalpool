@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Run any command inside the toolchain container, with this repo mounted at /repo.
+#   toolchain/run cargo build --release --target wasm32-unknown-unknown
+#   toolchain/run bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+image=telegraph-toolchain
+if ! docker image inspect "$image" >/dev/null 2>&1; then
+  docker build -t "$image" "$root/toolchain"
+fi
+tty=(); [ -t 0 ] && tty=(-it)
+exec docker run --rm "${tty[@]}" \
+  -u "$(id -u):$(id -g)" \
+  -v "$root:/repo" -v telegraph-cache:/cache \
+  -w "/repo${PWD#"$root"}" \
+  "$image" "$@"

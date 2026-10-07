@@ -1,0 +1,10 @@
+# local tool state
+.vscode/
+.env
+*.local.md
+
+# build output
+target/
+*.wasm
+!scoring/**/fixtures/*.wasm
+.cache/
