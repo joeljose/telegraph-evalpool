@@ -17,24 +17,24 @@ Updated 2026-10-27. Read this first in a new session.
 4. Live answers are not clean JSON. The node rewrites each miner answer into a short paragraph with a hosted model before scoring, about 47% of those were empty in a late August sample, and ground truths are long Markdown. Test on real rows, not only on tidy fixtures.
 5. Season II rules are out (2026-10-22, `research/h2-rules.md`). Evaluators share $2,000: 4 delivery awards of $300, excellence $500 and $300. Score out of 100, need 70 and at least 28/40 on measurement validity. Delivery awards go first to entries that enable the most commercial missions. Evidence must come from 2026-11-01 onward, so build now and register from November 1.
 
-## Target shortlist (from `research/intents.md`)
+## Status by intent (2026-10-27)
 
-1. EVENT_OUTCOME_RESOLUTION
-2. VULNERABILITY_TRIAGE
-3. ONCHAIN_METRIC_VERIFY
-4. DNS_RECORD_LOOKUP
-5. CROSS_CHAIN_STATE_VERIFY
+| Intent | Missions | Test material | Module | Gate (local) |
+|---|---|---|---|---|
+| CORPORATE_REGISTRY_LOOKUP | 6 | 40 bench, 20 held-out, 35 attacks | `scoring/corp-registry/`, 73 KB | promote on all sets, 35/35 attacks held |
+| CRYPTO_TRANSFER_VERIFY | 5 | 40 bench, 20 held-out, 37 attacks | not started | |
+| WEATHER_FORECAST_VERIFY | 5 | 40 bench, 20 held-out, 20 attacks | not started | |
 
-None has a champion as of 2026-10-07. Re-check before building: unclaimed intents get claimed fast.
+Material lives in `bench/` (see `bench/README.md`). Traffic notes: `research/*-traffic.md`.
+
+Across all three, the default scorer barely separates right from wrong (margins 0.03 to 0.04) and most attacks beat it. Real traffic is thin: CRYPTO_TRANSFER_VERIFY has never been scored, WEATHER_FORECAST_VERIFY had 2 misrouted questions in two weeks.
 
 ## Next steps
 
-1. Done 2026-10-07: gate emulator in `tools/gate/` and the default scorer builds in Docker. First run in `tools/gate/README.md`.
-2. Collect real rows (question, ground truth, converted answer) per target intent from the public API into fixtures.
-3. Build the first module for the top intent. Measure self-match, margin, spread and Spearman against the default scorer locally.
-4. Register on testnet only after the user says go. Registration is public and spends testnet gas.
-5. Re-rank the intent shortlist against the 15 missions (delivery awards favour mission coverage).
-6. Ask in Discord: $10,000 or $15,000; can one group take delivery and excellence; how to share confidential test material; prize-payment terms.
+1. Build modules for CRYPTO_TRANSFER_VERIFY and WEATHER_FORECAST_VERIFY the same way as the registry one.
+2. Rank agreement is the open risk for CORPORATE_REGISTRY_LOOKUP (0.80 on our traffic stand-in, 0.38 to 0.56 on fixture pairs). Re-measure on real converted answers if the node exposes them.
+3. From 2026-11-01: register on testnet (only when the user says go), then write the H2 submission with the evidence the rules ask for.
+4. Ask in Discord: how to share confidential test material with judges; prize-payment terms.
 
 ## Open questions
 
