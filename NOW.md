@@ -1,6 +1,6 @@
 # Now
 
-Updated 2026-10-07. Read this first in a new session.
+Updated 2026-10-27. Read this first in a new session.
 
 ## Where we are
 
@@ -15,7 +15,7 @@ Updated 2026-10-07. Read this first in a new session.
 2. 86 intents have no champion yet. There the module to agree with is the default scorer (`telegraph-wasm-baseline`), whose source is public. We can measure agreement locally before registering.
 3. One address holds 43 of the 45 champions. 12 champions sit at margin 1.0 and cannot be beaten, since ties lose.
 4. Live answers are not clean JSON. The node rewrites each miner answer into a short paragraph with a hosted model before scoring, about 47% of those were empty in a late August sample, and ground truths are long Markdown. Test on real rows, not only on tidy fixtures.
-5. Season II rules for the Evaluator track are not published yet. Season I judged evaluators 50% improvement over the official script, 30% robustness and code quality, 20% engagement on X and in the community, picked by the core team.
+5. Season II rules are out (2026-10-22, `research/h2-rules.md`). Evaluators share $2,000: 4 delivery awards of $300, excellence $500 and $300. Score out of 100, need 70 and at least 28/40 on measurement validity. Delivery awards go first to entries that enable the most commercial missions. Evidence must come from 2026-11-01 onward, so build now and register from November 1.
 
 ## Target shortlist (from `research/intents.md`)
 
@@ -33,10 +33,10 @@ None has a champion as of 2026-10-07. Re-check before building: unclaimed intent
 2. Collect real rows (question, ground truth, converted answer) per target intent from the public API into fixtures.
 3. Build the first module for the top intent. Measure self-match, margin, spread and Spearman against the default scorer locally.
 4. Register on testnet only after the user says go. Registration is public and spends testnet gas.
-5. Watch Discord and X for the Season II evaluator rules and prize split. Update `research/hackathon.md` and this file when they land.
+5. Re-rank the intent shortlist against the 15 missions (delivery awards favour mission coverage).
+6. Ask in Discord: $10,000 or $15,000; can one group take delivery and excellence; how to share confidential test material; prize-payment terms.
 
 ## Open questions
 
-- Season II evaluator judging criteria and prize split.
 - Whether Season II changes the gate (thresholds, fixture source, rank agreement).
 - Whether we need KYC or a specific wallet to receive prizes.
