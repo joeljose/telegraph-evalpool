@@ -1,0 +1,4 @@
+fx|crl-mercedes|good	{  "elapsed_ns": 60015320755,  "module": "baseline.wasm",  "score": 0.80601954,  "violation": ""}
+fx|crl-mercedes|bad	{  "elapsed_ns": 60537707803,  "module": "baseline.wasm",  "score": 0.7916905,  "violation": ""}
+fx|crl-meta|good	{  "elapsed_ns": 46010555980,  "module": "baseline.wasm",  "score": 0.6585701,  "violation": ""}
+fx|crl-meta|bad	

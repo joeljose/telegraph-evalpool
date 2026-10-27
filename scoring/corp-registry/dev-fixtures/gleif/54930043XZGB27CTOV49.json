@@ -1,0 +1,107 @@
+{
+ "lei": "54930043XZGB27CTOV49",
+ "entity": {
+  "legalName": {
+   "name": "TESLA, INC.",
+   "language": "en"
+  },
+  "otherNames": [],
+  "transliteratedOtherNames": [],
+  "legalAddress": {
+   "language": "en",
+   "addressLines": [
+    "C/O C T Corporation System",
+    "1999 Bryan Street",
+    "Suite 900"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "Dallas",
+   "region": "US-TX",
+   "country": "US",
+   "postalCode": "75201"
+  },
+  "headquartersAddress": {
+   "language": "en",
+   "addressLines": [
+    "1 Tesla Road"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "Austin",
+   "region": "US-TX",
+   "country": "US",
+   "postalCode": "78725"
+  },
+  "registeredAt": {
+   "id": "RA000637",
+   "other": null
+  },
+  "registeredAs": "0805587591",
+  "jurisdiction": "US-TX",
+  "category": "GENERAL",
+  "legalForm": {
+   "id": "C5K7",
+   "other": null
+  },
+  "associatedEntity": {
+   "lei": null,
+   "name": null
+  },
+  "status": "ACTIVE",
+  "expiration": {
+   "date": null,
+   "reason": null
+  },
+  "successorEntity": {
+   "lei": null,
+   "name": null
+  },
+  "successorEntities": [],
+  "creationDate": "2024-06-14T00:00:00Z",
+  "subCategory": null,
+  "otherAddresses": [],
+  "eventGroups": [
+   {
+    "groupType": "STANDALONE",
+    "events": [
+     {
+      "validationDocuments": "SUPPORTING_DOCUMENTS",
+      "effectiveDate": "2024-06-13T00:00:00Z",
+      "recordedDate": "2024-08-09T00:00:00Z",
+      "type": "CHANGE_LEGAL_ADDRESS",
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   {
+    "groupType": "STANDALONE",
+    "events": [
+     {
+      "validationDocuments": "SUPPORTING_DOCUMENTS",
+      "effectiveDate": "2024-06-13T00:00:00Z",
+      "recordedDate": "2024-08-09T00:00:00Z",
+      "type": "CHANGE_HQ_ADDRESS",
+      "status": "COMPLETED"
+     }
+    ]
+   }
+  ]
+ },
+ "registration": {
+  "initialRegistrationDate": "2018-01-04T15:35:00Z",
+  "lastUpdateDate": "2026-05-04T05:58:37Z",
+  "status": "ISSUED",
+  "nextRenewalDate": "2027-05-14T15:06:01Z",
+  "managingLou": "5493001KJTIIGC8Y1R12",
+  "corroborationLevel": "FULLY_CORROBORATED",
+  "validatedAt": {
+   "id": "RA000637",
+   "other": null
+  },
+  "validatedAs": "0805587591",
+  "otherValidationAuthorities": []
+ }
+}

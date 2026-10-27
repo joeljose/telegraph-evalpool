@@ -1,0 +1,109 @@
+{
+ "lei": "5493006W3QUS5LMH6R84",
+ "entity": {
+  "legalName": {
+   "name": "トヨタ自動車株式会社",
+   "language": "ja"
+  },
+  "otherNames": [
+   {
+    "name": "Toyota Motor Corporation",
+    "language": "en",
+    "type": "ALTERNATIVE_LANGUAGE_LEGAL_NAME"
+   }
+  ],
+  "transliteratedOtherNames": [],
+  "legalAddress": {
+   "language": "ja",
+   "addressLines": [
+    "トヨタ町1番地"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "愛知県 豊田市",
+   "region": null,
+   "country": "JP",
+   "postalCode": "471-8571"
+  },
+  "headquartersAddress": {
+   "language": "ja",
+   "addressLines": [
+    "トヨタ町1番地"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "愛知県 豊田市",
+   "region": null,
+   "country": "JP",
+   "postalCode": "471-8571"
+  },
+  "registeredAt": {
+   "id": "RA000412",
+   "other": null
+  },
+  "registeredAs": "1803-01-018771",
+  "jurisdiction": "JP",
+  "category": "GENERAL",
+  "legalForm": {
+   "id": "T417",
+   "other": null
+  },
+  "associatedEntity": {
+   "lei": null,
+   "name": null
+  },
+  "status": "ACTIVE",
+  "expiration": {
+   "date": null,
+   "reason": null
+  },
+  "successorEntity": {
+   "lei": null,
+   "name": null
+  },
+  "successorEntities": [],
+  "creationDate": "1937-08-26T15:00:00Z",
+  "subCategory": null,
+  "otherAddresses": [
+   {
+    "fieldType": "OtherAddress",
+    "language": "en",
+    "type": "ALTERNATIVE_LANGUAGE_LEGAL_ADDRESS",
+    "addressLines": [
+     "1 Toyota-cho"
+    ],
+    "city": "Toyota Aichi",
+    "country": "JP",
+    "postalCode": "471-8571"
+   },
+   {
+    "fieldType": "OtherAddress",
+    "language": "en",
+    "type": "ALTERNATIVE_LANGUAGE_HEADQUARTERS_ADDRESS",
+    "addressLines": [
+     "1 Toyota-cho"
+    ],
+    "city": "Toyota Aichi",
+    "country": "JP",
+    "postalCode": "471-8571"
+   }
+  ],
+  "eventGroups": []
+ },
+ "registration": {
+  "initialRegistrationDate": "2013-11-13T00:00:00Z",
+  "lastUpdateDate": "2025-11-13T00:00:26Z",
+  "status": "ISSUED",
+  "nextRenewalDate": "2026-11-13T00:00:00Z",
+  "managingLou": "353800279ADEFGKNTV65",
+  "corroborationLevel": "FULLY_CORROBORATED",
+  "validatedAt": {
+   "id": "RA000412",
+   "other": null
+  },
+  "validatedAs": "1803-01-018771",
+  "otherValidationAuthorities": []
+ }
+}

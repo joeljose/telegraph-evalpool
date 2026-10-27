@@ -1,0 +1,132 @@
+{
+ "lei": "549300506SI9CRFV9Z86",
+ "entity": {
+  "legalName": {
+   "name": "CREDIT SUISSE GROUP AG",
+   "language": "en"
+  },
+  "otherNames": [
+   {
+    "name": "CREDIT SUISSE GROUP",
+    "type": "PREVIOUS_LEGAL_NAME"
+   }
+  ],
+  "transliteratedOtherNames": [],
+  "legalAddress": {
+   "language": "en",
+   "addressLines": [
+    "PARADEPLATZ 8"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "ZURICH",
+   "region": "CH-ZH",
+   "country": "CH",
+   "postalCode": "8001"
+  },
+  "headquartersAddress": {
+   "language": "en",
+   "addressLines": [
+    "PARADEPLATZ 8"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "ZURICH",
+   "region": "CH-ZH",
+   "country": "CH",
+   "postalCode": "8001"
+  },
+  "registeredAt": {
+   "id": "RA000549",
+   "other": null
+  },
+  "registeredAs": "CHE-105.884.494",
+  "jurisdiction": "CH",
+  "category": "GENERAL",
+  "legalForm": {
+   "id": "MVII",
+   "other": null
+  },
+  "associatedEntity": {
+   "lei": null,
+   "name": null
+  },
+  "status": "INACTIVE",
+  "expiration": {
+   "date": null,
+   "reason": null
+  },
+  "successorEntity": {
+   "lei": "549300SZJ9VS8SGXAN81",
+   "name": null
+  },
+  "successorEntities": [
+   {
+    "lei": "549300SZJ9VS8SGXAN81"
+   }
+  ],
+  "creationDate": "1982-03-02T05:00:00Z",
+  "subCategory": null,
+  "otherAddresses": [],
+  "eventGroups": [
+   {
+    "groupType": "STANDALONE",
+    "events": [
+     {
+      "validationDocuments": "ACCOUNTS_FILING",
+      "effectiveDate": "2024-11-13T00:00:00Z",
+      "recordedDate": "2024-11-13T15:14:19Z",
+      "type": "MERGERS_AND_ACQUISITIONS",
+      "status": "COMPLETED",
+      "affectedFields": [
+       {
+        "value": "549300SZJ9VS8SGXAN81",
+        "xpath": "/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "groupType": "STANDALONE",
+    "events": [
+     {
+      "validationDocuments": "ACCOUNTS_FILING",
+      "effectiveDate": "2023-06-12T00:00:00Z",
+      "recordedDate": "2024-11-13T15:12:37Z",
+      "type": "DISSOLUTION",
+      "status": "IN_PROGRESS"
+     }
+    ]
+   },
+   {
+    "groupType": "STANDALONE",
+    "events": [
+     {
+      "validationDocuments": "ACCOUNTS_FILING",
+      "effectiveDate": "2023-06-12T00:00:00Z",
+      "recordedDate": "2023-08-11T11:25:13Z",
+      "type": "DISSOLUTION",
+      "status": "WITHDRAWN_CANCELLED"
+     }
+    ]
+   }
+  ]
+ },
+ "registration": {
+  "initialRegistrationDate": "2017-09-14T02:15:00Z",
+  "lastUpdateDate": "2024-12-16T17:06:10Z",
+  "status": "RETIRED",
+  "nextRenewalDate": "2024-02-17T00:00:00Z",
+  "managingLou": "213800WAVVOPS85N2205",
+  "corroborationLevel": "FULLY_CORROBORATED",
+  "validatedAt": {
+   "id": "RA000549",
+   "other": null
+  },
+  "validatedAs": "CHE-105.884.494",
+  "otherValidationAuthorities": []
+ }
+}

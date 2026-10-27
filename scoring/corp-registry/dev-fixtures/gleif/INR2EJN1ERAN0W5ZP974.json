@@ -1,0 +1,80 @@
+{
+ "lei": "INR2EJN1ERAN0W5ZP974",
+ "entity": {
+  "legalName": {
+   "name": "MICROSOFT CORPORATION",
+   "language": "en"
+  },
+  "otherNames": [],
+  "transliteratedOtherNames": [],
+  "legalAddress": {
+   "language": "en",
+   "addressLines": [
+    "300 DESCHUTES WAY SW STE 208 MC-CSC1"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "TUMWATER",
+   "region": "US-WA",
+   "country": "US",
+   "postalCode": "98501"
+  },
+  "headquartersAddress": {
+   "language": "en",
+   "addressLines": [
+    "ONE MICROSOFT WAY"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "REDMOND",
+   "region": "US-WA",
+   "country": "US",
+   "postalCode": "98052-8300"
+  },
+  "registeredAt": {
+   "id": "RA000641",
+   "other": null
+  },
+  "registeredAs": "600 413 485",
+  "jurisdiction": "US-WA",
+  "category": "GENERAL",
+  "legalForm": {
+   "id": "NHYA",
+   "other": null
+  },
+  "associatedEntity": {
+   "lei": null,
+   "name": null
+  },
+  "status": "ACTIVE",
+  "expiration": {
+   "date": null,
+   "reason": null
+  },
+  "successorEntity": {
+   "lei": null,
+   "name": null
+  },
+  "successorEntities": [],
+  "creationDate": "1993-09-22T00:00:00Z",
+  "subCategory": null,
+  "otherAddresses": [],
+  "eventGroups": []
+ },
+ "registration": {
+  "initialRegistrationDate": "2012-06-06T15:55:00Z",
+  "lastUpdateDate": "2026-04-07T09:26:31Z",
+  "status": "ISSUED",
+  "nextRenewalDate": "2027-05-04T00:00:00Z",
+  "managingLou": "213800WAVVOPS85N2205",
+  "corroborationLevel": "FULLY_CORROBORATED",
+  "validatedAt": {
+   "id": "RA000641",
+   "other": null
+  },
+  "validatedAs": "600 413 485",
+  "otherValidationAuthorities": []
+ }
+}

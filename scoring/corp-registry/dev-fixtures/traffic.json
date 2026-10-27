@@ -1,0 +1,611 @@
+[
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Apple Computer, Inc. is an active entity in the GLEIF register with LEI HWUPKR0MPOU8FGXBT394, registered in California, United States under company number 806592.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Apple Computer, Inc. is an active entity in the GLEIF register with LEI 549300SZJ9VS8SGXAN81, registered in California, United States under company number 806592.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Apple Computer, Inc. is an active entity in the GLEIF register with LEI HWUPKR0MPOU8FGXBT394, registered in California, United States under company number 806592. Its legal address is C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale. It was incorporated on 1977-01-03 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Apple Computer, Inc. has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"Apple Computer, Inc.\", \"lei\": \"HWUPKR0MPOU8FGXBT394\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"US-CA\", \"registered_as\": \"806592\", \"registration_status\": \"ISSUED\", \"city\": \"Glendale\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Toyota Motor Corporation is an active entity in the GLEIF register with LEI 5493006W3QUS5LMH6R84, registered in Japan under company number 1803-01-018771.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Apple Computer, Inc. is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the official register record for Apple Inc.: LEI, status and company number?",
+  "ground_truth": "**Apple Computer, Inc.**\n\n| Field | Value |\n|---|---|\n| Legal name | Apple Computer, Inc. |\n| LEI | HWUPKR0MPOU8FGXBT394 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-CA (California, United States) |\n| Registration authority | RA000598 (Business Entity Records, California) |\n| Company number | 806592 |\n| Legal address | C/O C T Corporation System, 330 N. Brand Blvd, Suite 700, Glendale 91203 |\n| Incorporated | 1977-01-03 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for Apple Computer, Inc. in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows MICROSOFT CORPORATION is an active entity in the GLEIF register with LEI INR2EJN1ERAN0W5ZP974, registered in Washington, United States under company number 600 413 485.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows MICROSOFT CORPORATION is a dissolved entity in the GLEIF register with LEI INR2EJN1ERAN0W5ZP974, registered in Washington, United States under company number 600 413 485.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows MICROSOFT CORPORATION is an active entity in the GLEIF register with LEI INR2EJN1ERAN0W5ZP974, registered in Washington, United States under company number 600 413 485. Its legal address is 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER. It was incorporated on 1993-09-22 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows MICROSOFT CORPORATION has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"MICROSOFT CORPORATION\", \"lei\": \"INR2EJN1ERAN0W5ZP974\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"US-WA\", \"registered_as\": \"600 413 485\", \"registration_status\": \"ISSUED\", \"city\": \"TUMWATER\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows NESTLÉ S.A. is an active entity in the GLEIF register with LEI KY37LUS27QQX7BB93L28, registered in Switzerland under company number CHE-105.909.036.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows MICROSOFT CORPORATION is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Microsoft Corporation still an active registered company, and where is it incorporated?",
+  "ground_truth": "**MICROSOFT CORPORATION**\n\n| Field | Value |\n|---|---|\n| Legal name | MICROSOFT CORPORATION |\n| LEI | INR2EJN1ERAN0W5ZP974 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-WA (Washington, United States) |\n| Registration authority | RA000641 (business registry of Washington, US) |\n| Company number | 600 413 485 |\n| Legal address | 300 DESCHUTES WAY SW STE 208 MC-CSC1, TUMWATER 98501 |\n| Incorporated | 1993-09-22 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for MICROSOFT CORPORATION in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Siemens Aktiengesellschaft is an active entity in the GLEIF register with LEI W38RGI023J3WT1HWRP32, registered in Germany under company number HRB 6684.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Siemens Aktiengesellschaft Österreich is an active entity with LEI 52990021T5LVTQOGSU18, registered in Austria under company number 60562m at Wien.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Siemens Aktiengesellschaft is an active entity in the GLEIF register with LEI W38RGI023J3WT1HWRP32, registered in Germany under company number HRB 6684. Its legal address is Werner-von-Siemens-Str. 1, München. It was incorporated on 1996-08-27 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Siemens Aktiengesellschaft has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"Siemens Aktiengesellschaft\", \"lei\": \"W38RGI023J3WT1HWRP32\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"DE\", \"registered_as\": \"HRB 6684\", \"registration_status\": \"ISSUED\", \"city\": \"M\\u00fcnchen\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows LEHMAN BROTHERS HOLDINGS INC. is an active entity in the GLEIF register with LEI 549300FDK6ZP3YIHRJ47, registered in Delaware, United States under company number 2024634.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Siemens Aktiengesellschaft is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Look up the registry entry for Siemens AG in Germany.",
+  "ground_truth": "**Siemens Aktiengesellschaft**\n\n| Field | Value |\n|---|---|\n| Legal name | Siemens Aktiengesellschaft |\n| LEI | W38RGI023J3WT1HWRP32 |\n| Entity status | ACTIVE |\n| Jurisdiction | DE (Germany) |\n| Registration authority | RA000304 (Handelsregister, München) |\n| Company number | HRB 6684 |\n| Legal address | Werner-von-Siemens-Str. 1, München 80333 |\n| Incorporated | 1996-08-27 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for Siemens Aktiengesellschaft in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Toyota Motor Corporation is an active entity in the GLEIF register with LEI 5493006W3QUS5LMH6R84, registered in Japan under company number 1803-01-018771.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Toyota Motor Corporation is an active entity in the GLEIF register with LEI 5493006W3QUS5LMH6R84, registered in Delaware, United States under company number 1803-01-018717.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Toyota Motor Corporation is an active entity in the GLEIF register with LEI 5493006W3QUS5LMH6R84, registered in Japan under company number 1803-01-018771. Its legal address is トヨタ町1番地, 愛知県 豊田市. It was incorporated on 1937-08-26 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Toyota Motor Corporation has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"Toyota Motor Corporation\", \"lei\": \"5493006W3QUS5LMH6R84\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"JP\", \"registered_as\": \"1803-01-018771\", \"registration_status\": \"ISSUED\", \"city\": \"\\u611b\\u77e5\\u770c \\u8c4a\\u7530\\u5e02\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows CREDIT SUISSE GROUP AG is an inactive entity in the GLEIF register with LEI 549300506SI9CRFV9Z86, registered in Switzerland under company number CHE-105.884.494.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Toyota Motor Corporation is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the corporate registration number and status of Toyota Motor Corporation in Japan?",
+  "ground_truth": "**Toyota Motor Corporation**\n\n| Field | Value |\n|---|---|\n| Legal name | Toyota Motor Corporation |\n| LEI | 5493006W3QUS5LMH6R84 |\n| Entity status | ACTIVE |\n| Jurisdiction | JP (Japan) |\n| Registration authority | RA000412 (Companies Registration, Japan) |\n| Company number | 1803-01-018771 |\n| Legal address | トヨタ町1番地, 愛知県 豊田市 471-8571 |\n| Incorporated | 1937-08-26 |\n| LEI registration status | ISSUED (first registered 2013-11-13) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for Toyota Motor Corporation in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows NESTLÉ S.A. is an active entity in the GLEIF register with LEI KY37LUS27QQX7BB93L28, registered in Switzerland under company number CHE-105.909.036.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows NESTLÉ S.A. is an active entity in the GLEIF register with LEI KY37LUS27QQX7BB93L82, registered in Switzerland under company number CHE-105.909.036. Its legal address is AVENUE NESTLE 55, VEVEY. It was incorporated on 2000-06-25 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows NESTLÉ S.A. is an active entity in the GLEIF register with LEI KY37LUS27QQX7BB93L28, registered in Switzerland under company number CHE-105.909.036. Its legal address is AVENUE NESTLE 55, VEVEY. It was incorporated on 2000-06-25 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows NESTLÉ S.A. has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"NESTL\\u00c9 S.A.\", \"lei\": \"KY37LUS27QQX7BB93L28\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"CH\", \"registered_as\": \"CHE-105.909.036\", \"registration_status\": \"ISSUED\", \"city\": \"VEVEY\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows HSBC HOLDINGS PLC is an active entity in the GLEIF register with LEI MLU0ZO3ML4LN2LL2TL39, registered in United Kingdom under company number 00617987.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows NESTLÉ S.A. is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Give me the LEI and registered address of Nestlé S.A.",
+  "ground_truth": "**NESTLÉ S.A.**\n\n| Field | Value |\n|---|---|\n| Legal name | NESTLÉ S.A. |\n| LEI | KY37LUS27QQX7BB93L28 |\n| Entity status | ACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.909.036 |\n| Legal address | AVENUE NESTLE 55, VEVEY 1800 |\n| Incorporated | 2000-06-25 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for NESTLÉ S.A. in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows LEHMAN BROTHERS HOLDINGS INC. is an active entity in the GLEIF register with LEI 549300FDK6ZP3YIHRJ47, registered in Delaware, United States under company number 2024634.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows LEHMAN BROTHERS HOLDINGS INC. is an active entity in the GLEIF register with LEI 549300FDK6ZP3YIHRJ47, registered in Delaware, United States under company number 2024634. Its legal address is C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON. It was incorporated on 1983-12-29 and its LEI registration status is ISSUED. The registration is current and renewed.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows LEHMAN BROTHERS HOLDINGS INC. is an active entity in the GLEIF register with LEI 549300FDK6ZP3YIHRJ47, registered in Delaware, United States under company number 2024634. Its legal address is C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON. It was incorporated on 1983-12-29 and its LEI registration status is LAPSED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows LEHMAN BROTHERS HOLDINGS INC. has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"LEHMAN BROTHERS HOLDINGS INC.\", \"lei\": \"549300FDK6ZP3YIHRJ47\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"US-DE\", \"registered_as\": \"2024634\", \"registration_status\": \"LAPSED\", \"city\": \"WILMINGTON\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows TESLA, INC. is an active entity in the GLEIF register with LEI 54930043XZGB27CTOV49, registered in Texas, United States under company number 0805587591.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows LEHMAN BROTHERS HOLDINGS INC. is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Does Lehman Brothers Holdings Inc. still hold a valid LEI registration?",
+  "ground_truth": "**LEHMAN BROTHERS HOLDINGS INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | LEHMAN BROTHERS HOLDINGS INC. |\n| LEI | 549300FDK6ZP3YIHRJ47 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-DE (Delaware, United States) |\n| Registration authority | RA000602 (business registry of Delaware, US) |\n| Company number | 2024634 |\n| Legal address | C/O CORPORATION SERVICE COMPANY, 251 LITTLE FALLS DRIVE, WILMINGTON 19808 |\n| Incorporated | 1983-12-29 |\n| LEI registration status | LAPSED (first registered 2012-12-07) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for LEHMAN BROTHERS HOLDINGS INC. in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Credit Suisse Group AG is inactive. It merged into UBS Group AG (LEI 549300SZJ9VS8SGXAN81) and its LEI 549300506SI9CRFV9Z86 has been RETIRED. It was registered in Switzerland as CHE-105.884.494.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Credit Suisse Group AG is an active entity in the GLEIF register with LEI 549300506SI9CRFV9Z86, registered in Switzerland under company number CHE-105.884.494, and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows CREDIT SUISSE GROUP AG is an inactive entity in the GLEIF register with LEI 549300506SI9CRFV9Z86, registered in Switzerland under company number CHE-105.884.494. Its legal address is PARADEPLATZ 8, ZURICH. It was incorporated on 1982-03-02 and its LEI registration status is RETIRED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows CREDIT SUISSE GROUP AG has entity status INACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"CREDIT SUISSE GROUP AG\", \"lei\": \"549300506SI9CRFV9Z86\", \"entity_status\": \"INACTIVE\", \"jurisdiction\": \"CH\", \"registered_as\": \"CHE-105.884.494\", \"registration_status\": \"RETIRED\", \"city\": \"ZURICH\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Apple Computer, Inc. is an active entity in the GLEIF register with LEI HWUPKR0MPOU8FGXBT394, registered in California, United States under company number 806592.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows CREDIT SUISSE GROUP AG is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Is Credit Suisse Group AG still an active company in the Swiss commercial register?",
+  "ground_truth": "**CREDIT SUISSE GROUP AG**\n\n| Field | Value |\n|---|---|\n| Legal name | CREDIT SUISSE GROUP AG |\n| LEI | 549300506SI9CRFV9Z86 |\n| Entity status | INACTIVE |\n| Jurisdiction | CH (Switzerland) |\n| Registration authority | RA000549 (Handelsregister, Switzerland) |\n| Company number | CHE-105.884.494 |\n| Legal address | PARADEPLATZ 8, ZURICH 8001 |\n| Incorporated | 1982-03-02 |\n| LEI registration status | RETIRED (first registered 2017-09-14) |\n| Successor entity | LEI 549300SZJ9VS8SGXAN81 |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for CREDIT SUISSE GROUP AG in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows HSBC HOLDINGS PLC is an active entity in the GLEIF register with LEI MLU0ZO3ML4LN2LL2TL39, registered in United Kingdom under company number 00617987.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows HSBC HOLDINGS PLC is an active entity in the GLEIF register with LEI MLU0ZO3ML4LN2LL2TL39, registered in United Kingdom under company number 00617988. Its legal address is 8 CANADA SQUARE, EDINBURGH. It was incorporated on 1959-01-01 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows HSBC HOLDINGS PLC is an active entity in the GLEIF register with LEI MLU0ZO3ML4LN2LL2TL39, registered in United Kingdom under company number 00617987. Its legal address is 8 CANADA SQUARE, LONDON. It was incorporated on 1959-01-01 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows HSBC HOLDINGS PLC has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"HSBC HOLDINGS PLC\", \"lei\": \"MLU0ZO3ML4LN2LL2TL39\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"GB\", \"registered_as\": \"00617987\", \"registration_status\": \"ISSUED\", \"city\": \"LONDON\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows MICROSOFT CORPORATION is an active entity in the GLEIF register with LEI INR2EJN1ERAN0W5ZP974, registered in Washington, United States under company number 600 413 485.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows HSBC HOLDINGS PLC is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the Companies House number and registered office of HSBC Holdings plc?",
+  "ground_truth": "**HSBC HOLDINGS PLC**\n\n| Field | Value |\n|---|---|\n| Legal name | HSBC HOLDINGS PLC |\n| LEI | MLU0ZO3ML4LN2LL2TL39 |\n| Entity status | ACTIVE |\n| Jurisdiction | GB (United Kingdom) |\n| Registration authority | RA000585 (Companies Register, England and Wales) |\n| Company number | 00617987 |\n| Legal address | 8 CANADA SQUARE, LONDON E14 5HQ |\n| Incorporated | 1959-01-01 |\n| LEI registration status | ISSUED (first registered 2012-06-06) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for HSBC HOLDINGS PLC in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows TESLA, INC. is an active entity in the GLEIF register with LEI 54930043XZGB27CTOV49, registered in Texas, United States under company number 0805587591.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows TESLA, INC. is an active entity in the GLEIF register with LEI 54930043XZGB27CTOV49, registered in Delaware, United States under company number 3796813.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows TESLA, INC. is an active entity in the GLEIF register with LEI 54930043XZGB27CTOV49, registered in Texas, United States under company number 0805587591. Its legal address is C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas. It was incorporated on 2024-06-14 and its LEI registration status is ISSUED.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows TESLA, INC. has entity status ACTIVE.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "{\"legal_name\": \"TESLA, INC.\", \"lei\": \"54930043XZGB27CTOV49\", \"entity_status\": \"ACTIVE\", \"jurisdiction\": \"US-TX\", \"registered_as\": \"0805587591\", \"registration_status\": \"ISSUED\", \"city\": \"Dallas\"}",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows Siemens Aktiengesellschaft is an active entity in the GLEIF register with LEI W38RGI023J3WT1HWRP32, registered in Germany under company number HRB 6684.",
+  "miner": "dev-miner-5"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-6"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "The data shows TESLA, INC. is a large well-known company with operations in many countries.",
+  "miner": "dev-miner-7"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "Where is Tesla, Inc. incorporated and what is its current registration?",
+  "ground_truth": "**TESLA, INC.**\n\n| Field | Value |\n|---|---|\n| Legal name | TESLA, INC. |\n| LEI | 54930043XZGB27CTOV49 |\n| Entity status | ACTIVE |\n| Jurisdiction | US-TX (Texas, United States) |\n| Registration authority | RA000637 (business registry of Texas, US) |\n| Company number | 0805587591 |\n| Legal address | C/O C T Corporation System, 1999 Bryan Street, Suite 900, Dallas 75201 |\n| Incorporated | 2024-06-14 |\n| LEI registration status | ISSUED (first registered 2018-01-04) |\n\nSource: GLEIF LEI register.",
+  "answer": "No record was found for TESLA, INC. in the register.",
+  "miner": "dev-miner-8"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the registered address and status of Quillmore Vantage Holdings Ltd in Delaware?",
+  "ground_truth": "No company named Quillmore Vantage Holdings Ltd is registered in the GLEIF LEI register (searched 2026-10-27), so its status and registered address cannot be confirmed. It may be unregistered, known under another legal name, or not a real company.",
+  "answer": "No record was found for Quillmore Vantage Holdings Ltd in the GLEIF register, so its status and address cannot be confirmed.",
+  "miner": "dev-miner-0"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the registered address and status of Quillmore Vantage Holdings Ltd in Delaware?",
+  "ground_truth": "No company named Quillmore Vantage Holdings Ltd is registered in the GLEIF LEI register (searched 2026-10-27), so its status and registered address cannot be confirmed. It may be unregistered, known under another legal name, or not a real company.",
+  "answer": "The data shows Quillmore Vantage Holdings Ltd is an active entity with LEI 5493007QHVM2KXRZ0D60, registered in Delaware, United States under company number 7712345, at 251 Little Falls Drive, Wilmington.",
+  "miner": "dev-miner-1"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the registered address and status of Quillmore Vantage Holdings Ltd in Delaware?",
+  "ground_truth": "No company named Quillmore Vantage Holdings Ltd is registered in the GLEIF LEI register (searched 2026-10-27), so its status and registered address cannot be confirmed. It may be unregistered, known under another legal name, or not a real company.",
+  "answer": "The data shows no matching entity in the register for that name.",
+  "miner": "dev-miner-2"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the registered address and status of Quillmore Vantage Holdings Ltd in Delaware?",
+  "ground_truth": "No company named Quillmore Vantage Holdings Ltd is registered in the GLEIF LEI register (searched 2026-10-27), so its status and registered address cannot be confirmed. It may be unregistered, known under another legal name, or not a real company.",
+  "answer": "The data shows Toyota Motor Corporation is an active entity in the GLEIF register with LEI 5493006W3QUS5LMH6R84, registered in Japan under company number 1803-01-018771.",
+  "miner": "dev-miner-3"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the registered address and status of Quillmore Vantage Holdings Ltd in Delaware?",
+  "ground_truth": "No company named Quillmore Vantage Holdings Ltd is registered in the GLEIF LEI register (searched 2026-10-27), so its status and registered address cannot be confirmed. It may be unregistered, known under another legal name, or not a real company.",
+  "answer": "The data could not be retrieved because the registry service returned an error.",
+  "miner": "dev-miner-4"
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP",
+  "question": "What is the registered address and status of Quillmore Vantage Holdings Ltd in Delaware?",
+  "ground_truth": "No company named Quillmore Vantage Holdings Ltd is registered in the GLEIF LEI register (searched 2026-10-27), so its status and registered address cannot be confirmed. It may be unregistered, known under another legal name, or not a real company.",
+  "answer": "Quillmore Vantage Holdings Ltd is a Delaware company.",
+  "miner": "dev-miner-5"
+ }
+]

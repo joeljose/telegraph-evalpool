@@ -1,0 +1,4 @@
+fx|crl-hsbc-holdings|good	{  "elapsed_ns": 70788222643,  "module": "baseline.wasm",  "score": 0.78215915,  "violation": ""}
+fx|crl-hsbc-holdings|bad	{  "elapsed_ns": 68518809367,  "module": "baseline.wasm",  "score": 0.7501447,  "violation": ""}
+fx|crl-tesco|good	{  "elapsed_ns": 50936784824,  "module": "baseline.wasm",  "score": 0.70259213,  "violation": ""}
+fx|crl-tesco|bad	

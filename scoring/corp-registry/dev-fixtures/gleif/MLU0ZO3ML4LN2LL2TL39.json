@@ -1,0 +1,80 @@
+{
+ "lei": "MLU0ZO3ML4LN2LL2TL39",
+ "entity": {
+  "legalName": {
+   "name": "HSBC HOLDINGS PLC",
+   "language": "en"
+  },
+  "otherNames": [],
+  "transliteratedOtherNames": [],
+  "legalAddress": {
+   "language": "en",
+   "addressLines": [
+    "8 CANADA SQUARE"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "LONDON",
+   "region": "GB-LND",
+   "country": "GB",
+   "postalCode": "E14 5HQ"
+  },
+  "headquartersAddress": {
+   "language": "en",
+   "addressLines": [
+    "8 CANADA SQUARE"
+   ],
+   "addressNumber": null,
+   "addressNumberWithinBuilding": null,
+   "mailRouting": null,
+   "city": "LONDON",
+   "region": "GB-LND",
+   "country": "GB",
+   "postalCode": "E14 5HQ"
+  },
+  "registeredAt": {
+   "id": "RA000585",
+   "other": null
+  },
+  "registeredAs": "00617987",
+  "jurisdiction": "GB",
+  "category": "GENERAL",
+  "legalForm": {
+   "id": "B6ES",
+   "other": null
+  },
+  "associatedEntity": {
+   "lei": null,
+   "name": null
+  },
+  "status": "ACTIVE",
+  "expiration": {
+   "date": null,
+   "reason": null
+  },
+  "successorEntity": {
+   "lei": null,
+   "name": null
+  },
+  "successorEntities": [],
+  "creationDate": "1959-01-01T00:00:00Z",
+  "subCategory": null,
+  "otherAddresses": [],
+  "eventGroups": []
+ },
+ "registration": {
+  "initialRegistrationDate": "2012-06-06T15:55:55Z",
+  "lastUpdateDate": "2026-04-01T13:07:47Z",
+  "status": "ISSUED",
+  "nextRenewalDate": "2027-04-30T00:00:00Z",
+  "managingLou": "213800WAVVOPS85N2205",
+  "corroborationLevel": "FULLY_CORROBORATED",
+  "validatedAt": {
+   "id": "RA000585",
+   "other": null
+  },
+  "validatedAs": "00617987",
+  "otherValidationAuthorities": []
+ }
+}
