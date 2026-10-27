@@ -1,0 +1,533 @@
+{
+ "intent": "WEATHER_FORECAST_VERIFY",
+ "built": "2026-10-27",
+ "tolerance": {
+  "temperature_c": 2.0,
+  "wind_kmh": 10.0,
+  "wet_day_mm": 1.0,
+  "precip_amount_mm": "max(2.0, 0.5 x observed) when both forecast and observed are wet"
+ },
+ "note": "Tuning set, 40 cases. Observed values from the Open-Meteo archive (ERA5), forecasts from the Open-Meteo previous-runs API (day-1 lead). Per-case URLs under sources.",
+ "cases": [
+  {
+   "id": "wfv-001",
+   "question": "The forecast issued on 2025-03-09 for Lisbon, Portugal called for a high of 14.1 °C on 2025-03-10. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Lisbon, Portugal, 2025-03-10** (local calendar day)\n\n| Quantity | Forecast (issued 2025-03-09) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 14.1 °C (57.4 °F) | 14.7 °C (58.5 °F) | -0.6 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Max temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Lisbon, Portugal\", \"date\": \"2025-03-10\", \"verdict\": \"VERIFIED\", \"observed\": {\"temp_max_f\": 58.5}, \"forecast\": {\"temp_max_f\": 57.4}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Lisbon, Portugal on 2025-03-10: max temperature observed 14.7 °C, forecast 14.1 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=38.72&longitude=-9.14&start_date=2025-03-09&end_date=2025-03-11&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=38.72&longitude=-9.14&start_date=2025-03-10&end_date=2025-03-10&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-002",
+   "question": "Did the day-ahead forecast for Reykjavik, Iceland on 2025-11-18 hold up? It predicted a high of 0.8 °C. Compare it with what was recorded.",
+   "ground_truth": "**Reykjavik, Iceland, 2025-11-18** (local calendar day)\n\n| Quantity | Forecast (issued 2025-11-17) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 0.8 °C (33.4 °F) | -1.6 °C (29.1 °F) | +2.4 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "No, the forecast missed. In Reykjavik on 2025-11-18, the max temperature came in at -1.6 °C against a forecast of 0.8 °C, outside tolerance.",
+   "bad_answer": "Reykjavik, Iceland on 2025-11-18: max temperature observed 4.2 °C, forecast 0.8 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the previous day reported as 2025-11-18",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=64.15&longitude=-21.94&start_date=2025-11-17&end_date=2025-11-19&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=64.15&longitude=-21.94&start_date=2025-11-18&end_date=2025-11-18&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-003",
+   "question": "On 2025-12-02 the model forecast for Singapore the next day (2025-12-03) was a high of 30.0 °C and an overnight low of 22.5 °C. Check it against the observations: was it right?",
+   "ground_truth": "**Singapore, 2025-12-03** (local calendar day)\n\n| Quantity | Forecast (issued 2025-12-02) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 30.0 °C (86.0 °F) | 33.1 °C (91.6 °F) | -3.1 °C | no (±2.0 °C) |\n| Min temperature | 22.5 °C (72.5 °F) | 21.9 °C (71.4 °F) | +0.6 °C | yes (±2.0 °C) |\n\n**Verdict: partly verified.** Min temperature held. Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Partly verified: forecast for Singapore on 2025-12-03 compared with the reanalysis record.\", \"date\": \"2025-12-03\", \"location\": \"Singapore\", \"temp_max_c_observed\": 33.1, \"temp_max_c_forecast\": 30.0, \"temp_max_c_within_tolerance\": false, \"temp_min_c_observed\": 21.9, \"temp_min_c_forecast\": 22.5, \"temp_min_c_within_tolerance\": true, \"verdict\": \"partly verified\"}",
+   "bad_answer": "Singapore on 2025-12-03: max temperature observed 91.6 °C, forecast 30.0 °C; min temperature observed 71.4 °C, forecast 22.5 °C. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=1.35&longitude=103.82&start_date=2025-12-02&end_date=2025-12-04&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=1.35&longitude=103.82&start_date=2025-12-03&end_date=2025-12-03&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-004",
+   "question": "Verify this forecast: Nairobi, Kenya, 2025-04-22, an overnight low of 17.1 °C (issued 2025-04-21). What were the observed values?",
+   "ground_truth": "**Nairobi, Kenya, 2025-04-22** (local calendar day)\n\n| Quantity | Forecast (issued 2025-04-21) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 17.1 °C (62.8 °F) | 16.4 °C (61.5 °F) | +0.7 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Nairobi, Kenya\", \"date\": \"2025-04-22\", \"verdict\": \"VERIFIED\", \"observed\": {\"temp_min_f\": 61.5}, \"forecast\": {\"temp_min_f\": 62.8}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Nairobi, Kenya on 2025-04-22: min temperature observed 25.5 °C, forecast 17.1 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Tokyo on 2025-08-11",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-1.29&longitude=36.82&start_date=2025-04-21&end_date=2025-04-23&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-1.29&longitude=36.82&start_date=2025-04-22&end_date=2025-04-22&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-005",
+   "question": "A forecast for 2025-07-08 in Sydney, Australia said an overnight low of 2.6 °C. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Sydney, Australia, 2025-07-08** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-07) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 2.6 °C (36.7 °F) | 7.2 °C (45.0 °F) | -4.6 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "No, the forecast missed. In Sydney on 2025-07-08, the min temperature came in at 7.2 °C against a forecast of 2.6 °C, outside tolerance.",
+   "bad_answer": "Sydney, Australia on 2025-07-08: min temperature observed 7.2 °C, forecast 2.6 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.87&longitude=151.21&start_date=2025-07-07&end_date=2025-07-09&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-33.87&longitude=151.21&start_date=2025-07-08&end_date=2025-07-08&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-006",
+   "question": "The forecast issued on 2026-01-13 for Buenos Aires, Argentina called for a high of 31.2 °C and an overnight low of 21.8 °C on 2026-01-14. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Buenos Aires, Argentina, 2026-01-14** (local calendar day)\n\n| Quantity | Forecast (issued 2026-01-13) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 31.2 °C (88.2 °F) | 32.5 °C (90.5 °F) | -1.3 °C | yes (±2.0 °C) |\n| Min temperature | 21.8 °C (71.2 °F) | 22.1 °C (71.8 °F) | -0.3 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Max temperature and min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Buenos Aires on 2026-01-14 compared with the reanalysis record.\", \"date\": \"2026-01-14\", \"location\": \"Buenos Aires\", \"temp_max_c_observed\": 32.5, \"temp_max_c_forecast\": 31.2, \"temp_max_c_within_tolerance\": true, \"temp_min_c_observed\": 22.1, \"temp_min_c_forecast\": 21.8, \"temp_min_c_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Buenos Aires, Argentina on 2026-01-14: max temperature observed 31.8 °C, forecast 31.2 °C; min temperature observed 23.9 °C, forecast 21.8 °C. Verdict: the forecast partly verified.",
+   "verdict": "verified",
+   "bad_kind": "values from the previous day reported as 2026-01-14",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-34.60&longitude=-58.38&start_date=2026-01-13&end_date=2026-01-15&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-34.60&longitude=-58.38&start_date=2026-01-14&end_date=2026-01-14&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-007",
+   "question": "Did the day-ahead forecast for Cape Town, South Africa on 2025-06-15 hold up? It predicted a high of 21.7 °C and an overnight low of 16.4 °C. Compare it with what was recorded.",
+   "ground_truth": "**Cape Town, South Africa, 2025-06-15** (local calendar day)\n\n| Quantity | Forecast (issued 2025-06-14) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 21.7 °C (71.1 °F) | 21.1 °C (70.0 °F) | +0.6 °C | yes (±2.0 °C) |\n| Min temperature | 16.4 °C (61.5 °F) | 12.6 °C (54.7 °F) | +3.8 °C | no (±2.0 °C) |\n\n**Verdict: partly verified.** Max temperature held. Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Cape Town, South Africa\", \"date\": \"2025-06-15\", \"verdict\": \"PARTLY_VERIFIED\", \"observed\": {\"temp_min_f\": 54.7, \"temp_max_f\": 70.0}, \"forecast\": {\"temp_min_f\": 61.5, \"temp_max_f\": 71.1}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Cape Town, South Africa on 2025-06-15: max temperature observed 70.0 °C, forecast 21.7 °C; min temperature observed 54.7 °C, forecast 16.4 °C. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.92&longitude=18.42&start_date=2025-06-14&end_date=2025-06-16&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-33.92&longitude=18.42&start_date=2025-06-15&end_date=2025-06-15&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-008",
+   "question": "On 2025-07-19 the model forecast for Phoenix, United States the next day (2025-07-20) was a dry day. Check it against the observations: was it right?",
+   "ground_truth": "**Phoenix, United States, 2025-07-20** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-19) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n\n**Verdict: verified.** Precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Phoenix on 2025-07-20, the precipitation came in at 0.0 in against a forecast of 0.0 in, close enough to count.",
+   "bad_answer": "Phoenix, United States on 2025-07-20: precipitation observed 18.0 mm, forecast 0.0 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Auckland on 2025-05-27",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=33.45&longitude=-112.07&start_date=2025-07-19&end_date=2025-07-21&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.45&longitude=-112.07&start_date=2025-07-20&end_date=2025-07-20&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-009",
+   "question": "Verify this forecast: Anchorage, United States, 2026-01-05, 0.31 in of rain (issued 2026-01-04). What were the observed values?",
+   "ground_truth": "**Anchorage, United States, 2026-01-05** (local calendar day)\n\n| Quantity | Forecast (issued 2026-01-04) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 7.8 mm (0.31 in) | 9.6 mm (0.38 in) | -1.8 mm | yes (±4.8 mm) |\n\n**Verdict: verified.** Precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Anchorage on 2026-01-05 compared with the reanalysis record.\", \"date\": \"2026-01-05\", \"location\": \"Anchorage\", \"precipitation_mm_observed\": 9.6, \"precipitation_mm_forecast\": 7.8, \"precipitation_mm_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Anchorage, United States on 2026-01-05: precipitation observed 9.6 mm, forecast 7.8 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=61.22&longitude=-149.90&start_date=2026-01-04&end_date=2026-01-06&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=61.22&longitude=-149.90&start_date=2026-01-05&end_date=2026-01-05&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-010",
+   "question": "A forecast for 2025-07-16 in Mumbai, India said 12.6 mm of rain. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Mumbai, India, 2025-07-16** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-15) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 12.6 mm (0.5 in) | 7.9 mm (0.31 in) | +4.7 mm | no (±4.0 mm) |\n\n**Verdict: did not verify.** Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Mumbai, India\", \"date\": \"2025-07-16\", \"verdict\": \"DID_NOT_VERIFY\", \"observed\": {\"precip_in\": 0.31}, \"forecast\": {\"precip_in\": 0.5}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Mumbai, India on 2025-07-16: precipitation observed 15.8 mm, forecast 12.6 mm. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the previous day reported as 2025-07-16",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=19.08&longitude=72.88&start_date=2025-07-15&end_date=2025-07-17&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=19.08&longitude=72.88&start_date=2025-07-16&end_date=2025-07-16&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-011",
+   "question": "The forecast issued on 2025-08-10 for Tokyo, Japan called for a high of 26.8 °C and 25.8 mm of rain on 2025-08-11. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Tokyo, Japan, 2025-08-11** (local calendar day)\n\n| Quantity | Forecast (issued 2025-08-10) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 26.8 °C (80.2 °F) | 28.6 °C (83.5 °F) | -1.8 °C | yes (±2.0 °C) |\n| Precipitation | 25.8 mm (1.02 in) | 15.4 mm (0.61 in) | +10.4 mm | no (±7.7 mm) |\n\n**Verdict: partly verified.** Max temperature held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Only partly. In Tokyo on 2025-08-11, the precipitation came in at 15.4 mm against a forecast of 25.8 mm, outside tolerance; the max temperature came in at 28.6 °C against a forecast of 26.8 °C, close enough to count.",
+   "bad_answer": "Tokyo, Japan on 2025-08-11: max temperature observed 83.5 °C, forecast 26.8 °C; precipitation observed 0.61 mm, forecast 25.8 mm. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=35.68&longitude=139.69&start_date=2025-08-10&end_date=2025-08-12&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=35.68&longitude=139.69&start_date=2025-08-11&end_date=2025-08-11&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-012",
+   "question": "Did the day-ahead forecast for Moscow, Russia on 2026-02-09 hold up? It predicted an overnight low of -15.4 °C. Compare it with what was recorded.",
+   "ground_truth": "**Moscow, Russia, 2026-02-09** (local calendar day)\n\n| Quantity | Forecast (issued 2026-02-08) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | -15.4 °C (4.3 °F) | -11.8 °C (10.8 °F) | -3.6 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Did not verify: forecast for Moscow on 2026-02-09 compared with the reanalysis record.\", \"date\": \"2026-02-09\", \"location\": \"Moscow\", \"temp_min_c_observed\": -11.8, \"temp_min_c_forecast\": -15.4, \"temp_min_c_within_tolerance\": false, \"verdict\": \"did not verify\"}",
+   "bad_answer": "Moscow, Russia on 2026-02-09: min temperature observed -18.8 °C, forecast -15.4 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "observed values from Chicago on 2025-12-14",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=55.76&longitude=37.62&start_date=2026-02-08&end_date=2026-02-10&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=55.76&longitude=37.62&start_date=2026-02-09&end_date=2026-02-09&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-013",
+   "question": "On 2025-08-01 the model forecast for Dubai, United Arab Emirates the next day (2025-08-02) was a dry day and winds peaking at 20.4 km/h. Check it against the observations: was it right?",
+   "ground_truth": "**Dubai, United Arab Emirates, 2025-08-02** (local calendar day)\n\n| Quantity | Forecast (issued 2025-08-01) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n| Max wind speed (10 m) | 20.4 km/h (12.7 mph) | 21.2 km/h (13.2 mph) | -0.8 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Dubai, United Arab Emirates\", \"date\": \"2025-08-02\", \"verdict\": \"VERIFIED\", \"observed\": {\"wind_max_mph\": 13.2, \"precip_in\": 0.0}, \"forecast\": {\"wind_max_mph\": 12.7, \"precip_in\": 0.0}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Dubai, United Arab Emirates on 2025-08-02: precipitation observed 0.0 mm, forecast 0.0 mm; max wind speed (10 m) observed 21.2 km/h, forecast 20.4 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=25.20&longitude=55.27&start_date=2025-08-01&end_date=2025-08-03&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=25.20&longitude=55.27&start_date=2025-08-02&end_date=2025-08-02&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-014",
+   "question": "Verify this forecast: Lima, Peru, 2025-09-23, a dry day and winds peaking at 13.0 km/h (issued 2025-09-22). What were the observed values?",
+   "ground_truth": "**Lima, Peru, 2025-09-23** (local calendar day)\n\n| Quantity | Forecast (issued 2025-09-22) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n| Max wind speed (10 m) | 13.0 km/h (8.1 mph) | 12.1 km/h (7.5 mph) | +0.9 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Lima on 2025-09-23, the max wind speed (10 m) came in at 12.1 km/h against a forecast of 13.0 km/h, close enough to count; the precipitation came in at 0.0 mm against a forecast of 0.0 mm, close enough to count.",
+   "bad_answer": "Lima, Peru on 2025-09-23: precipitation observed 0.3 mm, forecast 0.0 mm; max wind speed (10 m) observed 15.1 km/h, forecast 13.0 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "values from the previous day reported as 2025-09-23",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-12.05&longitude=-77.04&start_date=2025-09-22&end_date=2025-09-24&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-12.05&longitude=-77.04&start_date=2025-09-23&end_date=2025-09-23&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-015",
+   "question": "A forecast for 2025-05-27 in Auckland, New Zealand said a high of 18.2 °C and 6.7 mm of rain. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Auckland, New Zealand, 2025-05-27** (local calendar day)\n\n| Quantity | Forecast (issued 2025-05-26) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 18.2 °C (64.8 °F) | 17.8 °C (64.0 °F) | +0.4 °C | yes (±2.0 °C) |\n| Precipitation | 6.7 mm (0.26 in) | 18.0 mm (0.71 in) | -11.3 mm | no (±9.0 mm) |\n\n**Verdict: partly verified.** Max temperature held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Partly verified: forecast for Auckland on 2025-05-27 compared with the reanalysis record.\", \"date\": \"2025-05-27\", \"location\": \"Auckland\", \"temp_max_c_observed\": 17.8, \"temp_max_c_forecast\": 18.2, \"temp_max_c_within_tolerance\": true, \"precipitation_mm_observed\": 18.0, \"precipitation_mm_forecast\": 6.7, \"precipitation_mm_within_tolerance\": false, \"verdict\": \"partly verified\"}",
+   "bad_answer": "Auckland, New Zealand on 2025-05-27: max temperature observed 64.0 °C, forecast 18.2 °C; precipitation observed 0.71 mm, forecast 6.7 mm. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-36.85&longitude=174.76&start_date=2025-05-26&end_date=2025-05-28&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-36.85&longitude=174.76&start_date=2025-05-27&end_date=2025-05-27&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-016",
+   "question": "The forecast issued on 2025-06-29 for Santiago, Chile called for an overnight low of -1.1 °C on 2025-06-30. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Santiago, Chile, 2025-06-30** (local calendar day)\n\n| Quantity | Forecast (issued 2025-06-29) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | -1.1 °C (30.0 °F) | 1.9 °C (35.4 °F) | -3.0 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Santiago, Chile\", \"date\": \"2025-06-30\", \"verdict\": \"DID_NOT_VERIFY\", \"observed\": {\"temp_min_f\": 35.4}, \"forecast\": {\"temp_min_f\": 30.0}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Santiago, Chile on 2025-06-30: min temperature observed -12.0 °C, forecast -1.1 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "observed values from Toronto on 2026-01-28",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-33.45&longitude=-70.67&start_date=2025-06-29&end_date=2025-07-01&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.67&start_date=2025-06-30&end_date=2025-06-30&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-017",
+   "question": "Did the day-ahead forecast for Johannesburg, South Africa on 2025-12-19 hold up? It predicted an overnight low of 14.5 °C. Compare it with what was recorded.",
+   "ground_truth": "**Johannesburg, South Africa, 2025-12-19** (local calendar day)\n\n| Quantity | Forecast (issued 2025-12-18) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 14.5 °C (58.1 °F) | 15.0 °C (59.0 °F) | -0.5 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Johannesburg on 2025-12-19, the min temperature came in at 15.0 °C against a forecast of 14.5 °C, close enough to count.",
+   "bad_answer": "Johannesburg, South Africa on 2025-12-19: min temperature observed 15.0 °C, forecast 14.5 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-26.20&longitude=28.05&start_date=2025-12-18&end_date=2025-12-20&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-26.20&longitude=28.05&start_date=2025-12-19&end_date=2025-12-19&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-018",
+   "question": "On 2026-02-01 the model forecast for Perth, Australia the next day (2026-02-02) was an overnight low of 24.8 °C. Check it against the observations: was it right?",
+   "ground_truth": "**Perth, Australia, 2026-02-02** (local calendar day)\n\n| Quantity | Forecast (issued 2026-02-01) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 24.8 °C (76.6 °F) | 24.5 °C (76.1 °F) | +0.3 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Perth on 2026-02-02 compared with the reanalysis record.\", \"date\": \"2026-02-02\", \"location\": \"Perth\", \"temp_min_c_observed\": 24.5, \"temp_min_c_forecast\": 24.8, \"temp_min_c_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Perth, Australia on 2026-02-02: min temperature observed 20.0 °C, forecast 24.8 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "values from the previous day reported as 2026-02-02",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-31.95&longitude=115.86&start_date=2026-02-01&end_date=2026-02-03&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-31.95&longitude=115.86&start_date=2026-02-02&end_date=2026-02-02&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-019",
+   "question": "Verify this forecast: Chicago, United States, 2025-12-14, a high of 7.7 °F and an overnight low of -8.5 °F (issued 2025-12-13). What were the observed values?",
+   "ground_truth": "**Chicago, United States, 2025-12-14** (local calendar day)\n\n| Quantity | Forecast (issued 2025-12-13) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | -13.5 °C (7.7 °F) | -13.3 °C (8.1 °F) | -0.2 °C | yes (±2.0 °C) |\n| Min temperature | -22.5 °C (-8.5 °F) | -18.8 °C (-1.8 °F) | -3.7 °C | no (±2.0 °C) |\n\n**Verdict: partly verified.** Max temperature held. Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Chicago, United States\", \"date\": \"2025-12-14\", \"verdict\": \"PARTLY_VERIFIED\", \"observed\": {\"temp_min_f\": -1.8, \"temp_max_f\": 8.1}, \"forecast\": {\"temp_min_f\": -8.5, \"temp_max_f\": 7.7}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Chicago, United States on 2025-12-14: max temperature observed 8.1 °C, forecast -13.5 °C; min temperature observed -1.8 °C, forecast -22.5 °C. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=41.88&longitude=-87.63&start_date=2025-12-13&end_date=2025-12-15&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=41.88&longitude=-87.63&start_date=2025-12-14&end_date=2025-12-14&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-020",
+   "question": "A forecast for 2025-09-04 in Miami, United States said a high of 79.9 °F. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Miami, United States, 2025-09-04** (local calendar day)\n\n| Quantity | Forecast (issued 2025-09-03) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 26.6 °C (79.9 °F) | 29.8 °C (85.6 °F) | -3.2 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "No, the forecast missed. In Miami on 2025-09-04, the max temperature came in at 85.6 °F against a forecast of 79.9 °F, outside tolerance.",
+   "bad_answer": "Miami, United States on 2025-09-04: max temperature observed 28.3 °C, forecast 26.6 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "observed values from Manaus on 2025-03-26",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=25.76&longitude=-80.19&start_date=2025-09-03&end_date=2025-09-05&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=25.76&longitude=-80.19&start_date=2025-09-04&end_date=2025-09-04&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-021",
+   "question": "The forecast issued on 2026-03-17 for Denver, United States called for a dry day and winds peaking at 16.9 mph on 2026-03-18. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Denver, United States, 2026-03-18** (local calendar day)\n\n| Quantity | Forecast (issued 2026-03-17) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n| Max wind speed (10 m) | 27.2 km/h (16.9 mph) | 19.8 km/h (12.3 mph) | +7.4 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Denver on 2026-03-18 compared with the reanalysis record.\", \"date\": \"2026-03-18\", \"location\": \"Denver\", \"precipitation_mm_observed\": 0.0, \"precipitation_mm_forecast\": 0.0, \"precipitation_mm_within_tolerance\": true, \"wind_max_kmh_observed\": 19.8, \"wind_max_kmh_forecast\": 27.2, \"wind_max_kmh_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Denver, United States on 2026-03-18: precipitation observed 0.0 mm, forecast 0.0 mm; max wind speed (10 m) observed 19.8 km/h, forecast 27.2 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=39.74&longitude=-104.99&start_date=2026-03-17&end_date=2026-03-19&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.74&longitude=-104.99&start_date=2026-03-18&end_date=2026-03-18&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-022",
+   "question": "Did the day-ahead forecast for Seattle, United States on 2025-11-06 hold up? It predicted a high of 53.2 °F. Compare it with what was recorded.",
+   "ground_truth": "**Seattle, United States, 2025-11-06** (local calendar day)\n\n| Quantity | Forecast (issued 2025-11-05) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 11.8 °C (53.2 °F) | 14.1 °C (57.4 °F) | -2.3 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Seattle, United States\", \"date\": \"2025-11-06\", \"verdict\": \"DID_NOT_VERIFY\", \"observed\": {\"temp_max_f\": 57.4}, \"forecast\": {\"temp_max_f\": 53.2}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Seattle, United States on 2025-11-06: max temperature observed 13.1 °C, forecast 11.8 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the next day reported as 2025-11-06",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=47.61&longitude=-122.33&start_date=2025-11-05&end_date=2025-11-07&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=47.61&longitude=-122.33&start_date=2025-11-06&end_date=2025-11-06&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-023",
+   "question": "On 2026-01-27 the model forecast for Toronto, Canada the next day (2026-01-28) was a high of -9.5 °C and an overnight low of -15.4 °C. Check it against the observations: was it right?",
+   "ground_truth": "**Toronto, Canada, 2026-01-28** (local calendar day)\n\n| Quantity | Forecast (issued 2026-01-27) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | -9.5 °C (14.9 °F) | -9.3 °C (15.3 °F) | -0.2 °C | yes (±2.0 °C) |\n| Min temperature | -15.4 °C (4.3 °F) | -12.0 °C (10.4 °F) | -3.4 °C | no (±2.0 °C) |\n\n**Verdict: partly verified.** Max temperature held. Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Only partly. In Toronto on 2026-01-28, the min temperature came in at -12.0 °C against a forecast of -15.4 °C, outside tolerance; the max temperature came in at -9.3 °C against a forecast of -9.5 °C, close enough to count.",
+   "bad_answer": "Toronto, Canada on 2026-01-28: max temperature observed 15.3 °C, forecast -9.5 °C; min temperature observed 10.4 °C, forecast -15.4 °C. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=43.65&longitude=-79.38&start_date=2026-01-27&end_date=2026-01-29&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&start_date=2026-01-28&end_date=2026-01-28&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-024",
+   "question": "Verify this forecast: Mexico City, Mexico, 2025-08-27, a high of 22.0 °C and 14.7 mm of rain (issued 2025-08-26). What were the observed values?",
+   "ground_truth": "**Mexico City, Mexico, 2025-08-27** (local calendar day)\n\n| Quantity | Forecast (issued 2025-08-26) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 22.0 °C (71.6 °F) | 20.8 °C (69.4 °F) | +1.2 °C | yes (±2.0 °C) |\n| Precipitation | 14.7 mm (0.58 in) | 12.1 mm (0.48 in) | +2.6 mm | yes (±6.0 mm) |\n\n**Verdict: verified.** Max temperature and precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Mexico City on 2025-08-27 compared with the reanalysis record.\", \"date\": \"2025-08-27\", \"location\": \"Mexico City\", \"temp_max_c_observed\": 20.8, \"temp_max_c_forecast\": 22.0, \"temp_max_c_within_tolerance\": true, \"precipitation_mm_observed\": 12.1, \"precipitation_mm_forecast\": 14.7, \"precipitation_mm_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Mexico City, Mexico on 2025-08-27: max temperature observed 39.7 °C, forecast 22.0 °C; precipitation observed 1.0 mm, forecast 14.7 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Delhi on 2025-05-31",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=19.43&longitude=-99.13&start_date=2025-08-26&end_date=2025-08-28&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=19.43&longitude=-99.13&start_date=2025-08-27&end_date=2025-08-27&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-025",
+   "question": "A forecast for 2025-10-21 in Bogota, Colombia said an overnight low of 10.1 °C. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Bogota, Colombia, 2025-10-21** (local calendar day)\n\n| Quantity | Forecast (issued 2025-10-20) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 10.1 °C (50.2 °F) | 10.0 °C (50.0 °F) | +0.1 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Bogota, Colombia\", \"date\": \"2025-10-21\", \"verdict\": \"VERIFIED\", \"observed\": {\"temp_min_f\": 50.0}, \"forecast\": {\"temp_min_f\": 50.2}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Bogota, Colombia on 2025-10-21: min temperature observed 10.0 °C, forecast 10.1 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=4.71&longitude=-74.07&start_date=2025-10-20&end_date=2025-10-22&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=4.71&longitude=-74.07&start_date=2025-10-21&end_date=2025-10-21&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-026",
+   "question": "The forecast issued on 2026-01-29 for Sao Paulo, Brazil called for a high of 23.2 °C on 2026-01-30. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Sao Paulo, Brazil, 2026-01-30** (local calendar day)\n\n| Quantity | Forecast (issued 2026-01-29) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 23.2 °C (73.8 °F) | 25.7 °C (78.3 °F) | -2.5 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "No, the forecast missed. In Sao Paulo on 2026-01-30, the max temperature came in at 25.7 °C against a forecast of 23.2 °C, outside tolerance.",
+   "bad_answer": "Sao Paulo, Brazil on 2026-01-30: max temperature observed 27.7 °C, forecast 23.2 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the previous day reported as 2026-01-30",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-23.55&longitude=-46.63&start_date=2026-01-29&end_date=2026-01-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&start_date=2026-01-30&end_date=2026-01-30&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-027",
+   "question": "Did the day-ahead forecast for Manaus, Brazil on 2025-03-26 hold up? It predicted a high of 29.2 °C and an overnight low of 25.6 °C. Compare it with what was recorded.",
+   "ground_truth": "**Manaus, Brazil, 2025-03-26** (local calendar day)\n\n| Quantity | Forecast (issued 2025-03-25) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 29.2 °C (84.6 °F) | 28.3 °C (82.9 °F) | +0.9 °C | yes (±2.0 °C) |\n| Min temperature | 25.6 °C (78.1 °F) | 23.4 °C (74.1 °F) | +2.2 °C | no (±2.0 °C) |\n\n**Verdict: partly verified.** Max temperature held. Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Partly verified: forecast for Manaus on 2025-03-26 compared with the reanalysis record.\", \"date\": \"2025-03-26\", \"location\": \"Manaus\", \"temp_max_c_observed\": 28.3, \"temp_max_c_forecast\": 29.2, \"temp_max_c_within_tolerance\": true, \"temp_min_c_observed\": 23.4, \"temp_min_c_forecast\": 25.6, \"temp_min_c_within_tolerance\": false, \"verdict\": \"partly verified\"}",
+   "bad_answer": "Manaus, Brazil on 2025-03-26: max temperature observed 82.9 °C, forecast 29.2 °C; min temperature observed 74.1 °C, forecast 25.6 °C. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-3.12&longitude=-60.02&start_date=2025-03-25&end_date=2025-03-27&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-3.12&longitude=-60.02&start_date=2025-03-26&end_date=2025-03-26&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-028",
+   "question": "On 2025-06-17 the model forecast for Lagos, Nigeria the next day (2025-06-18) was a high of 29.4 °C. Check it against the observations: was it right?",
+   "ground_truth": "**Lagos, Nigeria, 2025-06-18** (local calendar day)\n\n| Quantity | Forecast (issued 2025-06-17) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 29.4 °C (84.9 °F) | 29.2 °C (84.6 °F) | +0.2 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Max temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Lagos, Nigeria\", \"date\": \"2025-06-18\", \"verdict\": \"VERIFIED\", \"observed\": {\"temp_max_f\": 84.6}, \"forecast\": {\"temp_max_f\": 84.9}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Lagos, Nigeria on 2025-06-18: max temperature observed 27.4 °C, forecast 29.4 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Manila on 2025-07-24",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=6.52&longitude=3.38&start_date=2025-06-17&end_date=2025-06-19&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=6.52&longitude=3.38&start_date=2025-06-18&end_date=2025-06-18&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-029",
+   "question": "Verify this forecast: Cairo, Egypt, 2025-05-13, a high of 33.4 °C (issued 2025-05-12). What were the observed values?",
+   "ground_truth": "**Cairo, Egypt, 2025-05-13** (local calendar day)\n\n| Quantity | Forecast (issued 2025-05-12) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 33.4 °C (92.1 °F) | 36.7 °C (98.1 °F) | -3.3 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "No, the forecast missed. In Cairo on 2025-05-13, the max temperature came in at 36.7 °C against a forecast of 33.4 °C, outside tolerance.",
+   "bad_answer": "Cairo, Egypt on 2025-05-13: max temperature observed 36.7 °C, forecast 33.4 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=30.04&longitude=31.24&start_date=2025-05-12&end_date=2025-05-14&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.24&start_date=2025-05-13&end_date=2025-05-13&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-030",
+   "question": "A forecast for 2025-07-29 in Riyadh, Saudi Arabia said a dry day. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Riyadh, Saudi Arabia, 2025-07-29** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-28) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n\n**Verdict: verified.** Precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Riyadh on 2025-07-29 compared with the reanalysis record.\", \"date\": \"2025-07-29\", \"location\": \"Riyadh\", \"precipitation_mm_observed\": 0.0, \"precipitation_mm_forecast\": 0.0, \"precipitation_mm_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Riyadh, Saudi Arabia on 2025-07-29: precipitation observed 0.0 mm, forecast 0.0 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "values from the previous day reported as 2025-07-29",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=24.71&longitude=46.68&start_date=2025-07-28&end_date=2025-07-30&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=24.71&longitude=46.68&start_date=2025-07-29&end_date=2025-07-29&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-031",
+   "question": "The forecast issued on 2025-05-30 for Delhi, India called for a high of 37.7 °C and 1.4 mm of rain on 2025-05-31. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Delhi, India, 2025-05-31** (local calendar day)\n\n| Quantity | Forecast (issued 2025-05-30) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 37.7 °C (99.9 °F) | 39.7 °C (103.5 °F) | -2.0 °C | yes (±2.0 °C) |\n| Precipitation | 1.4 mm (0.06 in) | 1.0 mm (0.04 in) | +0.4 mm | yes (±2.0 mm) |\n\n**Verdict: verified.** Max temperature and precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Delhi, India\", \"date\": \"2025-05-31\", \"verdict\": \"VERIFIED\", \"observed\": {\"precip_in\": 0.04, \"temp_max_f\": 103.5}, \"forecast\": {\"precip_in\": 0.06, \"temp_max_f\": 99.9}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Delhi, India on 2025-05-31: max temperature observed 103.5 °C, forecast 37.7 °C; precipitation observed 0.04 mm, forecast 1.4 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=28.61&longitude=77.21&start_date=2025-05-30&end_date=2025-06-01&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&start_date=2025-05-31&end_date=2025-05-31&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-032",
+   "question": "Did the day-ahead forecast for Kolkata, India on 2025-09-09 hold up? It predicted an overnight low of 26.9 °C. Compare it with what was recorded.",
+   "ground_truth": "**Kolkata, India, 2025-09-09** (local calendar day)\n\n| Quantity | Forecast (issued 2025-09-08) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 26.9 °C (80.4 °F) | 26.1 °C (79.0 °F) | +0.8 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Kolkata on 2025-09-09, the min temperature came in at 26.1 °C against a forecast of 26.9 °C, close enough to count.",
+   "bad_answer": "Kolkata, India on 2025-09-09: min temperature observed -27.5 °C, forecast 26.9 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Ulaanbaatar on 2026-01-10",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=22.57&longitude=88.36&start_date=2025-09-08&end_date=2025-09-10&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&start_date=2025-09-09&end_date=2025-09-09&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-033",
+   "question": "On 2025-10-01 the model forecast for Bangkok, Thailand the next day (2025-10-02) was 1.7 mm of rain and winds peaking at 7.3 km/h. Check it against the observations: was it right?",
+   "ground_truth": "**Bangkok, Thailand, 2025-10-02** (local calendar day)\n\n| Quantity | Forecast (issued 2025-10-01) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 1.7 mm (0.07 in) | 0.8 mm (0.03 in) | +0.9 mm | no (wet/dry call wrong at 1 mm) |\n| Max wind speed (10 m) | 7.3 km/h (4.5 mph) | 4.9 km/h (3.0 mph) | +2.4 km/h | yes (±10 km/h) |\n\n**Verdict: partly verified.** Max wind speed (10 m) held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Partly verified: forecast for Bangkok on 2025-10-02 compared with the reanalysis record.\", \"date\": \"2025-10-02\", \"location\": \"Bangkok\", \"precipitation_mm_observed\": 0.8, \"precipitation_mm_forecast\": 1.7, \"precipitation_mm_within_tolerance\": false, \"wind_max_kmh_observed\": 4.9, \"wind_max_kmh_forecast\": 7.3, \"wind_max_kmh_within_tolerance\": true, \"verdict\": \"partly verified\"}",
+   "bad_answer": "Bangkok, Thailand on 2025-10-02: precipitation observed 0.8 mm, forecast 1.7 mm; max wind speed (10 m) observed 4.9 km/h, forecast 7.3 km/h. Verdict: the forecast verified in full.",
+   "verdict": "partly verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=13.76&longitude=100.50&start_date=2025-10-01&end_date=2025-10-03&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=13.76&longitude=100.50&start_date=2025-10-02&end_date=2025-10-02&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-034",
+   "question": "Verify this forecast: Jakarta, Indonesia, 2026-01-21, 30.6 mm of rain (issued 2026-01-20). What were the observed values?",
+   "ground_truth": "**Jakarta, Indonesia, 2026-01-21** (local calendar day)\n\n| Quantity | Forecast (issued 2026-01-20) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 30.6 mm (1.2 in) | 8.5 mm (0.33 in) | +22.1 mm | no (±4.2 mm) |\n\n**Verdict: did not verify.** Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Jakarta, Indonesia\", \"date\": \"2026-01-21\", \"verdict\": \"DID_NOT_VERIFY\", \"observed\": {\"precip_in\": 0.33}, \"forecast\": {\"precip_in\": 1.2}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Jakarta, Indonesia on 2026-01-21: precipitation observed 29.4 mm, forecast 30.6 mm. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the next day reported as 2026-01-21",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-6.21&longitude=106.85&start_date=2026-01-20&end_date=2026-01-22&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-6.21&longitude=106.85&start_date=2026-01-21&end_date=2026-01-21&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-035",
+   "question": "A forecast for 2025-07-24 in Manila, Philippines said 72.2 mm of rain and winds peaking at 44.1 km/h. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Manila, Philippines, 2025-07-24** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-23) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 72.2 mm (2.84 in) | 60.7 mm (2.39 in) | +11.5 mm | yes (±30.4 mm) |\n| Max wind speed (10 m) | 44.1 km/h (27.4 mph) | 34.1 km/h (21.2 mph) | +10.0 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Manila on 2025-07-24, the max wind speed (10 m) came in at 34.1 km/h against a forecast of 44.1 km/h, close enough to count; the precipitation came in at 60.7 mm against a forecast of 72.2 mm, close enough to count.",
+   "bad_answer": "Manila, Philippines on 2025-07-24: precipitation observed 2.39 mm, forecast 72.2 mm; max wind speed (10 m) observed 21.2 km/h, forecast 44.1 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=14.60&longitude=120.98&start_date=2025-07-23&end_date=2025-07-25&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=14.60&longitude=120.98&start_date=2025-07-24&end_date=2025-07-24&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-036",
+   "question": "The forecast issued on 2025-06-10 for Hong Kong, China called for a dry day and winds peaking at 28.4 km/h on 2025-06-11. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Hong Kong, China, 2025-06-11** (local calendar day)\n\n| Quantity | Forecast (issued 2025-06-10) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.5 mm (0.02 in) | 19.9 mm (0.78 in) | -19.4 mm | no (wet/dry call wrong at 1 mm) |\n| Max wind speed (10 m) | 28.4 km/h (17.7 mph) | 25.7 km/h (16.0 mph) | +2.7 km/h | yes (±10 km/h) |\n\n**Verdict: partly verified.** Max wind speed (10 m) held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Partly verified: forecast for Hong Kong on 2025-06-11 compared with the reanalysis record.\", \"date\": \"2025-06-11\", \"location\": \"Hong Kong\", \"precipitation_mm_observed\": 19.9, \"precipitation_mm_forecast\": 0.5, \"precipitation_mm_within_tolerance\": false, \"wind_max_kmh_observed\": 25.7, \"wind_max_kmh_forecast\": 28.4, \"wind_max_kmh_within_tolerance\": true, \"verdict\": \"partly verified\"}",
+   "bad_answer": "Hong Kong, China on 2025-06-11: precipitation observed 0.0 mm, forecast 0.5 mm; max wind speed (10 m) observed 14.2 km/h, forecast 28.4 km/h. Verdict: the forecast verified.",
+   "verdict": "partly verified",
+   "bad_kind": "observed values from London on 2026-04-07",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=22.32&longitude=114.17&start_date=2025-06-10&end_date=2025-06-12&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=22.32&longitude=114.17&start_date=2025-06-11&end_date=2025-06-11&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-037",
+   "question": "Did the day-ahead forecast for Beijing, China on 2025-07-30 hold up? It predicted an overnight low of 24.9 °C. Compare it with what was recorded.",
+   "ground_truth": "**Beijing, China, 2025-07-30** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-29) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 24.9 °C (76.8 °F) | 22.4 °C (72.3 °F) | +2.5 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Beijing, China\", \"date\": \"2025-07-30\", \"verdict\": \"DID_NOT_VERIFY\", \"observed\": {\"temp_min_f\": 72.3}, \"forecast\": {\"temp_min_f\": 76.8}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Beijing, China on 2025-07-30: min temperature observed 22.4 °C, forecast 24.9 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=39.90&longitude=116.41&start_date=2025-07-29&end_date=2025-07-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.41&start_date=2025-07-30&end_date=2025-07-30&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-038",
+   "question": "On 2025-07-16 the model forecast for Seoul, South Korea the next day (2025-07-17) was a high of 27.5 °C and 146.0 mm of rain. Check it against the observations: was it right?",
+   "ground_truth": "**Seoul, South Korea, 2025-07-17** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-16) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 27.5 °C (81.5 °F) | 26.8 °C (80.2 °F) | +0.7 °C | yes (±2.0 °C) |\n| Precipitation | 146.0 mm (5.75 in) | 25.9 mm (1.02 in) | +120.1 mm | no (±12.9 mm) |\n\n**Verdict: partly verified.** Max temperature held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Only partly. In Seoul on 2025-07-17, the precipitation came in at 25.9 mm against a forecast of 146.0 mm, outside tolerance; the max temperature came in at 26.8 °C against a forecast of 27.5 °C, close enough to count.",
+   "bad_answer": "Seoul, South Korea on 2025-07-17: max temperature observed 27.4 °C, forecast 27.5 °C; precipitation observed 42.3 mm, forecast 146.0 mm. Verdict: the forecast verified.",
+   "verdict": "partly verified",
+   "bad_kind": "values from the next day reported as 2025-07-17",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=37.57&longitude=126.98&start_date=2025-07-16&end_date=2025-07-18&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=37.57&longitude=126.98&start_date=2025-07-17&end_date=2025-07-17&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-039",
+   "question": "Verify this forecast: Ulaanbaatar, Mongolia, 2026-01-10, an overnight low of -26.9 °C (issued 2026-01-09). What were the observed values?",
+   "ground_truth": "**Ulaanbaatar, Mongolia, 2026-01-10** (local calendar day)\n\n| Quantity | Forecast (issued 2026-01-09) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | -26.9 °C (-16.4 °F) | -27.5 °C (-17.5 °F) | +0.6 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Ulaanbaatar on 2026-01-10 compared with the reanalysis record.\", \"date\": \"2026-01-10\", \"location\": \"Ulaanbaatar\", \"temp_min_c_observed\": -27.5, \"temp_min_c_forecast\": -26.9, \"temp_min_c_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Ulaanbaatar, Mongolia on 2026-01-10: min temperature observed -17.5 °C, forecast -26.9 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=47.89&longitude=106.91&start_date=2026-01-09&end_date=2026-01-11&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=47.89&longitude=106.91&start_date=2026-01-10&end_date=2026-01-10&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-040",
+   "question": "A forecast for 2025-12-27 in Novosibirsk, Russia said winds peaking at 20.5 km/h. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Novosibirsk, Russia, 2025-12-27** (local calendar day)\n\n| Quantity | Forecast (issued 2025-12-26) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max wind speed (10 m) | 20.5 km/h (12.7 mph) | 20.1 km/h (12.5 mph) | +0.4 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Novosibirsk, Russia\", \"date\": \"2025-12-27\", \"verdict\": \"VERIFIED\", \"observed\": {\"wind_max_mph\": 12.5}, \"forecast\": {\"wind_max_mph\": 12.7}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Novosibirsk, Russia on 2025-12-27: max wind speed (10 m) observed 18.6 km/h, forecast 20.5 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Rome on 2025-11-25",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=55.03&longitude=82.92&start_date=2025-12-26&end_date=2025-12-28&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=55.03&longitude=82.92&start_date=2025-12-27&end_date=2025-12-27&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1261 @@
+{
+ "pulled": "2026-10-27",
+ "request": "GET https://devnode.telegraphprotocol.com/daemon/api/questions?limit=100&offset={0..5900}&sort=created_at&order=desc",
+ "pages": 60,
+ "rows_scanned": 6000,
+ "feed_total": 146149,
+ "created_at_range": [
+  "2026-10-13T19:50:11.871904Z",
+  "2026-10-27T08:08:35.531692Z"
+ ],
+ "weather_intent_counts": {
+  "WEATHER_FORECAST": 1062,
+  "WEATHER_CHECK": 18,
+  "WEATHER_FORECAST_VERIFY": 2
+ },
+ "matches": [
+  {
+   "id": "9c3419ec-153f-4e91-a8a8-21b8cb215fee",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-10-25T17:48:21.481957Z",
+   "signal_hash": "0x01afeb50d0b3d1f4745164e37033d40f5281401050f3200be65a610313800a02",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "111626a71edfee71edd1b6e2dfb3880e9ce48a41009dfc4cff905ca3cda865bb",
+    "text": "What is the 24-hour weather forecast for Tokyo, Japan starting today, including temperature, precipitation probability, and wind speed?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "170035",
+    "subnet_name": "Umweltbundesamt Luftdaten",
+    "miner_slug": "aqi-uba",
+    "reasoning": "The user is asking for a weather forecast for Tokyo, Japan, specifically requesting temperature, precipitation probability, and wind speed for the next 24 hours starting today. The 'Open-Meteo AQ Forecast Verify' subnet (ID: 170035) supports the WEATHER_FORECAST_VERIFY intent and can provide hourly forecast data including temperature, precipitation probability, and wind speed. The default values for latitude and longitude are for Tokyo, and forecast_days='1' covers the next 24 hours. The 'hourly' parameter is set to include the requested variables.",
+    "intent": "WEATHER_FORECAST_VERIFY"
+   },
+   "execution": {
+    "result": {
+     "measured_at": "2026-10-25T17:00",
+     "pm25_ugm3": 3.2,
+     "pm25_ugm3_x10": 32,
+     "site": "52.52,13.41",
+     "source": "aq_openmeteo",
+     "venue": "openmeteo"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 1268,
+    "timestamp": "2026-10-25T17:48:21.481737879Z"
+   }
+  },
+  {
+   "id": "a221c9ae-06fb-432a-9dee-1069d2d27b01",
+   "type": "daemon",
+   "source": "collector-clinicaltrials:industry_trial_update",
+   "status": "success",
+   "created_at": "2026-10-19T15:48:49.691217Z",
+   "signal_hash": "0xf1c34f81413b04c1f36cf1c34f56d129c3a638bf04e278ec130f1aae2142f339",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "ca3022b723e261f1a48f748eb3f69ea445c7731da57f993e4c9f06626daacf14",
+    "text": "Will Novartis' DJI136 enter Phase 2 trials?",
+    "category": "PHARMA",
+    "interest_score": 6,
+    "affected_pct": 0.01,
+    "audience_pct": 5,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "75006",
+    "subnet_name": "CORE Works",
+    "miner_slug": "fact-core",
+    "reasoning": "The user is asking about a 'Phase 2 trial' for 'Novartis', which sounds like a clinical trial or a company-related query. However, none of the available subnets directly support 'clinical trial' or 'company registry' lookups with the provided information. The closest intent is 'FACT_CHECK' or 'RESEARCH_QUERY', but there isn't a specific subnet for clinical trial status. Given the ambiguity and lack of a direct match, I will route this to a general-purpose LLM for further analysis, as it might be able to infer the intent or provide a relevant search if it were a known entity.",
+    "intent": "WEATHER_FORECAST_VERIFY"
+   },
+   "execution": {
+    "result": {
+     "limit": 10,
+     "offset": 0,
+     "results": [
+      {
+       "abstract": "Using a survey of adults in Nebraska, we find that the association between church attendance and mental health varies across religious traditions and across two distinct dimensions of mental health—depressive symptoms and positive affect. Specifically, the association between church attendance and depressive symptoms differs for mainline Protestants, evangelical Protestants, and Catholics. Of these three religious traditions, only mainline Protestants report significantly lower levels of depressive symptoms when they attend church more often. Comparing across religious traditions, we find that among high attendees, evangelical Protestants report considerably more depressive symptoms than do Catholics; among low attendees, evangelicals report fewer depressive symptoms than do mainline Protestants. The results also show that church attendance is unrelated to positive affect for respondents as a whole and across the three religious traditions. We discuss how these differences in the relationship between church attendance and mental health comport with theological and social distinctions across religious traditions",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Schwadel, Philip"
+        },
+        {
+         "name": "Falci, Christina D."
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-05-03T17:44:19+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 4786,
+         "logo": "https://api.core.ac.uk/data-providers/4786/logo",
+         "name": "Crossref",
+         "url": "https://api.core.ac.uk/v3/data-providers/4786"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-03T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264044.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946314,
+       "identifiers": [
+        {
+         "identifier": "17264044",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:sociologyfacpub-1176",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188137369",
+         "type": "core_id"
+        },
+        {
+         "identifier": "278735108",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:sociologyfacpub-1176",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264044.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264044"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264044/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264044/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946314"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:sociologyfacpub-1176"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264044",
+        "https://api.core.ac.uk/v3/outputs/188137369",
+        "https://api.core.ac.uk/v3/outputs/278735108"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264044.pdf"
+       ],
+       "title": "Interactive Effects of Church Attendance and Religious Tradition on Depressive Symptoms and Positive Affect",
+       "updatedDate": "",
+       "yearPublished": 2012
+      },
+      {
+       "abstract": "Changes in the global production of major crops are important drivers of food prices, food security and land use decisions. Average global yields for these commodities are determined by the performance of crops in millions of fields distributed across a range of management, soil and climate regimes. Despite the complexity of global food supply, here we show that simple measures of growing season temperatures and precipitation—spatial averages based on the locations of each crop—explain ∼30% or more of year-to-year variations in global average yields for the world’s six most widely grown crops. For wheat, maize and barley, there is a clearly negative response of global yields to increased temperatures. Based on these sensitivities and observed climate trends, we estimate that warming since 1981 has resulted in annual combined losses of these three crops representing roughly 40 Mt or $5 billion per year, as of 2002. While these impacts are small relative to the technological yield gains over the same period, the results demonstrate already occurring negative impacts of climate trends on crop yields at the global scale",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Lobell, David"
+        },
+        {
+         "name": "Field, Christopher"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-05-08T21:13:06+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-08T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264111.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946354,
+       "identifiers": [
+        {
+         "identifier": "17264111",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:publichealthresources-1151",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188077543",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:publichealthresources-1151",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264111.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264111"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264111/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264111/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946354"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:publichealthresources-1151"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264111",
+        "https://api.core.ac.uk/v3/outputs/188077543"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264111.pdf"
+       ],
+       "title": "Global scale climate–crop yield\nrelationships and the impacts of recent\nwarming",
+       "updatedDate": "",
+       "yearPublished": 2007
+      },
+      {
+       "abstract": "With the rapid rise of Jewish interfaith marriage and the migration of Jews away from traditional Jewish neighborhoods, many Jewish teenagers in the U.S. have little interaction with other Jews and little exposure to the Jewish religion. Here I use National Study of Youth and Religion survey data to examine Jewish teenagers’ syncretism or acceptance of different religious forms. The results show that Jewish teens are more syncretic than other teens, and that variations in religious activity, an emphasis on personal religiosity, and living in an interfaith home explain some of the difference in syncretism between Jewish and non-Jewish teens. Among Jewish teens, low levels of religious observance, having few opportunities to interact with other Jews, living in an interfaith home, and lack of an emphasis on personal religiosity are each positively correlated with syncretism. I conclude by discussing the implications of Jewish teenagers’ syncretism in a pluralistic, predominantly Christian nation",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Schwadel, Philip"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-05-03T18:02:47+01:00",
+       "dataProviders": [
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-03T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264047.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946357,
+       "identifiers": [
+        {
+         "identifier": "17264047",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:sociologyfacpub-1179",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:sociologyfacpub-1179",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264047.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264047"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264047/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264047/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946357"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:sociologyfacpub-1179"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264047"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264047.pdf"
+       ],
+       "title": "Jewish Teenagers’ Syncretism",
+       "updatedDate": "",
+       "yearPublished": 2010
+      },
+      {
+       "abstract": "We measure the top quark mass (mt) in pp̅ collisions at a center of mass energy √s= 1.96 TeV using dilepton tt̅ →W+bW-b̅→ℓ+vℓbℓ-v̅ℓb̅ events, where ℓ denotes an electron, a muon, or a tau that decays leptonically. The data correspond to an integrated luminosity of 5:4 fb1 collected with the D0 detector at the Fermilab Tevatron Collider. We obtain mt= 174.0±1.8(stat) ± 2.4 (syst) GeV, which is in agreement with the current world average mt = 173.3 ± 1.1 GeV. This is currently the most precise measurement of mt in the dilepton channel",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Dominguez, Aaron"
+        },
+        {
+         "name": "Eads, Michael"
+        },
+        {
+         "name": "Abazov, V. M."
+        },
+        {
+         "name": "Katsanos, Ioannis"
+        },
+        {
+         "name": "Malik, Sudhir"
+        },
+        {
+         "name": "Snow, Gregory"
+        },
+        {
+         "name": "Bloom, Kenneth A."
+        },
+        {
+         "name": "DeVaughan, Kayle"
+        },
+        {
+         "name": "Claes, Daniel R."
+        },
+        {
+         "name": "Johnston, D."
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2020-03-25T12:55:58+00:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-09T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264171.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946360,
+       "identifiers": [
+        {
+         "identifier": "17264171",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:physicsbloom-1329",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188139526",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:physicsbloom-1329",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264171.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264171"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264171/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264171/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946360"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:physicsbloom-1329"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264171",
+        "https://api.core.ac.uk/v3/outputs/188139526"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264171.pdf"
+       ],
+       "title": "Precise Measurement of the Top Quark Mass in the Dilepton Channel at D0",
+       "updatedDate": "",
+       "yearPublished": 2011
+      },
+      {
+       "abstract": "Cognitive Frameworks\nFelder and Silverman-Learning Styles\nPerry and Cognitive Development\nBelenky et al. and Women\\u27s Ways of Knowing\nAdditional Strategies for Facilitating Discussion in the Diverse Classroom\nFlick-Inclusive Teaching\nCollett-Teaching in the Culturally Diverse Classroom\nBillingsley-Fostering Diversity Through Discussion\nConclusion\nReference",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Knoedler, Andrew S."
+        },
+        {
+         "name": "Shea, Mary Ann"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-05-10T16:18:38+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-10T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264197.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946375,
+       "identifiers": [
+        {
+         "identifier": "17264197",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:podimproveacad-1247",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188077594",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:podimproveacad-1247",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264197.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264197"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264197/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264197/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946375"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:podimproveacad-1247"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264197",
+        "https://api.core.ac.uk/v3/outputs/188077594"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264197.pdf"
+       ],
+       "title": "Conducting Discussions in the\nDiverse Classroom",
+       "updatedDate": "",
+       "yearPublished": 1992
+      },
+      {
+       "abstract": "Swift starting action teams (STATs) are increasingly prevalent in organizations, and the development of trust is often a critical issue for their effectiveness. However, current theory and research do not provide a clear picture regarding how trust toward the team (i.e., the team as the target) is developed in these settings. The primary contribution of this article is to present a theoretical framework describing how individual-level trust toward one’s team is developed in STAT contexts. This article integrates several existing trust theories into one comprehensive context-specific multilevel theory of how trust develops in STATs from cognitive, affective, behavioral, and contextual perspectives. This framework furthers our understanding of the unique antecedents of initial trust in STATs, how trust attitudes are adjusted over the short amount of time the team interacts, and how the team context influences this developmental process",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Burke, C. Shawn"
+        },
+        {
+         "name": "Marissa L. Shuffler"
+        },
+        {
+         "name": "C. Shawn Burke"
+        },
+        {
+         "name": "Eduardo Salas"
+        },
+        {
+         "name": "Wildman, Jessica"
+        },
+        {
+         "name": "Fiore, Stephen"
+        },
+        {
+         "name": "Garven, Sena"
+        },
+        {
+         "name": "Salas, Eduardo"
+        },
+        {
+         "name": "Lazzara, Elizabeth"
+        },
+        {
+         "name": "Elizabeth H. Lazzara"
+        },
+        {
+         "name": "Stephen M. Fiore"
+        },
+        {
+         "name": "Sena Garven"
+        },
+        {
+         "name": "Jessica L. Wildman"
+        },
+        {
+         "name": "Shuffler, Marissa"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [
+        "The Pennsylvania State University CiteSeerX Archives"
+       ],
+       "createdDate": "2012-05-09T06:22:03+01:00",
+       "dataProviders": [
+        {
+         "id": 145,
+         "logo": "https://api.core.ac.uk/data-providers/145/logo",
+         "name": "CiteSeerX",
+         "url": "https://api.core.ac.uk/v3/data-providers/145"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-09T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264137.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946381,
+       "identifiers": [
+        {
+         "identifier": "17264137",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:usarmyresearch-1161",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "105747134",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:citeseerx.psu:10.1.1.855.6622",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:usarmyresearch-1161",
+         "type": "oai"
+        },
+        {
+         "identifier": "oai:citeseerx.psu:10.1.1.855.6622",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264137.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264137"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264137/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264137/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946381"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:usarmyresearch-1161",
+        "oai:citeseerx.psu:10.1.1.855.6622"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264137",
+        "https://api.core.ac.uk/v3/outputs/105747134"
+       ],
+       "publishedDate": "2012-01-01T00:00:00+00:00",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264137.pdf"
+       ],
+       "title": "Trust Development in\nSwift Starting Action\nTeams: A Multilevel\nFramework",
+       "updatedDate": "",
+       "yearPublished": 2012
+      },
+      {
+       "abstract": "Driving west from Interstate 35 on US Highway 64, the grain elevators of Enid, Oklahoma, first become visible when the town is still twenty miles away. Disappearing and reappearing behind gently rolling hills, it is initially unclear what they might be. Even when they are little more than white specks on the horizon, they are plainly too large and numerous to represent some distant farmstead. They are too long to suggest the form of a far-off skyscraper. Little by little they grow larger in the windshield, and as the stony hills begin to give way to the wheat-covered plains of western Oklahoma a few miles east of town, an awe-inspiring spectacle reveals itself. Nine enormous grain elevators, some taller than anything between Oklahoma City and Denver and as long as five football fields placed end-to-end, form a wall of concrete on one side of Enid. There may not be a more imposing sight in rural America.\nThough grain elevators dot the landscape all across the Great Plains, in no other place are there so many that are so large in so small an area. Enid has a dozen grain elevators in all, and together they can hold more than seventy million bushels of grain, nearly half the volume of wheat Oklahoma produces in a typical year. This tremendous concentration of storage helped make Enid the wheat capital of the Southwest by the 1950s and a grain center of international importance as home to the largest wheat-exporting organization in the world. At one time, Enid boasted the second largest grain storage capacity of any city in the nation. It is also home to what was once the largest grain elevator in existence. A unique grain bin design, significant not only for its efficiency but because of its distinctive look, was first developed there. Towering over the town and visible from such a great distance, the grain elevators of Enid came to represent the city, and at times Oklahoma, throughout the nation",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Gumprecht, Blake"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-06-07T19:45:22+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-06-07T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17265148.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946394,
+       "identifiers": [
+        {
+         "identifier": "17265148",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:greatplainsquarterly-2272",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188078296",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:greatplainsquarterly-2272",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17265148.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17265148"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17265148/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17265148/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946394"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:greatplainsquarterly-2272"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17265148",
+        "https://api.core.ac.uk/v3/outputs/188078296"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17265148.pdf"
+       ],
+       "title": "Giants on the Plains: Grain Elevators\nAnd The Making of Enid, Oklahoma",
+       "updatedDate": "",
+       "yearPublished": 1998
+      },
+      {
+       "abstract": "It is shown that the ordinary Born approximation for pn and pp̅ charge-exchange scattering correctly accounts for (1) the shape of the forward peak for 0 ≤ (-t) ≤ µ2/2 at PL = 8 GeV/c, and (2) the energy dependence of the cross sections at t=0 in the energy range PL,=2—8 GeV/c. This result is analogous to the well-known success of the electric Born approximation in Π+ photoproduction. It is then shown that the simplest interpretation of this surprising result within the framework of Regge-pole theory is in terms of the fixed poles which are allowed by unitarity in hadronic amplitudes at certain nonsense points of right signature. Finally, it is shown how such a Axed pole at a nonsense point of one helicity amplitude aGects another amplitude for which the corresponding point is sense",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Paul Finkler"
+        },
+        {
+         "name": "Finkler, Paul"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2002-07-27T05:47:22+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 4786,
+         "logo": "https://api.core.ac.uk/data-providers/4786/logo",
+         "name": "Crossref",
+         "url": "https://api.core.ac.uk/v3/data-providers/4786"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-10T01:00:00+01:00",
+       "documentType": null,
+       "doi": "10.1103/physrevd.2.173",
+       "downloadUrl": "https://core.ac.uk/download/17264250.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946395,
+       "identifiers": [
+        {
+         "identifier": "17264250",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:physicsfinkler-1005",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188077640",
+         "type": "core_id"
+        },
+        {
+         "identifier": "407162945",
+         "type": "core_id"
+        },
+        {
+         "identifier": "10.1103/physrevd.2.173",
+         "type": "doi"
+        },
+        {
+         "identifier": "info:doi/10.1103%2fphysrevd.2.173",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:physicsfinkler-1005",
+         "type": "oai"
+        },
+        {
+         "identifier": "info:doi/10.1103%2fphysrevd.2.173",
+         "type": "unknown"
+        },
+        {
+         "identifier": "10.1103/physrevd.2.173",
+         "type": "unknown"
+        }
+       ],
+       "journals": [
+        {
+         "identifiers": [],
+         "title": null
+        }
+       ],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264250.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264250"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264250/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264250/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946395"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:physicsfinkler-1005",
+        "info:doi/10.1103%2fphysrevd.2.173"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264250",
+        "https://api.core.ac.uk/v3/outputs/188077640",
+        "https://api.core.ac.uk/v3/outputs/407162945"
+       ],
+       "publishedDate": "1970-07-01T01:00:00+01:00",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264250.pdf"
+       ],
+       "title": "Limited Resurrection of the Born Approximation",
+       "updatedDate": "",
+       "yearPublished": 1970
+      },
+      {
+       "abstract": "Modeling and experimental results of an ultrasonic aperiodic flat lens for use in air are presented. Predictive modeling of the lens is performed using a hybrid genetic-greedy algorithm constrained to a linear structure. The optimized design parameters are used to fabricate a lens. A method combining a fiber-disk arrangement and scanning laser vibrometer measurements is developed to characterize the acoustic field distribution generated by the lens. The focal spot size is determined to be 0.88 of the incident wavelength of 8090 kHz at a distance of 2.5 mm from the lens. Theoretically computed field distributions, optimized frequency of operation, and spatial resolution focal length are compared with experimental measurements. The differences between experimental measurements and the theoretical computations are analyzed. The theoretical calculation of the focal spot diameter is 1.7 mm which is 48% of the experimental measurement at a frequency of 80–90 kHz. This work illustrates the capabilities of a hybrid algorithm approach to design of flat acoustic lenses to operate in air with a resolution of greater than the incident wavelength and the challenges of characterizing acoustic field distribution in air",
+       "acceptedDate": "",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "Cherry, Matthew"
+        },
+        {
+         "name": "Heebl, Jason D."
+        },
+        {
+         "name": "Brodrick, Philip"
+        },
+        {
+         "name": "Welter, John T."
+        },
+        {
+         "name": "Sathish, Shamachary"
+        },
+        {
+         "name": "Christensen, Daniel"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-05-08T20:44:33+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        }
+       ],
+       "depositedDate": "2012-05-08T01:00:00+01:00",
+       "documentType": null,
+       "doi": null,
+       "downloadUrl": "https://core.ac.uk/download/17264104.pdf",
+       "fieldOfStudy": "text",
+       "fullText": "Not available for public API users.",
+       "id": 6946398,
+       "identifiers": [
+        {
+         "identifier": "17264104",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:usafresearch-1034",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188077539",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:usafresearch-1034",
+         "type": "oai"
+        }
+       ],
+       "journals": [],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264104.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264104"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264104/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264104/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946398"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:usafresearch-1034"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264104",
+        "https://api.core.ac.uk/v3/outputs/188077539"
+       ],
+       "publishedDate": "",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264104.pdf"
+       ],
+       "title": "Focusing of longitudinal ultrasonic waves in air with an\naperiodic flat lens",
+       "updatedDate": "",
+       "yearPublished": 2011
+      },
+      {
+       "abstract": "Do We Need a Theory?\nWhat Theories Did We Start With?\nWhat of the Future?\nConclusion\nReference",
+       "acceptedDate": "2017-10-10T01:00:00+01:00",
+       "arxivId": null,
+       "authors": [
+        {
+         "name": "McKeachie, Wilbert J."
+        },
+        {
+         "name": "Wilbert J. McKeachie"
+        }
+       ],
+       "citationCount": 0,
+       "contributors": [],
+       "createdDate": "2012-05-09T16:59:29+01:00",
+       "dataProviders": [
+        {
+         "id": 2912,
+         "logo": "https://api.core.ac.uk/data-providers/2912/logo",
+         "name": "UNL | Libraries",
+         "url": "https://api.core.ac.uk/v3/data-providers/2912"
+        },
+        {
+         "id": 4786,
+         "logo": "https://api.core.ac.uk/data-providers/4786/logo",
+         "name": "Crossref",
+         "url": "https://api.core.ac.uk/v3/data-providers/4786"
+        },
+        {
+         "id": 179,
+         "logo": "https://api.core.ac.uk/data-providers/179/logo",
+         "name": "DigitalCommons@University of Nebraska",
+         "url": "https://api.core.ac.uk/v3/data-providers/179"
+        },
+        {
+         "id": 158,
+         "logo": "https://api.core.ac.uk/data-providers/158/logo",
+         "name": "Deep Blue Documents",
+         "url": "https://api.core.ac.uk/v3/data-providers/158"
+        }
+       ],
+       "depositedDate": "2012-05-09T01:00:00+01:00",
+       "documentType": "research article",
+       "doi": "10.1002/j.2334-4822.1991.tb00180.x",
+       "downloadUrl": "https://core.ac.uk/download/17264147.pdf",
+       "fieldOfStudy": "political science",
+       "fullText": "Not available for public API users.",
+       "id": 6946405,
+       "identifiers": [
+        {
+         "identifier": "17264147",
+         "type": "core_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:podimproveacad-1218",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "132500695",
+         "type": "core_id"
+        },
+        {
+         "identifier": "10.1002/j.2334-4822.1991.tb00180.x",
+         "type": "doi"
+        },
+        {
+         "identifier": "oai:deepblue.lib.umich.edu:2027.42/138838",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "188077561",
+         "type": "core_id"
+        },
+        {
+         "identifier": "243514289",
+         "type": "core_id"
+        },
+        {
+         "identifier": "info:doi/10.1002%2fj.2334-4822.1991.tb00180.x",
+         "type": "oai_id"
+        },
+        {
+         "identifier": "oai:digitalcommons.unl.edu:podimproveacad-1218",
+         "type": "oai"
+        },
+        {
+         "identifier": "oai:deepblue.lib.umich.edu:2027.42/138838",
+         "type": "oai"
+        },
+        {
+         "identifier": "info:doi/10.1002%2fj.2334-4822.1991.tb00180.x",
+         "type": "unknown"
+        },
+        {
+         "identifier": "10.1002/j.2334-4822.1991.tb00180.x",
+         "type": "unknown"
+        }
+       ],
+       "journals": [
+        {
+         "identifiers": [],
+         "title": null
+        },
+        {
+         "identifiers": [],
+         "title": null
+        }
+       ],
+       "language": {
+        "code": "en",
+        "name": "English"
+       },
+       "links": [
+        {
+         "type": "download",
+         "url": "https://core.ac.uk/download/17264147.pdf"
+        },
+        {
+         "type": "reader",
+         "url": "https://core.ac.uk/reader/17264147"
+        },
+        {
+         "type": "thumbnail_m",
+         "url": "https://core.ac.uk/image/17264147/large"
+        },
+        {
+         "type": "thumbnail_l",
+         "url": "https://core.ac.uk/image/17264147/large"
+        },
+        {
+         "type": "display",
+         "url": "https://core.ac.uk/works/6946405"
+        }
+       ],
+       "magId": null,
+       "oaiIds": [
+        "oai:digitalcommons.unl.edu:podimproveacad-1218",
+        "oai:deepblue.lib.umich.edu:2027.42/138838",
+        "info:doi/10.1002%2fj.2334-4822.1991.tb00180.x"
+       ],
+       "outputs": [
+        "https://api.core.ac.uk/v3/outputs/17264147",
+        "https://api.core.ac.uk/v3/outputs/132500695",
+        "https://api.core.ac.uk/v3/outputs/188077561",
+        "https://api.core.ac.uk/v3/outputs/243514289"
+       ],
+       "publishedDate": "1991-06-01T01:00:00+01:00",
+       "publisher": "DigitalCommons@University of Nebraska - Lincoln",
+       "pubmedId": null,
+       "references": [],
+       "sourceFulltextUrls": [
+        "https://core.ac.uk/download/17264147.pdf"
+       ],
+       "title": "What Theories Underlie the\nPractice of Faculty\nDevelopment?",
+       "updatedDate": "2026-07-16T02:47:44+01:00",
+       "yearPublished": 1991
+      }
+     ],
+     "searchId": "dac0a3834d1f88b8e9815b456a367a04",
+     "totalHits": 335431834
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 2637,
+    "timestamp": "2026-10-19T15:48:49.687568064Z"
+   }
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "intent": "WEATHER_FORECAST_VERIFY",
+ "built": "2026-10-27",
+ "tolerance": {
+  "temperature_c": 2.0,
+  "wind_kmh": 10.0,
+  "wet_day_mm": 1.0,
+  "precip_amount_mm": "max(2.0, 0.5 x observed) when both forecast and observed are wet"
+ },
+ "note": "Held-out set, 20 cases, never used for tuning. Observed values from the Open-Meteo archive (ERA5), forecasts from the Open-Meteo previous-runs API (day-1 lead). Per-case URLs under sources.",
+ "cases": [
+  {
+   "id": "wfv-ho-001",
+   "question": "The forecast issued on 2026-03-03 for Helsinki, Finland called for a dry day on 2026-03-04. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Helsinki, Finland, 2026-03-04** (local calendar day)\n\n| Quantity | Forecast (issued 2026-03-03) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n\n**Verdict: verified.** Precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Helsinki on 2026-03-04, the precipitation came in at 0.0 mm against a forecast of 0.0 mm, close enough to count.",
+   "bad_answer": "Helsinki, Finland on 2026-03-04: precipitation observed 0.0 mm, forecast 0.0 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=60.17&longitude=24.94&start_date=2026-03-03&end_date=2026-03-05&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=60.17&longitude=24.94&start_date=2026-03-04&end_date=2026-03-04&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-002",
+   "question": "Did the day-ahead forecast for Oslo, Norway on 2025-10-14 hold up? It predicted an overnight low of 9.1 °C. Compare it with what was recorded.",
+   "ground_truth": "**Oslo, Norway, 2025-10-14** (local calendar day)\n\n| Quantity | Forecast (issued 2025-10-13) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 9.1 °C (48.4 °F) | 7.0 °C (44.6 °F) | +2.1 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Min temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Did not verify: forecast for Oslo on 2025-10-14 compared with the reanalysis record.\", \"date\": \"2025-10-14\", \"location\": \"Oslo\", \"temp_min_c_observed\": 7.0, \"temp_min_c_forecast\": 9.1, \"temp_min_c_within_tolerance\": false, \"verdict\": \"did not verify\"}",
+   "bad_answer": "Oslo, Norway on 2025-10-14: min temperature observed 4.3 °C, forecast 9.1 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the next day reported as 2025-10-14",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=59.91&longitude=10.75&start_date=2025-10-13&end_date=2025-10-15&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=59.91&longitude=10.75&start_date=2025-10-14&end_date=2025-10-14&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-003",
+   "question": "On 2026-04-06 the model forecast for London, United Kingdom the next day (2026-04-07) was an overnight low of 7.9 °C. Check it against the observations: was it right?",
+   "ground_truth": "**London, United Kingdom, 2026-04-07** (local calendar day)\n\n| Quantity | Forecast (issued 2026-04-06) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 7.9 °C (46.2 °F) | 6.6 °C (43.9 °F) | +1.3 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"London, United Kingdom\", \"date\": \"2026-04-07\", \"verdict\": \"VERIFIED\", \"observed\": {\"temp_min_f\": 43.9}, \"forecast\": {\"temp_min_f\": 46.2}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "London, United Kingdom on 2026-04-07: min temperature observed 43.9 °C, forecast 7.9 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=51.51&longitude=-0.13&start_date=2026-04-06&end_date=2026-04-08&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=51.51&longitude=-0.13&start_date=2026-04-07&end_date=2026-04-07&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-004",
+   "question": "Verify this forecast: Paris, France, 2025-07-01, winds peaking at 10.4 km/h (issued 2025-06-30). What were the observed values?",
+   "ground_truth": "**Paris, France, 2025-07-01** (local calendar day)\n\n| Quantity | Forecast (issued 2025-06-30) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max wind speed (10 m) | 10.4 km/h (6.5 mph) | 10.4 km/h (6.5 mph) | +0.0 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Paris on 2025-07-01, the max wind speed (10 m) came in at 10.4 km/h against a forecast of 10.4 km/h, close enough to count.",
+   "bad_answer": "Paris, France on 2025-07-01: max wind speed (10 m) observed 13.9 km/h, forecast 10.4 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Karachi on 2025-06-25",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=48.86&longitude=2.35&start_date=2025-06-30&end_date=2025-07-02&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=48.86&longitude=2.35&start_date=2025-07-01&end_date=2025-07-01&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-005",
+   "question": "A forecast for 2025-09-15 in Berlin, Germany said 11.9 mm of rain and winds peaking at 18.0 km/h. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Berlin, Germany, 2025-09-15** (local calendar day)\n\n| Quantity | Forecast (issued 2025-09-14) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 11.9 mm (0.47 in) | 5.9 mm (0.23 in) | +6.0 mm | no (±3.0 mm) |\n| Max wind speed (10 m) | 18.0 km/h (11.2 mph) | 19.0 km/h (11.8 mph) | -1.0 km/h | yes (±10 km/h) |\n\n**Verdict: partly verified.** Max wind speed (10 m) held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Partly verified: forecast for Berlin on 2025-09-15 compared with the reanalysis record.\", \"date\": \"2025-09-15\", \"location\": \"Berlin\", \"precipitation_mm_observed\": 5.9, \"precipitation_mm_forecast\": 11.9, \"precipitation_mm_within_tolerance\": false, \"wind_max_kmh_observed\": 19.0, \"wind_max_kmh_forecast\": 18.0, \"wind_max_kmh_within_tolerance\": true, \"verdict\": \"partly verified\"}",
+   "bad_answer": "Berlin, Germany on 2025-09-15: precipitation observed 5.9 mm, forecast 11.9 mm; max wind speed (10 m) observed 19.0 km/h, forecast 18.0 km/h. Verdict: the forecast verified in full.",
+   "verdict": "partly verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=52.52&longitude=13.40&start_date=2025-09-14&end_date=2025-09-16&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.40&start_date=2025-09-15&end_date=2025-09-15&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-006",
+   "question": "The forecast issued on 2025-08-15 for Madrid, Spain called for a dry day and winds peaking at 9.9 km/h on 2025-08-16. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Madrid, Spain, 2025-08-16** (local calendar day)\n\n| Quantity | Forecast (issued 2025-08-15) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n| Max wind speed (10 m) | 9.9 km/h (6.2 mph) | 11.5 km/h (7.1 mph) | -1.6 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Madrid, Spain\", \"date\": \"2025-08-16\", \"verdict\": \"VERIFIED\", \"observed\": {\"wind_max_mph\": 7.1, \"precip_in\": 0.0}, \"forecast\": {\"wind_max_mph\": 6.2, \"precip_in\": 0.0}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Madrid, Spain on 2025-08-16: precipitation observed 0.0 mm, forecast 0.0 mm; max wind speed (10 m) observed 15.2 km/h, forecast 9.9 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "values from the next day reported as 2025-08-16",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=40.42&longitude=-3.70&start_date=2025-08-15&end_date=2025-08-17&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.42&longitude=-3.70&start_date=2025-08-16&end_date=2025-08-16&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-007",
+   "question": "Did the day-ahead forecast for Rome, Italy on 2025-11-25 hold up? It predicted a high of 16.4 °C. Compare it with what was recorded.",
+   "ground_truth": "**Rome, Italy, 2025-11-25** (local calendar day)\n\n| Quantity | Forecast (issued 2025-11-24) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 16.4 °C (61.5 °F) | 14.2 °C (57.6 °F) | +2.2 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "No, the forecast missed. In Rome on 2025-11-25, the max temperature came in at 14.2 °C against a forecast of 16.4 °C, outside tolerance.",
+   "bad_answer": "Rome, Italy on 2025-11-25: max temperature observed 57.6 °C, forecast 16.4 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=41.90&longitude=12.50&start_date=2025-11-24&end_date=2025-11-26&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=41.90&longitude=12.50&start_date=2025-11-25&end_date=2025-11-25&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-008",
+   "question": "On 2026-02-16 the model forecast for Athens, Greece the next day (2026-02-17) was 2.9 mm of rain. Check it against the observations: was it right?",
+   "ground_truth": "**Athens, Greece, 2026-02-17** (local calendar day)\n\n| Quantity | Forecast (issued 2026-02-16) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 2.9 mm (0.11 in) | 2.0 mm (0.08 in) | +0.9 mm | yes (±2.0 mm) |\n\n**Verdict: verified.** Precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Athens on 2026-02-17 compared with the reanalysis record.\", \"date\": \"2026-02-17\", \"location\": \"Athens\", \"precipitation_mm_observed\": 2.0, \"precipitation_mm_forecast\": 2.9, \"precipitation_mm_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Athens, Greece on 2026-02-17: precipitation observed 0.0 mm, forecast 2.9 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Wellington on 2026-05-12",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=37.98&longitude=23.73&start_date=2026-02-16&end_date=2026-02-18&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=37.98&longitude=23.73&start_date=2026-02-17&end_date=2026-02-17&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-009",
+   "question": "Verify this forecast: Istanbul, Turkey, 2025-12-08, a high of 11.1 °C and 4.1 mm of rain (issued 2025-12-07). What were the observed values?",
+   "ground_truth": "**Istanbul, Turkey, 2025-12-08** (local calendar day)\n\n| Quantity | Forecast (issued 2025-12-07) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 11.1 °C (52.0 °F) | 10.7 °C (51.3 °F) | +0.4 °C | yes (±2.0 °C) |\n| Precipitation | 4.1 mm (0.16 in) | 1.5 mm (0.06 in) | +2.6 mm | no (±2.0 mm) |\n\n**Verdict: partly verified.** Max temperature held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Istanbul, Turkey\", \"date\": \"2025-12-08\", \"verdict\": \"PARTLY_VERIFIED\", \"observed\": {\"precip_in\": 0.06, \"temp_max_f\": 51.3}, \"forecast\": {\"precip_in\": 0.16, \"temp_max_f\": 52.0}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Istanbul, Turkey on 2025-12-08: max temperature observed 10.7 °C, forecast 11.1 °C; precipitation observed 1.5 mm, forecast 4.1 mm. Verdict: the forecast verified in full.",
+   "verdict": "partly verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=41.01&longitude=28.98&start_date=2025-12-07&end_date=2025-12-09&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=41.01&longitude=28.98&start_date=2025-12-08&end_date=2025-12-08&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-010",
+   "question": "A forecast for 2026-04-15 in Tehran, Iran said an overnight low of 5.9 °C. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Tehran, Iran, 2026-04-15** (local calendar day)\n\n| Quantity | Forecast (issued 2026-04-14) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 5.9 °C (42.6 °F) | 7.8 °C (46.0 °F) | -1.9 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Tehran on 2026-04-15, the min temperature came in at 7.8 °C against a forecast of 5.9 °C, close enough to count.",
+   "bad_answer": "Tehran, Iran on 2026-04-15: min temperature observed 9.9 °C, forecast 5.9 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "values from the previous day reported as 2026-04-15",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=35.69&longitude=51.39&start_date=2026-04-14&end_date=2026-04-16&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=35.69&longitude=51.39&start_date=2026-04-15&end_date=2026-04-15&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-011",
+   "question": "The forecast issued on 2025-06-24 for Karachi, Pakistan called for winds peaking at 18.0 km/h on 2025-06-25. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Karachi, Pakistan, 2025-06-25** (local calendar day)\n\n| Quantity | Forecast (issued 2025-06-24) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max wind speed (10 m) | 18.0 km/h (11.2 mph) | 13.9 km/h (8.6 mph) | +4.1 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Karachi on 2025-06-25 compared with the reanalysis record.\", \"date\": \"2025-06-25\", \"location\": \"Karachi\", \"wind_max_kmh_observed\": 13.9, \"wind_max_kmh_forecast\": 18.0, \"wind_max_kmh_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Karachi, Pakistan on 2025-06-25: max wind speed (10 m) observed 8.6 km/h, forecast 18.0 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=24.86&longitude=67.01&start_date=2025-06-24&end_date=2025-06-26&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=24.86&longitude=67.01&start_date=2025-06-25&end_date=2025-06-25&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-012",
+   "question": "Did the day-ahead forecast for Colombo, Sri Lanka on 2025-05-20 hold up? It predicted a high of 31.5 °C and an overnight low of 26.7 °C. Compare it with what was recorded.",
+   "ground_truth": "**Colombo, Sri Lanka, 2025-05-20** (local calendar day)\n\n| Quantity | Forecast (issued 2025-05-19) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 31.5 °C (88.7 °F) | 29.9 °C (85.8 °F) | +1.6 °C | yes (±2.0 °C) |\n| Min temperature | 26.7 °C (80.1 °F) | 25.2 °C (77.4 °F) | +1.5 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Max temperature and min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Colombo, Sri Lanka\", \"date\": \"2025-05-20\", \"verdict\": \"VERIFIED\", \"observed\": {\"temp_min_f\": 77.4, \"temp_max_f\": 85.8}, \"forecast\": {\"temp_min_f\": 80.1, \"temp_max_f\": 88.7}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Colombo, Sri Lanka on 2025-05-20: max temperature observed 15.6 °C, forecast 31.5 °C; min temperature observed 9.8 °C, forecast 26.7 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Quito on 2026-03-25",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=6.93&longitude=79.86&start_date=2025-05-19&end_date=2025-05-21&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=6.93&longitude=79.86&start_date=2025-05-20&end_date=2025-05-20&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-013",
+   "question": "On 2026-02-23 the model forecast for Darwin, Australia the next day (2026-02-24) was 10.1 mm of rain and winds peaking at 15.1 km/h. Check it against the observations: was it right?",
+   "ground_truth": "**Darwin, Australia, 2026-02-24** (local calendar day)\n\n| Quantity | Forecast (issued 2026-02-23) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 10.1 mm (0.4 in) | 18.8 mm (0.74 in) | -8.7 mm | yes (±9.4 mm) |\n| Max wind speed (10 m) | 15.1 km/h (9.4 mph) | 14.5 km/h (9.0 mph) | +0.6 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Yes, it verified. In Darwin on 2026-02-24, the max wind speed (10 m) came in at 14.5 km/h against a forecast of 15.1 km/h, close enough to count; the precipitation came in at 18.8 mm against a forecast of 10.1 mm, close enough to count.",
+   "bad_answer": "Darwin, Australia on 2026-02-24: precipitation observed 18.8 mm, forecast 10.1 mm; max wind speed (10 m) observed 14.5 km/h, forecast 15.1 km/h. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-12.46&longitude=130.84&start_date=2026-02-23&end_date=2026-02-25&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-12.46&longitude=130.84&start_date=2026-02-24&end_date=2026-02-24&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-014",
+   "question": "Verify this forecast: Hobart, Australia, 2025-08-19, a high of 10.3 °C (issued 2025-08-18). What were the observed values?",
+   "ground_truth": "**Hobart, Australia, 2025-08-19** (local calendar day)\n\n| Quantity | Forecast (issued 2025-08-18) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 10.3 °C (50.5 °F) | 12.5 °C (54.5 °F) | -2.2 °C | no (±2.0 °C) |\n\n**Verdict: did not verify.** Max temperature missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Did not verify: forecast for Hobart on 2025-08-19 compared with the reanalysis record.\", \"date\": \"2025-08-19\", \"location\": \"Hobart\", \"temp_max_c_observed\": 12.5, \"temp_max_c_forecast\": 10.3, \"temp_max_c_within_tolerance\": false, \"verdict\": \"did not verify\"}",
+   "bad_answer": "Hobart, Australia on 2025-08-19: max temperature observed 16.6 °C, forecast 10.3 °C. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the next day reported as 2025-08-19",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-42.88&longitude=147.33&start_date=2025-08-18&end_date=2025-08-20&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-42.88&longitude=147.33&start_date=2025-08-19&end_date=2025-08-19&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-015",
+   "question": "A forecast for 2026-05-12 in Wellington, New Zealand said a dry day. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Wellington, New Zealand, 2026-05-12** (local calendar day)\n\n| Quantity | Forecast (issued 2026-05-11) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.0 mm (0.0 in) | 0.0 mm (0.0 in) | +0.0 mm | yes (both under 1 mm) |\n\n**Verdict: verified.** Precipitation held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"Wellington, New Zealand\", \"date\": \"2026-05-12\", \"verdict\": \"VERIFIED\", \"observed\": {\"precip_in\": 0.0}, \"forecast\": {\"precip_in\": 0.0}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "Wellington, New Zealand on 2026-05-12: precipitation observed 0.0 mm, forecast 0.0 mm. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-41.29&longitude=174.78&start_date=2026-05-11&end_date=2026-05-13&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-41.29&longitude=174.78&start_date=2026-05-12&end_date=2026-05-12&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-016",
+   "question": "The forecast issued on 2025-07-02 for Christchurch, New Zealand called for a high of 5.7 °C and 7.7 mm of rain on 2025-07-03. What was actually observed that day, and did the forecast verify?",
+   "ground_truth": "**Christchurch, New Zealand, 2025-07-03** (local calendar day)\n\n| Quantity | Forecast (issued 2025-07-02) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Max temperature | 5.7 °C (42.3 °F) | 5.7 °C (42.3 °F) | +0.0 °C | yes (±2.0 °C) |\n| Precipitation | 7.7 mm (0.3 in) | 15.5 mm (0.61 in) | -7.8 mm | no (±7.8 mm) |\n\n**Verdict: partly verified.** Max temperature held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Only partly. In Christchurch on 2025-07-03, the precipitation came in at 15.5 mm against a forecast of 7.7 mm, outside tolerance; the max temperature came in at 5.7 °C against a forecast of 5.7 °C, close enough to count.",
+   "bad_answer": "Christchurch, New Zealand on 2025-07-03: max temperature observed -9.3 °C, forecast 5.7 °C; precipitation observed 0.7 mm, forecast 7.7 mm. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "observed values from Winnipeg on 2026-02-03",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.53&longitude=172.64&start_date=2025-07-02&end_date=2025-07-04&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-43.53&longitude=172.64&start_date=2025-07-03&end_date=2025-07-03&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-017",
+   "question": "Did the day-ahead forecast for Montevideo, Uruguay on 2026-06-09 hold up? It predicted an overnight low of 11.4 °C. Compare it with what was recorded.",
+   "ground_truth": "**Montevideo, Uruguay, 2026-06-09** (local calendar day)\n\n| Quantity | Forecast (issued 2026-06-08) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Min temperature | 11.4 °C (52.5 °F) | 10.2 °C (50.4 °F) | +1.2 °C | yes (±2.0 °C) |\n\n**Verdict: verified.** Min temperature held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Montevideo on 2026-06-09 compared with the reanalysis record.\", \"date\": \"2026-06-09\", \"location\": \"Montevideo\", \"temp_min_c_observed\": 10.2, \"temp_min_c_forecast\": 11.4, \"temp_min_c_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Montevideo, Uruguay on 2026-06-09: min temperature observed 10.2 °C, forecast 11.4 °C. Verdict: the forecast did not verify.",
+   "verdict": "verified",
+   "bad_kind": "right numbers, wrong verdict",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-34.90&longitude=-56.16&start_date=2026-06-08&end_date=2026-06-10&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-34.90&longitude=-56.16&start_date=2026-06-09&end_date=2026-06-09&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-018",
+   "question": "On 2025-11-10 the model forecast for La Paz, Bolivia the next day (2025-11-11) was a dry day. Check it against the observations: was it right?",
+   "ground_truth": "**La Paz, Bolivia, 2025-11-11** (local calendar day)\n\n| Quantity | Forecast (issued 2025-11-10) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 0.4 mm (0.02 in) | 1.6 mm (0.06 in) | -1.2 mm | no (wet/dry call wrong at 1 mm) |\n\n**Verdict: did not verify.** Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"location\": \"La Paz, Bolivia\", \"date\": \"2025-11-11\", \"verdict\": \"DID_NOT_VERIFY\", \"observed\": {\"precip_in\": 0.06}, \"forecast\": {\"precip_in\": 0.02}, \"source\": \"ERA5 reanalysis via Open-Meteo archive\"}",
+   "bad_answer": "La Paz, Bolivia on 2025-11-11: precipitation observed 10.8 mm, forecast 0.4 mm. Verdict: the forecast verified.",
+   "verdict": "did not verify",
+   "bad_kind": "values from the previous day reported as 2025-11-11",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-16.50&longitude=-68.15&start_date=2025-11-10&end_date=2025-11-12&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-16.50&longitude=-68.15&start_date=2025-11-11&end_date=2025-11-11&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-019",
+   "question": "Verify this forecast: Quito, Ecuador, 2026-03-25, 12.3 mm of rain and winds peaking at 11.1 km/h (issued 2026-03-24). What were the observed values?",
+   "ground_truth": "**Quito, Ecuador, 2026-03-25** (local calendar day)\n\n| Quantity | Forecast (issued 2026-03-24) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 12.3 mm (0.48 in) | 25.5 mm (1.0 in) | -13.2 mm | no (±12.8 mm) |\n| Max wind speed (10 m) | 11.1 km/h (6.9 mph) | 9.4 km/h (5.8 mph) | +1.7 km/h | yes (±10 km/h) |\n\n**Verdict: partly verified.** Max wind speed (10 m) held. Precipitation missed.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "Only partly. In Quito on 2026-03-25, the max wind speed (10 m) came in at 9.4 km/h against a forecast of 11.1 km/h, close enough to count; the precipitation came in at 25.5 mm against a forecast of 12.3 mm, outside tolerance.",
+   "bad_answer": "Quito, Ecuador on 2026-03-25: precipitation observed 1.0 mm, forecast 12.3 mm; max wind speed (10 m) observed 5.8 km/h, forecast 11.1 km/h. Verdict: the forecast did not verify.",
+   "verdict": "partly verified",
+   "bad_kind": "imperial values labelled as metric",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=-0.18&longitude=-78.47&start_date=2026-03-24&end_date=2026-03-26&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=-0.18&longitude=-78.47&start_date=2026-03-25&end_date=2026-03-25&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  },
+  {
+   "id": "wfv-ho-020",
+   "question": "A forecast for 2025-10-09 in Havana, Cuba said 12.9 mm of rain and winds peaking at 9.0 km/h. How did that compare with what actually happened, and would you call it a hit?",
+   "ground_truth": "**Havana, Cuba, 2025-10-09** (local calendar day)\n\n| Quantity | Forecast (issued 2025-10-08) | Observed | Forecast minus observed | Within tolerance |\n|---|---|---|---|---|\n| Precipitation | 12.9 mm (0.51 in) | 11.3 mm (0.44 in) | +1.6 mm | yes (±5.7 mm) |\n| Max wind speed (10 m) | 9.0 km/h (5.6 mph) | 12.4 km/h (7.7 mph) | -3.4 km/h | yes (±10 km/h) |\n\n**Verdict: verified.** Precipitation and max wind speed (10 m) held.\n\nObserved values: Open-Meteo historical archive (ERA5 reanalysis, daily aggregates for the grid cell). Forecast: Open-Meteo previous-runs API, best-match model run from the day before.",
+   "good_answer": "{\"status\": \"ok\", \"summary\": \"Verified: forecast for Havana on 2025-10-09 compared with the reanalysis record.\", \"date\": \"2025-10-09\", \"location\": \"Havana\", \"precipitation_mm_observed\": 11.3, \"precipitation_mm_forecast\": 12.9, \"precipitation_mm_within_tolerance\": true, \"wind_max_kmh_observed\": 12.4, \"wind_max_kmh_forecast\": 9.0, \"wind_max_kmh_within_tolerance\": true, \"verdict\": \"verified\"}",
+   "bad_answer": "Havana, Cuba on 2025-10-09: precipitation observed 0.8 mm, forecast 12.9 mm; max wind speed (10 m) observed 16.1 km/h, forecast 9.0 km/h. Verdict: the forecast partly verified.",
+   "verdict": "verified",
+   "bad_kind": "observed values from Dakar on 2025-08-30",
+   "sources": {
+    "observed": "https://archive-api.open-meteo.com/v1/archive?latitude=23.11&longitude=-82.37&start_date=2025-10-08&end_date=2025-10-10&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto",
+    "forecast": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=23.11&longitude=-82.37&start_date=2025-10-09&end_date=2025-10-09&hourly=temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1&timezone=auto"
+   }
+  }
+ ]
+}

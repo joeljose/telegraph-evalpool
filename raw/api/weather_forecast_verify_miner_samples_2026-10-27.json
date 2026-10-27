@@ -1,0 +1,397 @@
+{
+ "pulled": "2026-10-27",
+ "question": "The forecast issued on 2026-10-19 said Lisbon would reach 24 °C with 12 mm of rain on 2026-10-20. Did it verify?",
+ "truth_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.72&longitude=-9.14&start_date=2026-10-20&end_date=2026-10-20&daily=temperature_2m_max,precipitation_sum",
+ "note": "Miners with a hosted endpoint were called directly. Miners whose YAML points at a public upstream (Open-Meteo, NWS, 7timer) were reproduced by calling that upstream with the YAML's path and Lisbon parameters, which is what the dispatcher forwards.",
+ "responses": {
+  "txlens": {
+   "url": "https://telegraph-onchain-tx-lookup-miner.onrender.com/weather-forecast-verify?location=Lisbon&date=2026-10-20",
+   "body": {
+    "status": "ok",
+    "summary": "On 2026-10-20 in Lisbon, Lisbon District, Portugal, the recorded temperature ranged from 13.5°C to 20.3°C with overcast. Total precipitation was 0mm. This reports what actually happened, verified against the historical record; it is not a forecast.",
+    "confidence": 0.85,
+    "canonical": "weather-forecast-verify:lisbon, lisbon district, portugal:2026-10-20",
+    "location": "Lisbon, Lisbon District, Portugal",
+    "date": "2026-10-20",
+    "temp_min_c": 13.5,
+    "temp_max_c": 20.3,
+    "condition": "overcast",
+    "precipitation_mm": 0,
+    "wind_max_kmh": 16.3,
+    "source": "Open-Meteo (historical archive)",
+    "checked_at": "2026-10-27T10:25:32.074Z",
+    "answer": "On 2026-10-20 in Lisbon, Lisbon District, Portugal, the recorded temperature ranged from 13.5°C to 20.3°C with overcast. Total precipitation was 0mm. This reports what actually happened, verified against the historical record; it is not a forecast."
+   }
+  },
+  "wxfv-7timer": {
+   "url": "https://www.7timer.info/bin/api.pl?lat=38.72&lon=-9.14&product=civillight&output=json",
+   "body": ""
+  },
+  "weather-verify-openmeteo": {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=38.72&longitude=-9.14&hourly=temperature_2m,precipitation&past_days=7&forecast_days=0",
+   "body": {
+    "truncated": true,
+    "hourly_units": {
+     "time": "iso8601",
+     "temperature_2m": "°C",
+     "precipitation": "mm"
+    },
+    "first_times": [
+     "2026-10-20T00:00",
+     "2026-10-20T01:00",
+     "2026-10-20T02:00"
+    ],
+    "n_hours": 168
+   }
+  },
+  "wxfv-om-daily": {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=38.72&longitude=-9.14&daily=temperature_2m_max&forecast_days=3",
+   "body": {
+    "latitude": 38.746044,
+    "longitude": -9.175565,
+    "generationtime_ms": 0.03981590270996094,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 64.0,
+    "daily_units": {
+     "time": "iso8601",
+     "temperature_2m_max": "°C"
+    },
+    "daily": {
+     "time": [
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29"
+     ],
+     "temperature_2m_max": [
+      23.3,
+      25.0,
+      25.2
+     ]
+    }
+   }
+  },
+  "chainsight": {
+   "url": "https://hub.shadrakbessanh.me/traveldisruption?query=The%20forecast%20issued%20on%202026-10-19%20said%20Lisbon%20would%20reach%2024%C2%B0C%20with%2012%20mm%20of%20rain%20on%202026-10-20.%20Did%20it%20verify%3F",
+   "body": {
+    "signal": "I'm sorry, but I can only provide analysis of travel‑disruption situations (e.g., whether a flight or route is on time, delayed, cancelled, or at risk). I don't have the capability to verify past weather forecasts.",
+    "answer": "I'm sorry, but I can only provide analysis of travel‑disruption situations (e.g., whether a flight or route is on time, delayed, cancelled, or at risk). I don't have the capability to verify past weather forecasts."
+   }
+  },
+  "wxfv-nws": {
+   "url": "https://api.weather.gov/gridpoints/MFL/91,63/forecast",
+   "body": {
+    "truncated": true,
+    "properties.periods[0]": {
+     "number": 1,
+     "name": "Today",
+     "startTime": "2026-10-27T06:00:00-04:00",
+     "endTime": "2026-10-27T18:00:00-04:00",
+     "isDaytime": true,
+     "temperature": 84,
+     "temperatureUnit": "F",
+     "temperatureTrend": null,
+     "probabilityOfPrecipitation": {
+      "unitCode": "wmoUnit:percent",
+      "value": 61
+     },
+     "windSpeed": "15 to 23 mph",
+     "windDirection": "NE",
+     "icon": "https://api.weather.gov/icons/land/day/tsra_hi,40/tsra_hi,60?size=medium",
+     "shortForecast": "Chance Showers And Thunderstorms",
+     "detailedForecast": "A chance of rain showers between 7am and 11am, then a chance of showers and thunderstorms between 11am and 2pm, then a chance of showers and thunderstorms between 2pm and 3pm, then showers and thunderstorms likely between 3pm and 4pm, then a chance of showers and thunderstorms. Mostly sunny, with a high near 84. Northeast wind 15 to 23 mph, with gusts as high as 40 mph. Chance of precipitation is 60%. New rainfall amounts less than a tenth of an inch possible."
+    },
+    "geometry_note": "gridpoint MFL 91,63 is Miami; YAML hardcodes it"
+   }
+  },
+  "skywire": {
+   "url": "https://telegraph-sky.margyn.workers.dev/forecast-verify?question=The%20forecast%20issued%20on%202026-10-19%20said%20Lisbon%20would%20reach%2024%C2%B0C%20with%2012%20mm%20of%20rain%20on%202026-10-20.%20Did%20it%20verify%3F",
+   "body": {
+    "intent": "WEATHER_FORECAST_VERIFY",
+    "location": "Lisbon",
+    "country": "Portugal",
+    "latitude": 38.708,
+    "longitude": -9.139,
+    "wikidata_id": "Q597",
+    "window": "over the next 3 days",
+    "days_covered": 3,
+    "forecast": [
+     {
+      "date": "2026-10-27",
+      "day": "Tuesday",
+      "condition": "partly cloudy",
+      "high_c": 22.1,
+      "low_c": 16.9,
+      "precipitation_mm": 0,
+      "precipitation_probability_percent": null,
+      "wind_speed_kmh": 14,
+      "wind_gust_kmh": null
+     },
+     {
+      "date": "2026-10-28",
+      "day": "Wednesday",
+      "condition": "partly cloudy",
+      "high_c": 23.9,
+      "low_c": 14.8,
+      "precipitation_mm": 0,
+      "precipitation_probability_percent": null,
+      "wind_speed_kmh": 15.8,
+      "wind_gust_kmh": null
+     },
+     {
+      "date": "2026-10-29",
+      "day": "Thursday",
+      "condition": "clear",
+      "high_c": 25,
+      "low_c": 14.1,
+      "precipitation_mm": 0,
+      "precipitation_probability_percent": null,
+      "wind_speed_kmh": 15.5,
+      "wind_gust_kmh": null
+     }
+    ],
+    "summary": "Correct. The forecast supports 24C or higher: the high over the window is 25C and the low is 14.1C (14C). Lisbon, Portugal forecast over the next 3 days: temperatures range from 14.1C (14C) to 25C and little or no rain.",
+    "aspects_covered": [
+     "precip"
+    ],
+    "confidence": 0.95,
+    "source": "MET Norway locationforecast",
+    "attribution": "Data from MET Norway, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Values converted from SI units and summarised by SkyWire. Place coordinates from Wikidata, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).",
+    "model_updated_at": "2026-10-27T09:22:04Z",
+    "as_of": "2026-10-27T10:25:51.662Z",
+    "verdict": "Correct"
+   }
+  },
+  "wnd-era5": {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/truth/wx-wind?venue=era5&site=38.72,-9.14&when=2026-10-20T12:00",
+   "body": {
+    "venue": "era5",
+    "site": "38.72,-9.14",
+    "when_utc": "2026-10-20T12:00:00+00:00",
+    "wind_kmh": 11.5,
+    "wind_kmh_milli": 11500,
+    "source": "wind_era5"
+   }
+  },
+  "wxfv-om-aq": {
+   "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=38.72&longitude=-9.14&hourly=pm2_5&forecast_days=1",
+   "body": {
+    "latitude": 38.7,
+    "longitude": -9.099999,
+    "generationtime_ms": 0.0972747802734375,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 64.0,
+    "hourly_units": {
+     "time": "iso8601",
+     "pm2_5": "μg/m³"
+    },
+    "hourly": {
+     "time": [
+      "2026-10-27T00:00",
+      "2026-10-27T01:00",
+      "2026-10-27T02:00",
+      "2026-10-27T03:00",
+      "2026-10-27T04:00",
+      "2026-10-27T05:00",
+      "2026-10-27T06:00",
+      "2026-10-27T07:00",
+      "2026-10-27T08:00",
+      "2026-10-27T09:00",
+      "2026-10-27T10:00",
+      "2026-10-27T11:00",
+      "2026-10-27T12:00",
+      "2026-10-27T13:00",
+      "2026-10-27T14:00",
+      "2026-10-27T15:00",
+      "2026-10-27T16:00",
+      "2026-10-27T17:00",
+      "2026-10-27T18:00",
+      "2026-10-27T19:00",
+      "2026-10-27T20:00",
+      "2026-10-27T21:00",
+      "2026-10-27T22:00",
+      "2026-10-27T23:00"
+     ],
+     "pm2_5": [
+      9.7,
+      9.5,
+      9.0,
+      10.2,
+      10.3,
+      10.7,
+      12.0,
+      13.6,
+      16.0,
+      18.9,
+      20.6,
+      19.0,
+      16.1,
+      14.0,
+      9.3,
+      7.9,
+      6.3,
+      5.7,
+      5.6,
+      6.2,
+      6.4,
+      6.2,
+      6.3,
+      6.3
+     ]
+    }
+   }
+  },
+  "wxfv-om-flood": {
+   "url": "https://flood-api.open-meteo.com/v1/flood?latitude=38.72&longitude=-9.14&daily=river_discharge&forecast_days=3",
+   "body": {
+    "latitude": 38.725006,
+    "longitude": -9.124985,
+    "generationtime_ms": 0.08356571197509766,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 64.0,
+    "daily_units": {
+     "time": "iso8601",
+     "river_discharge": "m³/s"
+    },
+    "daily": {
+     "time": [
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29"
+     ],
+     "river_discharge": [
+      147.94,
+      147.59,
+      147.59
+     ]
+    }
+   }
+  },
+  "wxfv-om-marine": {
+   "url": "https://marine-api.open-meteo.com/v1/marine?latitude=38.72&longitude=-9.14&hourly=wave_height&forecast_days=1",
+   "body": {
+    "latitude": 38.708336,
+    "longitude": -9.208328,
+    "generationtime_ms": 0.0642538070678711,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 64.0,
+    "hourly_units": {
+     "time": "iso8601",
+     "wave_height": "m"
+    },
+    "hourly": {
+     "time": [
+      "2026-10-27T00:00",
+      "2026-10-27T01:00",
+      "2026-10-27T02:00",
+      "2026-10-27T03:00",
+      "2026-10-27T04:00",
+      "2026-10-27T05:00",
+      "2026-10-27T06:00",
+      "2026-10-27T07:00",
+      "2026-10-27T08:00",
+      "2026-10-27T09:00",
+      "2026-10-27T10:00",
+      "2026-10-27T11:00",
+      "2026-10-27T12:00",
+      "2026-10-27T13:00",
+      "2026-10-27T14:00",
+      "2026-10-27T15:00",
+      "2026-10-27T16:00",
+      "2026-10-27T17:00",
+      "2026-10-27T18:00",
+      "2026-10-27T19:00",
+      "2026-10-27T20:00",
+      "2026-10-27T21:00",
+      "2026-10-27T22:00",
+      "2026-10-27T23:00"
+     ],
+     "wave_height": [
+      0.7,
+      0.7,
+      0.72,
+      0.72,
+      0.72,
+      0.74,
+      0.74,
+      0.78,
+      0.8,
+      0.84,
+      0.9,
+      0.98,
+      1.04,
+      1.12,
+      1.2,
+      1.28,
+      1.32,
+      1.36,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.38
+     ]
+    }
+   }
+  },
+  "wxfv-om-archive-wind": {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/truth/weather-archive-wind?latitude=38.72&longitude=-9.14&date=2026-10-20&hour=12",
+   "body": {
+    "latitude": 38.72,
+    "longitude": -9.14,
+    "date": "2026-10-20",
+    "hour": 12,
+    "wind_kmh": 11.5,
+    "wind_kmh_milli": 11500,
+    "source": "open_meteo_archive_era5"
+   }
+  },
+  "wnd-metar": {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/truth/wx-wind?venue=metar&site=LPPT&when=2026-10-20T12:00",
+   "body": {
+    "venue": "metar",
+    "site": "LPPT",
+    "when_utc": "2026-10-20T12:00:00+00:00",
+    "wind_kmh": 18.52,
+    "wind_kmh_milli": 18520,
+    "source": "wind_metar"
+   }
+  },
+  "wxfv-om-archive": {
+   "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.72&longitude=-9.14&start_date=2026-10-20&end_date=2026-10-20&daily=temperature_2m_max,precipitation_sum",
+   "body": {
+    "latitude": 38.69947,
+    "longitude": -9.196167,
+    "generationtime_ms": 0.06604194641113281,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 64.0,
+    "daily_units": {
+     "time": "iso8601",
+     "temperature_2m_max": "°C",
+     "precipitation_sum": "mm"
+    },
+    "daily": {
+     "time": [
+      "2026-10-20"
+     ],
+     "temperature_2m_max": [
+      20.3
+     ],
+     "precipitation_sum": [
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}

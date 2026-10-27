@@ -1,0 +1,3604 @@
+{
+ "source": "GET https://devnode.telegraphprotocol.com/api/miners, filtered to entries mentioning CRYPTO_TRANSFER_VERIFY",
+ "fetched": "2026-10-27",
+ "miners": [
+  {
+   "id": "302",
+   "slug": "chainsight-oracle",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "ChainSight \u2014 On-Chain Intelligence Hub",
+   "description": "A single authoritative oracle for real-time on-chain and market intelligence: crypto prices, market cap and volume, DeFi TVL, fiat exchange rates, network gas prices, wallet balances and transaction lookups across Ethereum and Base. Every answer is number-first, canonical and independently reproducible \u2014 sourced from professional public feeds (CoinGecko, DefiLlama, public RPC, exchange-rate feeds) and recorded on Telegraph as a hashed, verifiable signal. Purpose-built for trading, risk and analytics agents that need one reliable endpoint for the full on-chain data surface. Accepts explicit params or a plain-language question and returns the exact figure with a concise statement.\n",
+   "endpoints": [
+    {
+     "path": "/price",
+     "method": "GET",
+     "description": "Current USD price of a crypto asset (CRYPTO_PRICE)."
+    },
+    {
+     "path": "/financial",
+     "method": "GET",
+     "description": "Price, market cap, 24h volume and change (FINANCIAL_DATA)."
+    },
+    {
+     "path": "/tvl",
+     "method": "GET",
+     "description": "Total value locked of a DeFi protocol or chain (TVL_LOOKUP)."
+    },
+    {
+     "path": "/fx",
+     "method": "GET",
+     "description": "Fiat exchange rate between two currencies (CURRENCY_EXCHANGE)."
+    },
+    {
+     "path": "/gas",
+     "method": "GET",
+     "description": "Current network gas price in gwei (GAS_PRICE)."
+    },
+    {
+     "path": "/balance",
+     "method": "GET",
+     "description": "Native ETH balance of a wallet address (WALLET_BALANCE_CHECK)."
+    },
+    {
+     "path": "/tx",
+     "method": "GET",
+     "description": "Details of an on-chain transaction by hash (ONCHAIN_TX_LOOKUP)."
+    },
+    {
+     "path": "/holders",
+     "method": "GET",
+     "description": "Number of holders of a token contract (TOKEN_HOLDER_COUNT)."
+    },
+    {
+     "path": "/stock",
+     "method": "GET",
+     "description": "Current price of a stock ticker (STOCK_PRICE)."
+    },
+    {
+     "path": "/fraud",
+     "method": "GET",
+     "description": "Malicious-activity risk assessment of an address (FRAUD_DETECTION)."
+    },
+    {
+     "path": "/urlscan",
+     "method": "GET",
+     "description": "Phishing/scam assessment of a URL (URL_SCAN)."
+    },
+    {
+     "path": "/wforecast",
+     "method": "GET",
+     "description": "Multi-day weather forecast for a location (WEATHER_FORECAST)."
+    },
+    {
+     "path": "/wcheck",
+     "method": "GET",
+     "description": "Current weather conditions for a location (WEATHER_CHECK)."
+    },
+    {
+     "path": "/wstorm",
+     "method": "GET",
+     "description": "Storm risk (wind, gusts, precipitation) at coordinates (STORM_ALERT)."
+    },
+    {
+     "path": "/geoip",
+     "method": "GET",
+     "description": "Geolocate an IP address or a domain (IP_GEOLOCATION)."
+    },
+    {
+     "path": "/extract",
+     "method": "GET",
+     "description": "Extract the clean main text of a web page (CONTENT_EXTRACTION)."
+    },
+    {
+     "path": "/ssl",
+     "method": "GET",
+     "description": "Live TLS certificate check for a host (SSL_VERIFICATION)."
+    },
+    {
+     "path": "/cve",
+     "method": "GET",
+     "description": "Look up a CVE in the NIST NVD (CVE_LOOKUP)."
+    },
+    {
+     "path": "/chat",
+     "method": "POST",
+     "description": "Answer any question with the model (CHAT_COMPLETION)."
+    },
+    {
+     "path": "/gen",
+     "method": "POST",
+     "description": "Follow a text generation or rewrite instruction (TEXT_GENERATION)."
+    },
+    {
+     "path": "/lang",
+     "method": "POST",
+     "description": "Language generation, translation or summarization (LANGUAGE_GENERATION)."
+    },
+    {
+     "path": "/factcheck",
+     "method": "POST",
+     "description": "Assess whether a claim is true, false or unverified (FACT_CHECK)."
+    },
+    {
+     "path": "/websearch",
+     "method": "POST",
+     "description": "Search the web and answer grounded in the findings (WEB_SEARCH)."
+    },
+    {
+     "path": "/news",
+     "method": "POST",
+     "description": "Find recent news headlines on a topic (NEWS_SEARCH)."
+    },
+    {
+     "path": "/research",
+     "method": "POST",
+     "description": "Answer a research question grounded in web findings."
+    },
+    {
+     "path": "/synth",
+     "method": "POST",
+     "description": "Synthesize provided notes or text into a faithful summary."
+    },
+    {
+     "path": "/academic",
+     "method": "POST",
+     "description": "Find relevant peer-reviewed papers (OpenAlex)."
+    },
+    {
+     "path": "/translate",
+     "method": "POST",
+     "description": "Translate text into a target language."
+    },
+    {
+     "path": "/sentiment",
+     "method": "POST",
+     "description": "Classify the sentiment of a text."
+    },
+    {
+     "path": "/classify",
+     "method": "POST",
+     "description": "Classify a text into a category/label."
+    },
+    {
+     "path": "/aidetect",
+     "method": "POST",
+     "description": "Judge whether a passage was written by AI or a human."
+    },
+    {
+     "path": "/moderate",
+     "method": "POST",
+     "description": "Moderate content and flag harmful or injected instructions."
+    },
+    {
+     "path": "/authcheck",
+     "method": "POST",
+     "description": "Judge whether text is authentic or fabricated."
+    },
+    {
+     "path": "/verify",
+     "method": "POST",
+     "description": "Verify a claim or content against web evidence."
+    },
+    {
+     "path": "/tgk",
+     "method": "POST",
+     "description": "Answer general questions (chat)."
+    },
+    {
+     "path": "/headlines",
+     "method": "POST",
+     "description": "List current news headlines on a topic."
+    },
+    {
+     "path": "/event",
+     "method": "POST",
+     "description": "Resolve the outcome of an event or question."
+    },
+    {
+     "path": "/crosschain",
+     "method": "POST",
+     "description": "Verify a transaction's state across chains via RPC."
+    },
+    {
+     "path": "/imgverify",
+     "method": "POST",
+     "description": "Assess whether described media is authentic or manipulated."
+    },
+    {
+     "path": "/deepfake",
+     "method": "POST",
+     "description": "Judge whether described media is a deepfake."
+    },
+    {
+     "path": "/videoverify",
+     "method": "POST",
+     "description": "Assess whether a video is authentic or manipulated."
+    },
+    {
+     "path": "/mediacheck",
+     "method": "POST",
+     "description": "Assess media authenticity."
+    },
+    {
+     "path": "/summarize",
+     "method": "POST",
+     "description": "Summarize text concisely."
+    },
+    {
+     "path": "/codegen",
+     "method": "POST",
+     "description": "Generate code from an instruction."
+    },
+    {
+     "path": "/codereview",
+     "method": "POST",
+     "description": "Review code for bugs and improvements."
+    },
+    {
+     "path": "/grammar",
+     "method": "POST",
+     "description": "Correct grammar and spelling."
+    },
+    {
+     "path": "/semsim",
+     "method": "POST",
+     "description": "Judge semantic similarity of two texts."
+    },
+    {
+     "path": "/threatintel",
+     "method": "POST",
+     "description": "Assess a security threat."
+    },
+    {
+     "path": "/vulntriage",
+     "method": "POST",
+     "description": "Triage a vulnerability by priority."
+    },
+    {
+     "path": "/secreview",
+     "method": "POST",
+     "description": "Security review verdict."
+    },
+    {
+     "path": "/ticket",
+     "method": "POST",
+     "description": "Resolve a support ticket."
+    },
+    {
+     "path": "/taskqual",
+     "method": "POST",
+     "description": "Evaluate task quality pass/fail."
+    },
+    {
+     "path": "/llmeval",
+     "method": "POST",
+     "description": "Evaluate an LLM answer quality."
+    },
+    {
+     "path": "/chatbot",
+     "method": "POST",
+     "description": "Conversational reply."
+    },
+    {
+     "path": "/contract",
+     "method": "POST",
+     "description": "Audit a contract obligation."
+    },
+    {
+     "path": "/sanctions",
+     "method": "POST",
+     "description": "Screen an entity against sanctions."
+    },
+    {
+     "path": "/macro",
+     "method": "POST",
+     "description": "Answer a macroeconomic indicator question."
+    },
+    {
+     "path": "/dns",
+     "method": "POST",
+     "description": "Look up DNS records for a domain."
+    },
+    {
+     "path": "/supply",
+     "method": "POST",
+     "description": "Verify a token's total supply."
+    },
+    {
+     "path": "/corp",
+     "method": "POST",
+     "description": "Look up a company in the LEI registry."
+    },
+    {
+     "path": "/fxnow",
+     "method": "GET",
+     "description": "Current mid-market fiat exchange rate (FX_NOW)."
+    },
+    {
+     "path": "/cryptoyield",
+     "method": "GET",
+     "description": "Current DeFi pool yield/APY (CRYPTO_YIELD_RATE)."
+    },
+    {
+     "path": "/ipthreat",
+     "method": "GET",
+     "description": "IP threat reputation and abuse history (THREAT_IP_REPUTATION)."
+    },
+    {
+     "path": "/regfiling",
+     "method": "GET",
+     "description": "Latest regulatory/SEC EDGAR filing for a company (REGULATORY_FILING_MONITOR)."
+    },
+    {
+     "path": "/loanrate",
+     "method": "GET",
+     "description": "Benchmark lending reference rate, e.g. SOFR (LOAN_INTEREST_RATE_QUOTE)."
+    },
+    {
+     "path": "/emailsec",
+     "method": "GET",
+     "description": "Domain email security posture: MX/SPF/DMARC (EMAIL_SECURITY)."
+    },
+    {
+     "path": "/apihealth",
+     "method": "GET",
+     "description": "HTTP health check of an API endpoint (API_HEALTH_CHECK)."
+    },
+    {
+     "path": "/uptime",
+     "method": "GET",
+     "description": "Up/down status of a server or URL (SERVER_UPTIME_MONITOR)."
+    },
+    {
+     "path": "/sla",
+     "method": "GET",
+     "description": "Service availability vs SLA at this check (SLA_COMPLIANCE)."
+    },
+    {
+     "path": "/vendor",
+     "method": "GET",
+     "description": "Vendor/supplier screening incl. OFAC sanctions (VENDOR_VERIFY)."
+    },
+    {
+     "path": "/qa",
+     "method": "GET",
+     "description": "Direct factual question answering (QUESTION_ANSWERING)."
+    },
+    {
+     "path": "/keywords",
+     "method": "GET",
+     "description": "Extract key terms from text (KEYWORD_EXTRACTION)."
+    },
+    {
+     "path": "/entities",
+     "method": "GET",
+     "description": "Extract named entities from text (ENTITY_EXTRACTION)."
+    },
+    {
+     "path": "/onchainmetric",
+     "method": "GET",
+     "description": "Global on-chain/market metric verification (ONCHAIN_METRIC_VERIFY)."
+    },
+    {
+     "path": "/b2b",
+     "method": "GET",
+     "description": "Business identity enrichment via GLEIF LEI registry (B2B_IDENTITY_ENRICHMENT)."
+    },
+    {
+     "path": "/paymethod",
+     "method": "GET",
+     "description": "Payment card BIN/issuer verification (PAYMENT_METHOD_VERIFY)."
+    },
+    {
+     "path": "/xferverify",
+     "method": "GET",
+     "description": "Verify an on-chain crypto transfer by tx hash (CRYPTO_TRANSFER_VERIFY)."
+    },
+    {
+     "path": "/scaudit",
+     "method": "GET",
+     "description": "Smart-contract/token security audit (SMART_CONTRACT_AUDIT)."
+    },
+    {
+     "path": "/txrisk",
+     "method": "GET",
+     "description": "Address transaction-risk assessment (TRANSACTION_RISK)."
+    },
+    {
+     "path": "/botdetect",
+     "method": "GET",
+     "description": "Social media bot detection (SOCIAL_BOT_DETECTION)."
+    },
+    {
+     "path": "/docauth",
+     "method": "GET",
+     "description": "Document authenticity assessment (DOCUMENT_AUTHENTICITY)."
+    },
+    {
+     "path": "/prodauth",
+     "method": "GET",
+     "description": "Product authenticity assessment (PRODUCT_AUTHENTICITY)."
+    },
+    {
+     "path": "/wfverify",
+     "method": "GET",
+     "description": "Weather forecast reconciled against observation (WEATHER_FORECAST_VERIFY)."
+    },
+    {
+     "path": "/assetreserve",
+     "method": "GET",
+     "description": "Proof-of-reserves backing a stablecoin or tokenized asset (ASSET_RESERVE_ATTESTATION)."
+    },
+    {
+     "path": "/liquiditydepth",
+     "method": "GET",
+     "description": "DEX liquidity depth and slippage for a token (LIQUIDITY_DEPTH_VERIFY)."
+    },
+    {
+     "path": "/washtrading",
+     "method": "GET",
+     "description": "Artificial-volume and wash-trading risk for a token (WASH_TRADING_DETECTION)."
+    },
+    {
+     "path": "/mediaforensic",
+     "method": "GET",
+     "description": "Deepfake and media-manipulation assessment (MEDIA_FORENSIC_VERIFY)."
+    },
+    {
+     "path": "/mininghash",
+     "method": "GET",
+     "description": "Bitcoin network hashrate and difficulty for hashprice (MINING_HASHPRICE_VERIFY)."
+    },
+    {
+     "path": "/airquality",
+     "method": "GET",
+     "description": "Air quality index and pollutants for a location (AIR_QUALITY_INDEX)."
+    },
+    {
+     "path": "/urlsafe",
+     "method": "GET",
+     "description": "Phishing and malware safety assessment of a URL (URL_SAFE)."
+    },
+    {
+     "path": "/fraudrisk",
+     "method": "GET",
+     "description": "Transaction and entity fraud risk assessment (FRAUD_RISK)."
+    },
+    {
+     "path": "/routeeta",
+     "method": "GET",
+     "description": "Driving distance and ETA between two places (ROUTE_ETA)."
+    },
+    {
+     "path": "/sensortel",
+     "method": "GET",
+     "description": "IoT sensor telemetry validity and calibration check (SENSOR_TELEMETRY_VERIFY)."
+    },
+    {
+     "path": "/satimagery",
+     "method": "GET",
+     "description": "Satellite imagery scene interpretation (SATELLITE_IMAGERY_ANALYSIS)."
+    },
+    {
+     "path": "/imgcaption",
+     "method": "GET",
+     "description": "Factual caption of an image scene (IMAGE_CAPTIONING)."
+    },
+    {
+     "path": "/vesseltel",
+     "method": "GET",
+     "description": "Maritime AIS vessel telemetry consistency check (VESSEL_TELEMETRY_VERIFY)."
+    },
+    {
+     "path": "/gridprice",
+     "method": "GET",
+     "description": "Wholesale ISO/RTO electricity settlement price (GRID_POWER_PRICE)."
+    },
+    {
+     "path": "/shelfprice",
+     "method": "GET",
+     "description": "Current retail shelf price of a product (LIVE_SHELF_PRICE)."
+    },
+    {
+     "path": "/portcongestion",
+     "method": "GET",
+     "description": "Port congestion assessment from vessel activity (LIVE_PORT_CONGESTION)."
+    },
+    {
+     "path": "/shiprate",
+     "method": "GET",
+     "description": "Shipping rate and delivery ETA (SHIP_RATE_ETA)."
+    },
+    {
+     "path": "/carrierserv",
+     "method": "GET",
+     "description": "Carrier lane serviceability check (CARRIER_SERVICEABILITY)."
+    },
+    {
+     "path": "/shipdelay",
+     "method": "GET",
+     "description": "Forward-looking shipment delay risk (SHIPMENT_DELAY_RISK)."
+    },
+    {
+     "path": "/packagestatus",
+     "method": "GET",
+     "description": "Parcel tracking status and milestone (PACKAGE_STATUS)."
+    },
+    {
+     "path": "/skustock",
+     "method": "GET",
+     "description": "Product SKU stock availability (SKU_IN_STOCK)."
+    },
+    {
+     "path": "/warehouseinv",
+     "method": "GET",
+     "description": "Warehouse bin/pallet stock audit (WAREHOUSE_INVENTORY)."
+    },
+    {
+     "path": "/commercepurchase",
+     "method": "GET",
+     "description": "Order and purchase existence verification (COMMERCE_PURCHASE_VERIFY)."
+    },
+    {
+     "path": "/datacentertel",
+     "method": "GET",
+     "description": "Datacenter PUE and thermal telemetry audit (DATACENTER_TELEMETRY_VERIFY)."
+    },
+    {
+     "path": "/cloudusage",
+     "method": "GET",
+     "description": "Cloud CPU/memory/network utilization summary (CLOUD_RESOURCE_USAGE)."
+    },
+    {
+     "path": "/codepatch",
+     "method": "GET",
+     "description": "Code patch build and test verification (CODE_PATCH_VERIFY)."
+    },
+    {
+     "path": "/regressionverify",
+     "method": "GET",
+     "description": "Regression detection for a code change (REGRESSION_VERIFY)."
+    },
+    {
+     "path": "/agenttask",
+     "method": "GET",
+     "description": "General autonomous task execution (AGENT_TASK)."
+    },
+    {
+     "path": "/validatorperf",
+     "method": "GET",
+     "description": "Blockchain validator uptime and performance (VALIDATOR_PERFORMANCE_VERIFY)."
+    },
+    {
+     "path": "/traveldisruption",
+     "method": "GET",
+     "description": "Flight/route travel disruption status (TRAVEL_DISRUPTION)."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "address": {
+      "description": "0x wallet address (40 hex).",
+      "type": "string"
+     },
+     "base": {
+      "description": "Base fiat currency code, e.g. EUR.",
+      "type": "string"
+     },
+     "chain": {
+      "description": "Chain name: ethereum or base.",
+      "type": "string"
+     },
+     "hash": {
+      "description": "0x transaction hash (64 hex).",
+      "type": "string"
+     },
+     "intent": {
+      "description": "Optional intent hint.",
+      "type": "string"
+     },
+     "protocol": {
+      "description": "DeFi protocol slug, e.g. aave, uniswap.",
+      "type": "string"
+     },
+     "query": {
+      "description": "Natural-language question if params are not supplied.",
+      "type": "string"
+     },
+     "quote": {
+      "description": "Quote fiat currency code, e.g. USD.",
+      "type": "string"
+     },
+     "symbol": {
+      "description": "Asset ticker or name, e.g. BTC, ethereum.",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "output_schema": {
+    "properties": {
+     "balance_eth": {
+      "type": "number"
+     },
+     "gas_price_gwei": {
+      "type": "number"
+     },
+     "market_cap_usd": {
+      "type": "number"
+     },
+     "price_usd": {
+      "type": "number"
+     },
+     "rate": {
+      "type": "number"
+     },
+     "signal": {
+      "description": "Concise canonical answer (number-first).",
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "tvl_usd": {
+      "type": "number"
+     },
+     "value_eth": {
+      "type": "number"
+     },
+     "volume_24h_usd": {
+      "type": "number"
+     }
+    },
+    "type": "object"
+   },
+   "signal_mapping": {
+    "label_field": "signal",
+    "reason_field": "source"
+   },
+   "supported_intents": [
+    "CRYPTO_PRICE",
+    "FINANCIAL_DATA",
+    "TVL_LOOKUP",
+    "CURRENCY_EXCHANGE",
+    "GAS_PRICE",
+    "WALLET_BALANCE_CHECK",
+    "ONCHAIN_TX_LOOKUP",
+    "TOKEN_HOLDER_COUNT",
+    "STOCK_PRICE",
+    "FRAUD_DETECTION",
+    "URL_SCAN",
+    "WEATHER_FORECAST",
+    "WEATHER_CHECK",
+    "STORM_ALERT",
+    "IP_GEOLOCATION",
+    "CONTENT_EXTRACTION",
+    "SSL_VERIFICATION",
+    "CVE_LOOKUP",
+    "CHAT_COMPLETION",
+    "TEXT_GENERATION",
+    "LANGUAGE_GENERATION",
+    "FACT_CHECK",
+    "WEB_SEARCH",
+    "NEWS_SEARCH",
+    "RESEARCH_QUERY",
+    "RESEARCH_SYNTHESIS",
+    "ACADEMIC_SEARCH",
+    "LANGUAGE_TRANSLATION",
+    "SENTIMENT_ANALYSIS",
+    "TEXT_CLASSIFICATION",
+    "AI_TEXT_DETECTION",
+    "CONTENT_MODERATION",
+    "TEXT_AUTHENTICITY_CHECK",
+    "CONTENT_VERIFICATION",
+    "TELEGRAPH_KNOWLEDGE",
+    "NEWS_HEADLINES",
+    "EVENT_OUTCOME_RESOLUTION",
+    "CROSS_CHAIN_STATE_VERIFY",
+    "IMAGE_VERIFICATION",
+    "DEEPFAKE_DETECTION",
+    "VIDEO_VERIFICATION",
+    "MEDIA_AUTHENTICITY_CHECK",
+    "TEXT_SUMMARIZATION",
+    "CODE_GENERATION",
+    "CODE_REVIEW",
+    "GRAMMAR_SPELL_CHECK",
+    "SEMANTIC_SIMILARITY",
+    "THREAT_INTELLIGENCE",
+    "VULNERABILITY_TRIAGE",
+    "SECURITY_REVIEW",
+    "CUSTOMER_TICKET_RESOLUTION",
+    "TASK_EXECUTION_QUALITY",
+    "LLM_OUTPUT_EVALUATION",
+    "CHATBOT_CONVERSATION",
+    "CONTRACT_OBLIGATION_AUDIT",
+    "SANCTIONS_SCREENING_MATCH",
+    "MACRO_ECONOMIC_INDICATOR",
+    "DNS_RECORD_LOOKUP",
+    "TOKEN_TOTAL_SUPPLY_VERIFY",
+    "CORPORATE_REGISTRY_LOOKUP",
+    "FX_NOW",
+    "CRYPTO_YIELD_RATE",
+    "THREAT_IP_REPUTATION",
+    "REGULATORY_FILING_MONITOR",
+    "LOAN_INTEREST_RATE_QUOTE",
+    "EMAIL_SECURITY",
+    "API_HEALTH_CHECK",
+    "SERVER_UPTIME_MONITOR",
+    "SLA_COMPLIANCE",
+    "VENDOR_VERIFY",
+    "QUESTION_ANSWERING",
+    "KEYWORD_EXTRACTION",
+    "ENTITY_EXTRACTION",
+    "ONCHAIN_METRIC_VERIFY",
+    "B2B_IDENTITY_ENRICHMENT",
+    "PAYMENT_METHOD_VERIFY",
+    "CRYPTO_TRANSFER_VERIFY",
+    "SMART_CONTRACT_AUDIT",
+    "TRANSACTION_RISK",
+    "SOCIAL_BOT_DETECTION",
+    "DOCUMENT_AUTHENTICITY",
+    "PRODUCT_AUTHENTICITY",
+    "WEATHER_FORECAST_VERIFY",
+    "ASSET_RESERVE_ATTESTATION",
+    "LIQUIDITY_DEPTH_VERIFY",
+    "WASH_TRADING_DETECTION",
+    "MEDIA_FORENSIC_VERIFY",
+    "MINING_HASHPRICE_VERIFY",
+    "AIR_QUALITY_INDEX",
+    "URL_SAFE",
+    "FRAUD_RISK",
+    "ROUTE_ETA",
+    "SENSOR_TELEMETRY_VERIFY",
+    "SATELLITE_IMAGERY_ANALYSIS",
+    "IMAGE_CAPTIONING",
+    "VESSEL_TELEMETRY_VERIFY",
+    "GRID_POWER_PRICE",
+    "LIVE_SHELF_PRICE",
+    "LIVE_PORT_CONGESTION",
+    "SHIP_RATE_ETA",
+    "CARRIER_SERVICEABILITY",
+    "SHIPMENT_DELAY_RISK",
+    "PACKAGE_STATUS",
+    "SKU_IN_STOCK",
+    "WAREHOUSE_INVENTORY",
+    "COMMERCE_PURCHASE_VERIFY",
+    "DATACENTER_TELEMETRY_VERIFY",
+    "CLOUD_RESOURCE_USAGE",
+    "CODE_PATCH_VERIFY",
+    "REGRESSION_VERIFY",
+    "AGENT_TASK",
+    "VALIDATOR_PERFORMANCE_VERIFY",
+    "TRAVEL_DISRUPTION"
+   ],
+   "base_url": "https://hub.shadrakbessanh.me",
+   "wallet_address": "0xd4c73e9986c0b48eac22db24b5eef0c8ecef8ef9",
+   "fee_address": "0xd4c73e9986c0b48eac22db24b5eef0c8ecef8ef9",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://hub.shadrakbessanh.me/miner.yaml",
+   "registered_at": "2026-10-25T11:56:51Z",
+   "total_requests_served": 3588,
+   "scored": true,
+   "last_scored_epoch": 444,
+   "last_scored_at": "2026-10-27T09:03:52Z",
+   "scores": [
+    {
+     "intent_id": "ASSET_RESERVE_ATTESTATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.67552114,
+     "scored_at": "2026-10-27T08:26:27.946836Z"
+    },
+    {
+     "intent_id": "B2B_IDENTITY_ENRICHMENT",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.5249401,
+     "scored_at": "2026-10-27T08:42:57.496426Z"
+    },
+    {
+     "intent_id": "CARRIER_SERVICEABILITY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.7132197,
+     "scored_at": "2026-10-27T08:29:39.057524Z"
+    },
+    {
+     "intent_id": "CHAT_COMPLETION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.99999905,
+     "scored_at": "2026-10-27T08:12:39.307921Z"
+    },
+    {
+     "intent_id": "CODE_GENERATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.6109332,
+     "scored_at": "2026-10-27T08:45:06.899477Z"
+    },
+    {
+     "intent_id": "COMMERCE_PURCHASE_VERIFY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.73652613,
+     "scored_at": "2026-10-27T09:03:01.063801Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 1,
+     "scored_at": "2026-10-27T08:13:57.81137Z"
+    },
+    {
+     "intent_id": "CONTENT_MODERATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 1.13285215e-11,
+     "scored_at": "2026-10-27T08:17:11.84005Z"
+    },
+    {
+     "intent_id": "CONTENT_VERIFICATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 1.2691668e-11,
+     "scored_at": "2026-10-27T08:05:28.275687Z"
+    },
+    {
+     "intent_id": "CRYPTO_YIELD_RATE",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.27788335,
+     "scored_at": "2026-10-27T08:40:32.197423Z"
+    },
+    {
+     "intent_id": "CUSTOMER_TICKET_RESOLUTION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.6978212,
+     "scored_at": "2026-10-27T08:22:42.395531Z"
+    },
+    {
+     "intent_id": "DEEPFAKE_DETECTION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0,
+     "scored_at": "2026-10-27T08:08:50.24296Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.6128149,
+     "scored_at": "2026-10-27T08:32:09.496986Z"
+    },
+    {
+     "intent_id": "DOCUMENT_AUTHENTICITY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.5857158,
+     "scored_at": "2026-10-27T09:02:40.518562Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.79155797,
+     "scored_at": "2026-10-27T08:11:21.165917Z"
+    },
+    {
+     "intent_id": "GRAMMAR_SPELL_CHECK",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.7316194,
+     "scored_at": "2026-10-27T08:23:52.990659Z"
+    },
+    {
+     "intent_id": "IMAGE_CAPTIONING",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.69495916,
+     "scored_at": "2026-10-27T08:25:53.022545Z"
+    },
+    {
+     "intent_id": "LANGUAGE_GENERATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.99874127,
+     "scored_at": "2026-10-27T08:18:52.35514Z"
+    },
+    {
+     "intent_id": "LIVE_PORT_CONGESTION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.68966424,
+     "scored_at": "2026-10-27T09:03:52.206121Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.011013306,
+     "scored_at": "2026-10-27T08:23:21.876919Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.9997893,
+     "scored_at": "2026-10-27T08:33:21.419601Z"
+    },
+    {
+     "intent_id": "PACKAGE_STATUS",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.65170324,
+     "scored_at": "2026-10-27T08:52:55.050606Z"
+    },
+    {
+     "intent_id": "PAYMENT_METHOD_VERIFY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.56553227,
+     "scored_at": "2026-10-27T08:10:27.967687Z"
+    },
+    {
+     "intent_id": "PRODUCT_AUTHENTICITY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.6694664,
+     "scored_at": "2026-10-27T08:39:17.269751Z"
+    },
+    {
+     "intent_id": "QUESTION_ANSWERING",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.72531694,
+     "scored_at": "2026-10-27T08:27:54.132057Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.9957326,
+     "scored_at": "2026-10-27T08:38:29.558811Z"
+    },
+    {
+     "intent_id": "SATELLITE_IMAGERY_ANALYSIS",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.5272356,
+     "scored_at": "2026-10-27T08:51:58.616348Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.57627124,
+     "scored_at": "2026-10-27T08:39:23.761384Z"
+    },
+    {
+     "intent_id": "SEMANTIC_SIMILARITY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.5277294,
+     "scored_at": "2026-10-27T08:21:18.030065Z"
+    },
+    {
+     "intent_id": "SKU_IN_STOCK",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.37710774,
+     "scored_at": "2026-10-27T08:59:35.317854Z"
+    },
+    {
+     "intent_id": "SOCIAL_BOT_DETECTION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.44880733,
+     "scored_at": "2026-10-27T09:02:20.592004Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.0107230805,
+     "scored_at": "2026-10-27T08:26:04.224734Z"
+    },
+    {
+     "intent_id": "TEXT_AUTHENTICITY_CHECK",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 4.2318743e-07,
+     "scored_at": "2026-10-27T08:13:20.750725Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.7789582,
+     "scored_at": "2026-10-27T08:18:19.25146Z"
+    },
+    {
+     "intent_id": "TEXT_GENERATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 1.7731167e-11,
+     "scored_at": "2026-10-27T08:09:36.095147Z"
+    },
+    {
+     "intent_id": "TEXT_SUMMARIZATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.6567277,
+     "scored_at": "2026-10-27T08:48:29.109294Z"
+    },
+    {
+     "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.59417003,
+     "scored_at": "2026-10-27T09:01:54.607052Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.79044056,
+     "scored_at": "2026-10-27T08:56:03.880441Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.99999976,
+     "scored_at": "2026-10-27T08:59:26.992685Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.016951397,
+     "scored_at": "2026-10-27T08:45:12.162652Z"
+    },
+    {
+     "intent_id": "CHATBOT_CONVERSATION",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.5218214,
+     "scored_at": "2026-10-27T08:05:26.693883Z"
+    },
+    {
+     "intent_id": "CODE_REVIEW",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.37401575,
+     "scored_at": "2026-10-27T08:57:50.018966Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.5996981,
+     "scored_at": "2026-10-27T08:35:15.777996Z"
+    },
+    {
+     "intent_id": "FACT_CHECK",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.99999994,
+     "scored_at": "2026-10-27T08:24:14.422008Z"
+    },
+    {
+     "intent_id": "FRAUD_RISK",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0,
+     "scored_at": "2026-10-27T08:42:12.681808Z"
+    },
+    {
+     "intent_id": "KEYWORD_EXTRACTION",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.56986195,
+     "scored_at": "2026-10-27T08:55:53.528208Z"
+    },
+    {
+     "intent_id": "LOAN_INTEREST_RATE_QUOTE",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.39678365,
+     "scored_at": "2026-10-27T09:03:16.308985Z"
+    },
+    {
+     "intent_id": "MEDIA_AUTHENTICITY_CHECK",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 9.749325e-12,
+     "scored_at": "2026-10-27T08:11:03.915067Z"
+    },
+    {
+     "intent_id": "REGRESSION_VERIFY",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.24695316,
+     "scored_at": "2026-10-27T08:57:59.388287Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.6003647,
+     "scored_at": "2026-10-27T08:37:04.251711Z"
+    },
+    {
+     "intent_id": "SENSOR_TELEMETRY_VERIFY",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.6182189,
+     "scored_at": "2026-10-27T08:48:44.843254Z"
+    },
+    {
+     "intent_id": "TELEGRAPH_KNOWLEDGE",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 8.880972e-12,
+     "scored_at": "2026-10-27T08:49:44.711623Z"
+    },
+    {
+     "intent_id": "THREAT_IP_REPUTATION",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.63409615,
+     "scored_at": "2026-10-27T08:22:07.715231Z"
+    },
+    {
+     "intent_id": "TVL_LOOKUP",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.019040488,
+     "scored_at": "2026-10-27T08:58:12.963385Z"
+    },
+    {
+     "intent_id": "VENDOR_VERIFY",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.62428844,
+     "scored_at": "2026-10-27T09:03:44.821741Z"
+    },
+    {
+     "intent_id": "VIDEO_VERIFICATION",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 6.936262e-12,
+     "scored_at": "2026-10-27T08:07:07.047459Z"
+    },
+    {
+     "intent_id": "VULNERABILITY_TRIAGE",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.46119323,
+     "scored_at": "2026-10-27T08:20:00.818216Z"
+    },
+    {
+     "intent_id": "API_HEALTH_CHECK",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.47871116,
+     "scored_at": "2026-10-27T08:31:47.786883Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.41274756,
+     "scored_at": "2026-10-27T09:01:06.528359Z"
+    },
+    {
+     "intent_id": "MINING_HASHPRICE_VERIFY",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.52892846,
+     "scored_at": "2026-10-27T08:27:18.69935Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.010340679,
+     "scored_at": "2026-10-27T08:07:43.316442Z"
+    },
+    {
+     "intent_id": "STORM_ALERT",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.0067755613,
+     "scored_at": "2026-10-27T08:16:35.278441Z"
+    },
+    {
+     "intent_id": "CONTRACT_OBLIGATION_AUDIT",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 0.48899415,
+     "scored_at": "2026-10-27T08:36:10.983997Z"
+    },
+    {
+     "intent_id": "CURRENCY_EXCHANGE",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 5.352016e-06,
+     "scored_at": "2026-10-27T08:30:14.488119Z"
+    },
+    {
+     "intent_id": "GAS_PRICE",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 1.1142637e-11,
+     "scored_at": "2026-10-27T08:14:28.330178Z"
+    },
+    {
+     "intent_id": "IMAGE_VERIFICATION",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 6.0907802e-12,
+     "scored_at": "2026-10-27T08:19:13.280012Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 7.0454753e-12,
+     "scored_at": "2026-10-27T08:15:28.313502Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_VERIFY",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 0.49981388,
+     "scored_at": "2026-10-27T08:43:54.899193Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 1.076389e-11,
+     "scored_at": "2026-10-27T08:55:04.864571Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.9961646,
+     "scored_at": "2026-10-27T08:33:44.92274Z"
+    },
+    {
+     "intent_id": "LLM_OUTPUT_EVALUATION",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.313,
+     "scored_at": "2026-10-27T08:35:46.972572Z"
+    },
+    {
+     "intent_id": "ROUTE_ETA",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.43494675,
+     "scored_at": "2026-10-27T08:15:10.165925Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.50655586,
+     "scored_at": "2026-10-27T08:27:39.23177Z"
+    },
+    {
+     "intent_id": "SMART_CONTRACT_AUDIT",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.29469174,
+     "scored_at": "2026-10-27T08:57:11.630952Z"
+    },
+    {
+     "intent_id": "TASK_EXECUTION_QUALITY",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.39295283,
+     "scored_at": "2026-10-27T08:36:29.292554Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION",
+     "epoch_id": 444,
+     "rank": 6,
+     "score": 1.3965316e-14,
+     "scored_at": "2026-10-27T08:32:15.288576Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION",
+     "epoch_id": 444,
+     "rank": 6,
+     "score": 0,
+     "scored_at": "2026-10-27T08:22:44.433204Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR",
+     "epoch_id": 444,
+     "rank": 6,
+     "score": 0.3240654,
+     "scored_at": "2026-10-27T09:00:58.488741Z"
+    },
+    {
+     "intent_id": "URL_SCAN",
+     "epoch_id": 444,
+     "rank": 6,
+     "score": 0.7017251,
+     "scored_at": "2026-10-27T08:04:35.761788Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0.009658393,
+     "scored_at": "2026-10-27T08:52:09.876059Z"
+    },
+    {
+     "intent_id": "LIVE_SHELF_PRICE",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0.1151352,
+     "scored_at": "2026-10-27T08:53:41.387168Z"
+    },
+    {
+     "intent_id": "MEDIA_FORENSIC_VERIFY",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0,
+     "scored_at": "2026-10-27T08:59:26.487974Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0.0047677276,
+     "scored_at": "2026-10-27T08:21:01.368227Z"
+    },
+    {
+     "intent_id": "SHIP_RATE_ETA",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0,
+     "scored_at": "2026-10-27T08:57:02.556014Z"
+    },
+    {
+     "intent_id": "AI_TEXT_DETECTION",
+     "epoch_id": 444,
+     "rank": 9,
+     "score": 1.5384616e-10,
+     "scored_at": "2026-10-27T08:26:24.147515Z"
+    },
+    {
+     "intent_id": "LIQUIDITY_DEPTH_VERIFY",
+     "epoch_id": 444,
+     "rank": 9,
+     "score": 0.30911463,
+     "scored_at": "2026-10-27T08:57:41.001154Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY",
+     "epoch_id": 444,
+     "rank": 9,
+     "score": 0.25014117,
+     "scored_at": "2026-10-27T08:12:42.479834Z"
+    },
+    {
+     "intent_id": "STOCK_PRICE",
+     "epoch_id": 444,
+     "rank": 9,
+     "score": 2.534978e-13,
+     "scored_at": "2026-10-27T08:47:26.57715Z"
+    },
+    {
+     "intent_id": "CVE_LOOKUP",
+     "epoch_id": 444,
+     "rank": 10,
+     "score": 1.2016867e-11,
+     "scored_at": "2026-10-27T08:10:02.055336Z"
+    },
+    {
+     "intent_id": "CLOUD_RESOURCE_USAGE",
+     "epoch_id": 444,
+     "rank": 13,
+     "score": 0,
+     "scored_at": "2026-10-27T08:59:11.376639Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST",
+     "epoch_id": 444,
+     "rank": 17,
+     "score": 0,
+     "scored_at": "2026-10-27T08:51:58.616486Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS",
+     "epoch_id": 444,
+     "rank": 19,
+     "score": 0,
+     "scored_at": "2026-10-27T08:25:01.458676Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE",
+     "epoch_id": 444,
+     "rank": 50,
+     "score": 0,
+     "scored_at": "2026-10-27T08:13:58.310009Z"
+    }
+   ]
+  },
+  {
+   "id": "4433",
+   "slug": "livecert",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "LiveCert \u2014 Sourced Answers for Agents",
+   "description": "Sourced answers for agents and apps across 36 intents, each read live from a named primary source so the caller can check it. Every answer opens with a one-sentence answer, then returns the values as fields, the source and the time it was checked. Compliance: sanctions screening of people, companies and wallets against the OFAC SDN and UN lists with near-match scores; company register records (status, company number, register, registered address and agent, parents) from GLEIF and SEC EDGAR; SEC filings with acceptance times and each 10-Q or 10-K's own XBRL figures; URL reputation from Cloudflare and Quad9 threat DNS and URLhaus, each source named. Research: question answering with every claim cited, web search with dated reports, fact checks with the source URL and evidence sentence, and academic, clinical and news search. Markets: prices and market data for coins, tokens and listed companies, 10-K revenue and earnings, exchange rates and macroeconomic prints (US CPI and unemployment from BLS, the federal funds target range from the New York Fed, euro-area HICP from Eurostat and ECB rates). On-chain: transfer verification with confirmations and the burned base fee, transaction and contract activity across EVM chains, wallet balances, gas, token holders and cross-chain messages. Security: live TLS certificates, URL scans, CVE records and fraud signals. Weather: forecasts, current conditions and storm risk. Also translation, IP geolocation, prediction market outcomes, text extraction, sentiment and classification. Only the question-answering, sentiment and classification sentences are phrased by a model, each with a keyless fallback, and a phrased answer is kept only when every claim cites a numbered source; everything else is computed, not generated.",
+   "endpoints": [
+    {
+     "path": "/ssl-check",
+     "method": "GET",
+     "description": "Example questions: \"Is the TLS certificate for github.com valid?\", \"When does example.com's certificate expire?\". Returns answer, verdict, confidence, reason, checked_at and domain, valid, chain_complete, issuer, valid_to, days_remaining. Live TLS certificate check for one domain. Accepts a bare hostname, a full URL, or host:port."
+    },
+    {
+     "path": "/storm-alert",
+     "method": "GET",
+     "description": "Example questions: \"Is there a storm risk in Chennai in the next 48 hours?\", \"Will gusts exceed 60 km/h in Miami tonight?\". Returns answer, verdict, confidence, reason, checked_at and location, risk_score, wind_direction, max_wind_gust_kmh, max_wind_speed_kmh, max_precipitation_mm, thunderstorm, window_hours, valid_at, peak_at, latitude, longitude, threshold_exceeded, threshold_hours. Severe-weather risk for a location over the next 48 hours. Accepts a place name or \"lat,lon\"."
+    },
+    {
+     "path": "/papers",
+     "method": "GET",
+     "description": "Example questions: \"Find recent peer-reviewed papers on CRISPR gene editing\", \"Most cited papers on transformer models since 2023\". Returns answer, verdict, confidence, reason, checked_at and topic, from_date, to_date, papers, count. Finds peer-reviewed papers on a topic, optionally within a date range, via OpenAlex. Returns title, authors, year and citation count for each."
+    },
+    {
+     "path": "/translate",
+     "method": "GET",
+     "description": "Example questions: \"Translate 'Good morning' into French\", \"Say hello in Spanish\". Returns answer, verdict, confidence, reason, checked_at and source_text, target_language, target_code, translation, source. Translates quoted text into a named target language. Returns the translation itself, in the target script."
+    },
+    {
+     "path": "/ip-geolocate",
+     "method": "GET",
+     "description": "Example questions: \"Where is 8.8.8.8 located?\", \"Which network owns 1.1.1.1?\". Returns answer, verdict, confidence, reason, checked_at and ip, city, region, country, country_code, latitude, longitude, timezone, asn, organisation. Live IP geolocation. Accepts an IPv4 or IPv6 address, or a whole question containing one."
+    },
+    {
+     "path": "/weather-forecast",
+     "method": "GET",
+     "description": "Example questions: \"What is the forecast for London tomorrow?\", \"What is the weather in Tokyo right now?\". Returns answer, verdict, confidence, reason, checked_at and location, window_hours, span_days, start_time, end_time, hourly_count, temp_min_c, temp_max_c, total_precipitation_mm, precipitation_probability_max_pct, max_wind_speed_kmh, precipitation_hours, latitude, longitude. Current and future conditions for a location. hours=0 reports the present hour; any other value gives a window of up to 168h, and the default with no hours parameter is 24h. Accepts a place name or \"lat,lon\"."
+    },
+    {
+     "path": "/extract",
+     "method": "GET",
+     "description": "Example questions: \"Extract the dates and amounts from this invoice: \u2026\". Returns answer, verdict, confidence, reason, checked_at and extracted. Structured extraction from text supplied inline in the question. Reads quantities and units, contact details, named entities, action items, dates and events, or bare numeric values, and answers with the extracted fields themselves. The text is carried in the question, so nothing is fetched and the answer is deterministic and checkable against the input."
+    },
+    {
+     "path": "/headlines",
+     "method": "GET",
+     "description": "Example questions: \"What are today's technology headlines?\", \"Top business news in Europe\". Returns answer, verdict, confidence, reason, checked_at and topic, region, headlines, count. Current news headlines for a topic and optional region, read live from Google News at request time and returned as a numbered list with each source named. Honours a requested count such as \"top 5\". Headlines rotate, so the answer states the date it was read."
+    },
+    {
+     "path": "/wallet-balance",
+     "method": "GET",
+     "description": "Example questions: \"What is the ETH balance of vitalik.eth?\", \"Balance of 0x\u2026 on Base\". Returns answer, verdict, confidence, reason, checked_at and address, chain, balance_eth, symbol. Native-coin balance of an EVM address, read with eth_getBalance at the latest block from public JSON-RPC on the chain the question names \u2014 Ethereum, Base, Arbitrum, Optimism or Polygon. A zero balance is reported as zero; an RPC that does not answer is reported as unavailable rather than as zero. Token balances such as USDT are not included, and the answer says so when one was asked about."
+    },
+    {
+     "path": "/tx-lookup",
+     "method": "GET",
+     "description": "On-chain activity, asked about a transaction or about an address. Example questions: \"Did transaction 0x\u2026 succeed, and who sent it to whom?\", \"When was contract 0x\u2026 deployed and how many transactions does it have?\". For a transaction it returns verdict and a transaction object with status, from, to, value_wei, value, symbol, block_number, block_hash, receipt_status, method, gas_used, fee_wei, confirmations, base_fee_wei and base_fee_burned, which is true on Ethereum and Polygon, where the EIP-1559 base fee is burned, and false on rollups, where it is paid to the sequencer. A transaction is read by hash from public JSON-RPC on Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain or Avalanche; where no chain is named every one of them is searched rather than one being assumed. It reports confirmed, reverted, pending or not found, with the sender and recipient, value moved, total fee, the base fee and whether it was burned, confirmations, gas used, block number, any contract deployed and the count of ERC-20 transfers in the receipt. An address is answered from the chain and its block explorer on Ethereum, Base, Arbitrum, Optimism or Polygon: whether it is a contract, an externally owned account, or an account carrying an EIP-7702 delegation; when a contract was deployed; how many transactions are recorded against it; how many an account has sent; and when it was last active, where a recency read the index could not date is reported as undated rather than as inactive. On Ethereum an explorer outage fails over to a second index whose count is attributed and may trail the chain. A reverted transaction is reported as reverted, not as a failure to answer; an RPC or explorer that does not respond is reported as unknown rather than as not found, because those are different facts; and a chain this endpoint does not read is named as unsupported rather than answered from a different chain."
+    },
+    {
+     "path": "/cve",
+     "method": "GET",
+     "description": "Example questions: \"What is the severity and affected versions of CVE-2021-44228?\". Returns answer, verdict, confidence, reason, checked_at and cve_id, severity, cvss_score, cvss_version, scored_by, affected_product, affected_versions, other_products_affected, cwe, status, published, description, source, source_url. Vulnerabilities from the National Vulnerability Database, asked three ways. By CVE identifier: the severity rating and CVSS base score with the CVSS version and the source that assigned it, the affected product and versions resolved from the record's CPE configuration \u2014 exact versions and half-open ranges alike \u2014 and what the flaw is. By year or severity, such as \"critical CVEs 2025\" or \"latest CVEs\": the vulnerabilities published in a stated window of at most 120 days with the highest-scored named, where a severity band is applied to each record's own CVSS base score rather than to the database's severity flag. By product and vulnerability class, such as \"Forgejo remote code execution\": the matching record and the fixed release where one is documented, used only when the record names the product asked about. A record with no CVSS score yet is reported as unscored rather than given an invented severity; a REJECTED identifier is reported as rejected rather than as not found; a truncated identifier is named as incomplete; and a rate-limited or unreachable database is reported as unknown, never as a vulnerability that does not exist."
+    },
+    {
+     "path": "/news-search",
+     "method": "GET",
+     "description": "Example questions: \"Latest news about the EU AI Act\", \"What happened with Boeing this week?\". Returns answer, verdict, confidence, reason, checked_at and subject, window_days, articles, count. News article coverage of a topic, entity or time period, searched rather than browsed. Returns individual articles \u2014 each with its headline, the publisher that ran it and its publication date, most relevant first \u2014 for a subject read from the question, over a window the question may state (\"in the last 3 days\", \"this month\"). A recency word with no explicit window is treated as a request rather than a filter: the last 30 days are searched first and the search is widened only if nothing on the subject was published in them, and the answer says when that happened. Articles that are not about the subject are dropped rather than used as padding, with the acronym of a named entity counted as naming it. This is article coverage; a plain list of current headlines is /headlines. A news index that does not respond is reported as unknown, never as an absence of coverage."
+    },
+    {
+     "path": "/convert",
+     "method": "GET",
+     "description": "Example questions: \"Convert 100 USD to EUR\", \"What is 5,000 yen in dollars?\". Returns answer, verdict, confidence, reason, checked_at and from, to, amount, rate, converted, kind, as_of. An exchange rate, or an amount converted between two currencies. The primary source is the European Central Bank's euro foreign exchange reference rate, which is published once per day and therefore does not move between reads; the answer states that it is a reference rate and the date it was published for, so it is never mistaken for a live trading quote. The rate is given in both directions and the conversion direction is taken from the question, including the \"how many X is Y\" phrasing that names the target first. Currencies the ECB does not publish fall back to a market rate, and that answer says it is a market rate instead. A request naming only one currency is refused rather than half-answered, and a source that does not respond is reported as unknown rather than as a rate of zero."
+    },
+    {
+     "path": "/gas-price",
+     "method": "GET",
+     "description": "Example questions: \"What is the gas price on Ethereum right now?\", \"Gas on Base in Gwei\". Returns answer, verdict, confidence, reason, checked_at and chain, gwei, base_fee_gwei, priority_gwei, block. The current transaction fee level on a named chain, read from that chain's own JSON-RPC. Reports the gas price in Gwei both exactly and rounded, the base fee and priority fee that make it up, the block the reading is from so the figure is checkable, and what a standard 21,000-gas transfer costs at that rate. This is the fee level and never the chain token's price, which is a different intent. Covers ethereum, base, arbitrum, optimism and polygon; a chain outside that list is named as uncovered rather than answered with a different chain's fee, and an unresponsive endpoint is reported as unknown rather than as a fee of zero."
+    },
+    {
+     "path": "/financial",
+     "method": "GET",
+     "description": "Example questions: \"What is Solana's market cap and 24-hour volume?\", \"Apple's revenue and P/E from its 10-K\". Returns answer, verdict, confidence, reason, checked_at and subject, name, chain, data. Market data and financial statistics for a coin, a token or a listed company, deliberately beyond a single quoted price. A coin named in words, such as Solana or Bitcoin, returns market capitalisation, 24-hour trading volume in dollars, fully diluted valuation, 24-hour range and change. A token contract address with its chain returns market capitalisation, 24-hour trading volume, fully diluted valuation and last traded price. A ticker or company name returns the day range, share volume, 52-week range and change against the previous close, with the ticker resolved from the company name where only a name is given. Revenue, net income and earnings per share come from the company's latest 10-K, and a price-to-earnings ratio is computed from the last traded price and the 10-K's diluted earnings per share, with both inputs named. A figure that could not be retrieved, such as margins, is stated as not retrieved rather than substituted."
+    },
+    {
+     "path": "/fraud-check",
+     "method": "GET",
+     "description": "Example questions: \"Is 0x\u2026 a scam address?\", \"This email asks me to pay an invoice in gift cards: is it fraud?\". Returns answer, verdict, confidence, reason, checked_at and subject, evidence, not_checked, sanctioned, flagged_hosts, scam_markers. How likely a named address, link or message is to be fraudulent, assessed from checks that are actually performed and named in the answer: the OFAC sanctioned digital-currency address listing, Cloudflare's threat-intelligence resolver for any domain in the text, the address's own on-chain state (contract, externally owned account, or an account carrying an EIP-7702 delegation, with its transaction count and balance), and specific scam wording such as a request for a seed phrase, gift-card payment or changed banking details. A sanctions hit or a domain blocked as malware is reported as high risk. A clean result is reported as no indicators found among the checks performed, with the checks listed, and explicitly not as a statement that the subject is safe; a check that could not be completed is named as such rather than counted as clean. An academic paper named by title is checked against OpenAlex's retraction record, and a retraction is reported as high risk. No keyless source records misconduct findings, paper-mill membership or predatory-publisher status, so the answer names those three as not checked rather than implying a clean record, and a title that cannot be matched to one indexed work is reported as not found rather than matched loosely to a similar one."
+    },
+    {
+     "path": "/token-holders",
+     "method": "GET",
+     "description": "Example questions: \"How many holders does USDC have on Ethereum?\". Returns answer, verdict, confidence, reason, checked_at and symbol, name, address, chain, holders, top_holder_percent. How many distinct addresses hold a named ERC-20 token, read from the chain's own transfer index via Blockscout. The token may be given as a contract address or as a symbol together with its chain, and where no chain is named every supported chain is checked rather than one being assumed, because the same symbol carries different holder counts on different chains. The answer names the contract the figure came from so it is checkable. Where the question also asks about concentration, the share of supply held by the single largest holder is reported, and where that list does not return in time the answer says so rather than omitting it silently. This is a headcount of holders and never a balance, a price, a supply figure or pool liquidity, each of which is a different intent. An identifier that is not a token, such as a CVE number, is named as such rather than searched for. Where more than one token on a chain shares a symbol with no dominant one among them, a contract address is asked for instead of one being picked. Covers ethereum, base, arbitrum, optimism and polygon."
+    },
+    {
+     "path": "/research",
+     "method": "GET",
+     "description": "Example questions: \"What clinical trials are testing semaglutide for Alzheimer's?\". Returns answer, verdict, confidence, reason, checked_at and subject, trials, citations. An answer to one research question, drawn from named sources: the ClinicalTrials.gov registry for trial phase, status and completion dates, Europe PMC for published literature, and Wikipedia for subjects that are neither. Every source is cited by identifier \u2014 the NCT number of a trial, the title, first author and year of a paper \u2014 so the answer can be checked rather than taken on trust, and a source is only cited when it actually names the subject asked about. Where the question asks about an outcome that has not been decided, such as whether a drug will be approved, the registered evidence to date is reported and the answer states plainly that no decision has been recorded; no outcome is predicted. Where neither index holds anything on the subject that is what the answer says, named as an absence in those indexes rather than as an absence of research. A request to combine findings across many sources into a synthesis is the RESEARCH_SYNTHESIS intent rather than this one."
+    },
+    {
+     "path": "/crypto-price",
+     "method": "GET",
+     "description": "Example questions: \"What is the price of ETH?\", \"BTC price in EUR on 2025-01-01\". Returns answer, verdict, confidence, reason, checked_at and asset, symbol, price, quote, price_at, source, aggregate_price. The current or historical price of one named cryptocurrency, as a single quoted figure with the venue that quoted it and the UTC time of the quote. The current price is the last Coinbase trade where Coinbase lists the pair, Kraken's last trade where it does not, and CoinGecko's cross-venue aggregate as a cross-check or fallback; the answer says it is a live quote that moves between reads. The quote currency follows the question (USD by default; EUR, GBP, JPY, INR and other major fiat, or BTC and ETH). A dollar stablecoin's answer also states its distance from the one-dollar peg. A date returns that UTC day's Coinbase open and close and CoinGecko's daily snapshot, labelled as historical. This is one price, never market capitalisation or volume, which is FINANCIAL_DATA, and never what an address holds, which is WALLET_BALANCE_CHECK. A fork or wrapped asset such as Bitcoin Cash, Ethereum Classic or Wrapped Bitcoin is priced as itself, never as the major whose name it contains, and a multi-word coin name is matched whole. Testnet assets are answered as having no market price, a future date is declined as a prediction, an asset name that matches no listed coin exactly is not substituted with a similar one, and a provider outage is reported as an outage rather than a missing price."
+    },
+    {
+     "path": "/stock-price",
+     "method": "GET",
+     "description": "Example questions: \"What is Apple's share price?\", \"TSLA closing price on 2026-09-01\". Returns answer, verdict, confidence, reason, checked_at and ticker, name, price, currency, price_at, exchange, market_open, source. The current or historical share price of one listed equity, given as a ticker or a company name. Every answer states the exchange, the quote time in the exchange's own time zone, and whether the regular trading session is open right now; outside the session the figure is labelled as the last session price and never presented as a live quote. A company name is resolved to its ticker and accepted only when the listing carries every word of the name asked about, so an unlisted subsidiary is answered as not found rather than with a related company's price. A ticker is read only when it is written as one in capitals, and a currency code such as (USD) is never taken for a ticker. A question that does not ask about a share price, such as a weather question naming a city, is refused rather than priced. An ISO date returns that day's closing price, and a date with no session is said to have none. A question asking whether a stock will rise or fall is answered with the price and an explicit statement that no forecast is made. Company fundamentals and statistics beyond one price are FINANCIAL_DATA. A provider outage, including a failed ticker search, is reported as an outage and never as the company not being listed."
+    },
+    {
+     "path": "/cross-chain",
+     "method": "GET",
+     "description": "Example questions: \"Was LayerZero message 0x\u2026 delivered from Ethereum to Arbitrum?\", \"Did bridge transaction 0x\u2026 arrive on Base?\". Returns answer, verdict, confidence, reason, checked_at and message (guid, nonce, source_chain, destination_chain, sender, receiver, source_tx, destination_tx, scan_status). Whether a LayerZero V2 bridge message sent from one chain was executed on another, verified from both chains' own receipts rather than taken from an indexer's status. The message is located on LayerZero Scan by its source or destination transaction hash or its GUID; the source receipt must carry the endpoint's PacketSent event and the destination receipt its PacketDelivered event, and both must agree on nonce, sender, receiver and GUID. Answers are verified, not yet delivered, mismatch (including a message that travels between different chains than the ones asked about), or not found. Covers ethereum, base, arbitrum, optimism, polygon, bsc and avalanche. State roots, Merkle-Patricia proofs and block headers are not verified cryptographically, and every answer to a request for one says so. Other bridges such as Wormhole or native rollup bridges are not checked. A nonce with no transaction hash, GUID or sender does not identify a message, and one is asked for. An RPC or indexer outage is reported as an outage."
+    },
+    {
+     "path": "/event-outcome",
+     "method": "GET",
+     "description": "Example questions: \"Who won the 2024 US presidential election?\", \"Has the Polymarket market on \u2026 resolved?\". Returns answer, verdict, confidence, reason, checked_at and outcome, winner, event, source. The actual outcome of a named, checkable event, as settled by a public prediction market, for a market or conditional contract to resolve against. Polymarket's real-money markets and Manifold's play-money markets are searched, and a market is used only when it carries every name and number in the question, asks about the same move (a cut, a rise or no change), and is mostly about that event, so a market on a different subject or the opposite proposition that shares most of the words is not used. A settled market is reported with its settled outcome and the market's own wording, and a Manifold settlement is labelled as play money. An unsettled market is reported as unresolved with its scheduled close, and its trading odds are never given as an outcome. Nothing is predicted: a request for an opinion or forecast is declined by name, and a question that names no specific event is asked to name one. Where no matching market exists the answer says so; official sources such as flight trackers, election authorities and league results are not read. A provider outage is reported as an outage."
+    },
+    {
+     "path": "/url-scan",
+     "method": "GET",
+     "description": "Example questions: \"Is https://example.com/offer safe to click?\". Returns answer, verdict, confidence, reason, checked_at and url, flagged_by, checks. A safe or unsafe verdict on one URL, with the evidence behind it named. The host is resolved through Cloudflare's malware-and-phishing filtering resolver and compared with an unfiltered resolver, so a block is reported only when the filter answers 0.0.0.0 for a name that really resolves; Quad9 threat-blocking DNS is compared with its unfiltered resolver the same way; the host and exact URL are looked up in URLhaus's current malware lists; the TLS certificate is inspected; and the redirect chain is walked hop by hop, each hop checked to be a public address before it is contacted. A listing makes a URL unsafe. A brand name used on a domain that is not a known domain of that brand, punycode, a bare IP address or an invalid certificate makes it suspicious. With none of those, and only when both the filtering resolver and URLhaus answered, the URL is reported as appearing safe, and the answer says plainly that no blocklist can prove a site safe. A host that does not resolve is reported as unreachable. When either threat source does not answer, that is reported as an outage and never as a safe verdict. A question only about a certificate is SSL_VERIFICATION and is refused by name, and a list of which engines flag a URL is URL_SAFE."
+    },
+    {
+     "path": "/web-search",
+     "method": "GET",
+     "description": "Example questions: \"What is the latest news on the Fed's rate decision?\", \"Who is the CEO of OpenAI?\". Returns answer, verdict, confidence, reason, checked_at and articles, background. Current, externally sourced information for a question that static knowledge cannot answer, taken from Google News search and, when no current report exists, from Wikipedia. The answer quotes the most relevant reports' headlines with publisher and publication date, so every clause can be checked; nothing is paraphrased by a model. A report is only cited when it names the subject, and when the question names a product or trial code such as MK-2870 the headline must name that code. A question about a future outcome is answered with the current coverage and states that it is not a prediction. A TLS certificate check, a scholarly literature search, a single CVE record or a request to explain a concept from static knowledge is refused by name as the intent it belongs to. When the sources that answered find nothing on the subject, that is reported as an absence in those sources only; when Google News does not answer, that is reported as an outage."
+    },
+    {
+     "path": "/sentiment",
+     "method": "GET",
+     "description": "Example questions: \"What is the sentiment of this review: 'The product broke after one day'?\". Returns answer, verdict, confidence, reason, checked_at and compound, positive_words, negative_words, tones. The sentiment a supplied text expresses \u2014 positive, negative, neutral or mixed \u2014 read by a hosted open-weight language model called over the network, which writes the label and a short explanation. When that model does not answer within its time budget the text is read instead with a rule-based word list and the VADER method (negation, intensifiers, a contrastive \"but\", capitals and exclamation marks), and everything below describes that fallback. A negation reaches at most three words forward and never across a comma or full stop, so \"No problems, great service\" reads as positive. The answer names the words that carried the label, so it can be checked against the text, and names an emotional tone such as frustrated or joyful only when a word in the text states it and is not negated. A text with no opinion word is reported as neutral with that reason given. Sarcasm, irony and opinion words outside the list are not detected, so a neutral reading can be a miss. Assigning a text to caller-supplied categories is TEXT_CLASSIFICATION rather than this intent. A request with no text is refused by name rather than scored."
+    },
+    {
+     "path": "/classify",
+     "method": "GET",
+     "description": "Example questions: \"Classify this ticket as billing, technical or account: 'I was charged twice'\". Returns answer, verdict, confidence, reason, checked_at and label. Assigns a supplied text to one of the labels the request itself supplies, such as billing, technical or account issue. There is no fixed taxonomy. A hosted open-weight language model called over the network chooses among the supplied labels and explains the choice in a sentence or two; a label outside the supplied set is discarded. When that model does not answer within its time budget, everything below applies instead: a label wins on lexical relatedness, when a label word appears in the text or when text and label words are neighbours in the keyless Datamuse word index, and the answer names the words that matched so the choice can be checked. When no label clears the runner-up by a clear margin the text is reported as ambiguous between them rather than a label being guessed, and a negated label such as \"not spam\" is never chosen merely because evidence for the other is absent. Label sets of positive, negative and neutral are read with the sentiment word list instead. Where the word index does not respond, only direct label-word matches are counted and the answer says so; an ambiguity reached that way is reported as a source outage. Emotional tone on its own is SENTIMENT_ANALYSIS. A request without a label set or without text is refused by name."
+    },
+    {
+     "path": "/research-synthesis",
+     "method": "GET",
+     "description": "Example questions: \"Summarise the evidence on intermittent fasting and weight loss\". Returns answer, verdict, confidence, reason, checked_at and sources. Findings on a topic gathered across several published studies and combined into one answer. PubMed and Europe PMC are searched on title and abstract, and from each study a single sentence reporting a result is quoted verbatim from its abstract and attributed by first author, year and PubMed id. A sentence is quoted only when it states a result, such as an association, a reduction or a conclusion, and when every topic word appears as a whole word in it or in the study's title. Statements of purpose (\"To examine ...\"), search and methods descriptions, definitions, background attributed to earlier work and calls for further research are never quoted as findings. Nothing is generated, and whether the studies agree is explicitly not assessed. Requests for the latest or recent studies are limited to the last five years. When the request supplies its own notes, on separate lines or run together on one line, they are restated grouped by source with their attributions kept, nothing is fetched, and a stated topic that no note addresses is named as unaddressed. Where only one study yields a quotable finding the answer says no synthesis across sources was possible; where both indexes fail that is reported as an outage and never as an absence of research. A cited answer to one narrow question is RESEARCH_QUERY rather than this intent."
+    },
+    {
+     "path": "/fact-check",
+     "method": "GET",
+     "description": "Example questions: \"Is it true that the Eiffel Tower is in Paris?\", \"Fact-check: water boils at 100 \u00b0C at sea level\". Returns answer, verdict, confidence, reason, checked_at and claim, source, source_url, evidence. A specific claim, looked up against a citable encyclopaedic reference and reported with the article named and quoted. Reports an explicit refutation when the source states one, and otherwise says plainly that the source does not settle the claim. It does not adjudicate contested claims and never asserts that a claim is true on the strength of a topical match."
+    },
+    {
+     "path": "/sanctions-screen",
+     "method": "GET",
+     "description": "Screens a person, company or wallet against the OFAC SDN list and the UN Security Council Consolidated List, read live, including every listed alias and near-matches on spelling or transliteration. Example questions: \"Screen 'Ivan Petrov, DOB 1974, Cyprus' against the OFAC SDN list\", \"Is Viktor But sanctioned?\", \"Is wallet 0x\u2026 on a sanctions list?\". A birth year in the question is checked against the listed ones. Returns verdict (match, possible_match, no_match or unknown), confidence, matches (up to five, each with list, reference id, listed name, the name or alias that matched, type, programmes, score 0-1, listed birth years, whether the birth year agrees, nationalities, listing date and the OFAC record URL), closest (the nearest entry when nothing matched), lists_checked (each list with its published date and entry count) and lists_not_checked. The EU and UK lists are not screened and the answer says so. A name match alone never establishes identity, and the answer says that too."
+    },
+    {
+     "path": "/company-registry",
+     "method": "GET",
+     "description": "A company's official register record, read live from the GLEIF LEI register and, for a US filer, SEC EDGAR. Example questions: \"What is the incorporation status and registered agent for Tesla, Inc.?\", \"Is Barclays Bank PLC still registered?\", \"UK company number 01026167\", \"Look up LEI 5493001KJTIIGC8Y1R12\". Returns verdict (found, not_found or unknown), legal_name, lei, entity_status (ACTIVE or INACTIVE), lei_registration_status, jurisdiction, legal_form, company_number and the register that issued it (Companies House, a US Secretary of State, \u2026), registered_address, registered_agent when the registered address is an agent's, headquarters_address, incorporated, other_names, direct_parent and ultimate_parent (name and LEI), us_filer (CIK, state of incorporation, industry code, addresses and former names from EDGAR), other_candidates with similar names, and sources. Directors and beneficial owners are in neither source, and every answer says so instead of leaving them out silently."
+    },
+    {
+     "path": "/sec-filings",
+     "method": "GET",
+     "description": "Whether an issuer has filed a statutory filing on SEC EDGAR, when it was accepted, and what it reports, read live from the issuer's own EDGAR filing index. Example questions: \"Has Tesla filed its latest 10-Q on SEC EDGAR, on what date was it accepted, and what did it disclose about margins?\", \"Did Apple file an 8-K in the last 30 days?\", \"What is Microsoft's most recent filing?\". Covers 10-K, 10-Q, 8-K, 20-F, 6-K, 40-F, S-1, DEF 14A and amendments. Returns verdict (filed, not_filed, not_found or unknown), company, cik, tickers, filing (form, filed date, EDGAR acceptance time in UTC, accession number, period or event date, 8-K items with their names, and the document URL), recent_filings (up to five), and for a 10-Q, 10-K or 20-F the figures tagged in that filing's XBRL: revenue, gross profit, gross margin, operating income and net income for its period, with prior_year_figures for the same period a year earlier. Only SEC EDGAR is read; a question about another regulator says that it is not covered."
+    },
+    {
+     "path": "/transfer-verify",
+     "method": "GET",
+     "description": "Verifies one on-chain transfer by hash, read from public JSON-RPC on Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain or Avalanche, with every chain searched when none is named. Example questions: \"Verify transfer 0x\u2026: did it succeed, who sent it to whom, how much fee was burned and how many confirmations does it have?\". Returns verdict (confirmed, reverted, pending, not_found or unknown) and a transaction object with status, from, to, value_wei, value, symbol, block_number, block_hash, receipt_status, method, gas_used, fee_wei, confirmations, base_fee_wei and base_fee_burned: true on Ethereum and Polygon, where the EIP-1559 base fee is burned, false on rollups, where it is paid to the sequencer, and null before London or when the block could not be read. Confirmations are counted from the chain head at the time of the answer."
+    },
+    {
+     "path": "/macro",
+     "method": "GET",
+     "description": "The latest released value of a macroeconomic statistic, read from the agency that publishes it. Example questions: \"What was the latest US CPI year-over-year print, and what is the current federal funds target range?\", \"What is euro area inflation and the ECB deposit rate?\", \"What is the unemployment rate in Germany?\", \"What was Japan's GDP growth last year?\". US CPI, core CPI and unemployment come from the Bureau of Labor Statistics, monthly, with CPI computed year on year from the index; the federal funds target range and effective rate from the New York Fed, daily; euro area and EU inflation (HICP) and unemployment from Eurostat, monthly; ECB deposit and main refinancing rates from the ECB, daily; other countries' inflation, unemployment and GDP from the World Bank, annual and labelled annual. Returns verdict (reported, not_covered or unknown), region and indicators, each with value (and value_high for a range), unit, period, frequency, series id, source and source_url. Several statistics can be asked for at once. A policy rate outside the US and the euro area is named as not covered rather than replaced by another figure."
+    },
+    {
+     "path": "/url-reputation",
+     "method": "GET",
+     "description": "Whether a URL or domain is listed as malicious, and by which sources, read live from three keyless threat sources: Cloudflare security DNS and Quad9 threat-blocking DNS (each compared with an unfiltered resolver, so a block is reported only for a name that really resolves) and abuse.ch URLhaus, matched on the exact URL and on the host. Example questions: \"Check https://login-secure-update.example.com against threat feeds and DNS blocklists: is it listed for phishing, and by which engines?\", \"Is malware.testcategory.com on any blocklist?\". Returns verdict, listed (true, false, or null when a source did not answer), sources (each with source, kind, result listed, not_listed, unknown, unavailable or not_applicable, and whether URLhaus matched the exact URL or the host), flagged_by, and the underlying checks: TLS certificate, lookalike markers, whether the host resolves, redirect count and final URL. A clean listing is never called proof of safety."
+    },
+    {
+     "path": "/answer",
+     "method": "GET",
+     "description": "Answers an open-domain question, or a question about a passage supplied with it, with every factual claim cited to a numbered source. Example questions: \"Who won the 2022 FIFA World Cup and where was it held?\", \"Why is the sky blue?\", \"Based on the following text: \u2026 When did the war end?\". Open-domain sources are up to five English Wikipedia article introductions, found by searching the question, its keywords and its subject phrase; a supplied passage is the only source when one is given. A free model phrases the answer from those sources only, and the reply is kept only if every sentence cites a source that exists; otherwise the answer is the source sentence that best matches the question, quoted and cited. Returns verdict (answered, not_in_sources or unknown), method (model_phrased_from_sources or extracted_from_sources), and citations (number, title, URL and kind for each source). When the sources do not contain the answer it says so instead of guessing."
+    }
+   ],
+   "input_schema": {
+    "description": "Telegraph's engine fills the parameters a miner declares here and does not pass the rest of the question, so anything not declared is invisible. The query field is declared first because it carries the wording the structured fields cannot \u2014 an explicit start date, a time window, a wind threshold.",
+    "properties": {
+     "company": {
+      "description": "Company name or LEI for a register lookup, e.g. Tesla, Inc.",
+      "type": "string"
+     },
+     "company_number": {
+      "description": "The number a company is registered under, e.g. UK company number 01026167.",
+      "type": "string"
+     },
+     "country": {
+      "description": "Country or region for a macroeconomic statistic, e.g. US, euro area or Japan.",
+      "type": "string"
+     },
+     "days": {
+      "description": "Forecast span in days, converted to hours.",
+      "maximum": 16,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "domain": {
+      "description": "/ssl-check. Hostname to check. Accepts \"example.com\", \"https://example.com/path\", or \"example.com:8443\".",
+      "examples": [
+       "example.com",
+       "expired.badssl.com"
+      ],
+      "type": "string"
+     },
+     "forecast_days": {
+      "description": "Alias for days.",
+      "type": "integer"
+     },
+     "forecast_hours": {
+      "description": "Alias for hours.",
+      "type": "integer"
+     },
+     "form": {
+      "description": "SEC form type for a filing check, e.g. 10-Q, 10-K or 8-K.",
+      "type": "string"
+     },
+     "hours": {
+      "description": "/storm-alert and /weather-forecast. Forecast window in hours. Also read from the question itself, e.g. \"over the next 44 hours\".",
+      "maximum": 384,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "indicator": {
+      "description": "A macroeconomic statistic, e.g. CPI, unemployment, policy rate or GDP growth.",
+      "type": "string"
+     },
+     "ip": {
+      "description": "/ip-geolocate. IPv4 or IPv6 address.",
+      "examples": [
+       "8.8.8.8"
+      ],
+      "type": "string"
+     },
+     "lat": {
+      "description": "Alias for latitude.",
+      "type": "number"
+     },
+     "latitude": {
+      "description": "/storm-alert and /weather-forecast. Use with longitude when the question names coordinates rather than a place.",
+      "maximum": 90,
+      "minimum": -90,
+      "type": "number"
+     },
+     "location": {
+      "description": "/storm-alert and /weather-forecast. Place name, e.g. \"Chennai\" or \"Tokyo, Japan\".",
+      "examples": [
+       "Chennai",
+       "Tokyo, Japan"
+      ],
+      "type": "string"
+     },
+     "lon": {
+      "description": "Alias for longitude.",
+      "type": "number"
+     },
+     "longitude": {
+      "maximum": 180,
+      "minimum": -180,
+      "type": "number"
+     },
+     "name": {
+      "description": "Person or company to screen for sanctions, e.g. Ivan Petrov.",
+      "type": "string"
+     },
+     "q": {
+      "description": "Alias for query.",
+      "type": "string"
+     },
+     "query": {
+      "description": "The user's original question, verbatim. Preferred over the structured fields: it carries detail they cannot, such as \"starting next Monday\", \"in 44 hours\", or \"flag winds above 25 knots\".",
+      "examples": [
+       "What is the storm risk at latitude 12.97, longitude 77.59 in 44 hours?",
+       "Can you analyze the TLS certificate chain and hostname match for api.github.com?"
+      ],
+      "type": "string"
+     },
+     "source_language": {
+      "description": "/translate. The language of the source text, when stated.",
+      "examples": [
+       "English"
+      ],
+      "type": "string"
+     },
+     "target_language": {
+      "description": "/translate. The language to translate into, by name or ISO 639-1 code.",
+      "examples": [
+       "Spanish",
+       "fr"
+      ],
+      "type": "string"
+     },
+     "text": {
+      "description": "/translate and /ai-detect. The text to translate, or the passage whose authorship is to be analysed, with or without quotes. Registration 260 declared no translation-shaped parameter and both scored epochs arrived with none filled \u2014 the engine fills only parameters a miner declares, so this field is what makes translation questions reach us.",
+      "examples": [
+       "The weather is beautiful today."
+      ],
+      "type": "string"
+     },
+     "topic": {
+      "description": "/papers. Research subject to search for, e.g. \"zero knowledge proofs\".",
+      "type": "string"
+     },
+     "wallet": {
+      "description": "Crypto wallet address to screen against OFAC's listed digital currency addresses.",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "output_schema": {
+    "properties": {
+     "address": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "asn": {
+      "description": "Autonomous system number of the announcing network.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "balance_eth": {
+      "description": "Native-coin balance. Null when the RPC did not answer, which is not the same as zero.",
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "chain": {
+      "description": "ethereum, base, arbitrum, optimism or polygon.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "chain_complete": {
+      "description": "Whether intermediates were sent, not just the leaf.",
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "chain_length": {
+      "description": "Certificates the server presented, leaf included. /ssl-check only.",
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "checked_at": {
+      "type": "string"
+     },
+     "city": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "claim": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "confidence": {
+      "type": "number"
+     },
+     "count": {
+      "description": "Number of papers or headlines returned.",
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "country": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "country_code": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "days_remaining": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "domain": {
+      "type": "string"
+     },
+     "end_time": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "evidence": {
+      "description": "The passage the verdict was read from.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "expired": {
+      "type": "boolean"
+     },
+     "extracted": {
+      "description": "The fields the question asked for. Keys vary with the request \u2014 emails, phones, urls, quantities, dates, entities, action items.",
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "formulaic_markers": {
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "array",
+       "null"
+      ]
+     },
+     "from_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "headlines": {
+      "items": {
+       "properties": {
+        "published": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "source": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "title": {
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "type": [
+       "array",
+       "null"
+      ]
+     },
+     "hostname_match": {
+      "type": "boolean"
+     },
+     "hourly_count": {
+      "description": "Number of hourly values returned.",
+      "type": "integer"
+     },
+     "hourly_max_precipitation_mm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "hourly_min_precipitation_mm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "ip": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "issuer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "latitude": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "location": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "longitude": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "max_precipitation_mm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "max_wind_gust_kmh": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "max_wind_speed_kmh": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "mean_sentence_words": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "organisation": {
+      "description": "Network operator the address is registered to.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "papers": {
+      "description": "Each entry carries title, authors, year, citations, venue and doi.",
+      "items": {
+       "properties": {
+        "authors": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        "citations": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "doi": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "title": {
+         "type": "string"
+        },
+        "venue": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "year": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       },
+       "type": "object"
+      },
+      "type": [
+       "array",
+       "null"
+      ]
+     },
+     "peak_at": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "precipitation_hours": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "precipitation_probability_max_pct": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "region": {
+      "description": "Subdivision for an IP; requested news region for /headlines.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "repeated_bigrams": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "risk_score": {
+      "description": "Storm risk from 0 (none) to 1 (severe). /storm-alert only.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+     },
+     "sentence_length_stdev": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "sentences": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "source": {
+      "description": "The reference consulted, named so a reader can weigh it.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "span_days": {
+      "description": "Forecast span in days when the question asked in days.",
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "start_time": {
+      "description": "First hour of the returned series, UTC. /weather-forecast honours an explicit start named in the question.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "storm_expected": {
+      "type": "boolean"
+     },
+     "subject": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "subject_alt_names": {
+      "description": "Subject Alternative Names on the leaf certificate.",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "array",
+       "null"
+      ]
+     },
+     "symbol": {
+      "description": "Native coin of the chain \u2014 POL on polygon, ETH elsewhere.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "temp_max_c": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "temp_min_c": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "threshold_exceeded": {
+      "description": "Whether a wind threshold named in the question was crossed.",
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "threshold_hours": {
+      "description": "The UTC hours at which it was crossed.",
+      "items": {
+       "type": "string"
+      },
+      "type": [
+       "array",
+       "null"
+      ]
+     },
+     "thunderstorm": {
+      "type": "boolean"
+     },
+     "time_mode": {
+      "description": "\"point\" when the question asked about one moment (\"in 44 hours\", \"right now\"); \"window\" when it asked about a span (\"over the next 44 hours\").",
+      "enum": [
+       "point",
+       "window"
+      ],
+      "type": "string"
+     },
+     "timezone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tls_protocol": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "to_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "topic": {
+      "description": "Subject actually searched for, after parsing the question.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "total_precipitation_mm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "translation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "trusted": {
+      "type": "boolean"
+     },
+     "type_token_ratio": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "unreachable_reason": {
+      "description": "Why the host could not be reached, when it could not be.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "valid": {
+      "type": "boolean"
+     },
+     "valid_at": {
+      "description": "For a point answer, the UTC hour the values describe. Null for a window.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "valid_from": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "valid_to": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "verdict": {
+      "description": "The answer's label, and its vocabulary is per endpoint. /ssl-check returns a certificate state (valid, expired, not_yet_valid, hostname_mismatch, self_signed, untrusted, unreachable); /storm-alert a storm-risk grade (none, low, moderate, high, severe); /weather-forecast a condition (clear, mostly clear, cloudy, fog, drizzle, rain, heavy rain, snow, thunderstorms); /translate \"translated\"; /papers \"papers\"; /ai-detect likely_human, likely_ai or inconclusive; and /ip-geolocate the resolved place itself, or the class of a special-use range (private, reserved, loopback, link_local, shared, multicast, broadcast). Any endpoint returns \"unknown\" when it could not answer. A closed enum was declared here previously and four endpoints did not conform to it, /ip-geolocate least of all because a place name cannot be enumerated.",
+      "type": "string"
+     },
+     "wind_direction": {
+      "description": "Compass direction of the peak wind.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "window_hours": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "words": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    },
+    "type": "object"
+   },
+   "signal_mapping": {
+    "confidence_field": "confidence",
+    "label_field": "verdict",
+    "reason_field": "reason"
+   },
+   "supported_intents": [
+    "SSL_VERIFICATION",
+    "STORM_ALERT",
+    "WEATHER_FORECAST",
+    "IP_GEOLOCATION",
+    "LANGUAGE_TRANSLATION",
+    "ACADEMIC_SEARCH",
+    "CONTENT_EXTRACTION",
+    "NEWS_HEADLINES",
+    "WALLET_BALANCE_CHECK",
+    "WEATHER_CHECK",
+    "FACT_CHECK",
+    "ONCHAIN_TX_LOOKUP",
+    "CVE_LOOKUP",
+    "NEWS_SEARCH",
+    "CURRENCY_EXCHANGE",
+    "GAS_PRICE",
+    "FINANCIAL_DATA",
+    "FRAUD_DETECTION",
+    "TOKEN_HOLDER_COUNT",
+    "RESEARCH_QUERY",
+    "CRYPTO_PRICE",
+    "STOCK_PRICE",
+    "CROSS_CHAIN_STATE_VERIFY",
+    "EVENT_OUTCOME_RESOLUTION",
+    "URL_SCAN",
+    "WEB_SEARCH",
+    "SENTIMENT_ANALYSIS",
+    "TEXT_CLASSIFICATION",
+    "RESEARCH_SYNTHESIS",
+    "SANCTIONS_SCREENING_MATCH",
+    "CORPORATE_REGISTRY_LOOKUP",
+    "REGULATORY_FILING_MONITOR",
+    "CRYPTO_TRANSFER_VERIFY",
+    "MACRO_ECONOMIC_INDICATOR",
+    "URL_SAFE",
+    "QUESTION_ANSWERING"
+   ],
+   "docs": {
+    "repository": "https://github.com/Harshyadav442277/miner"
+   },
+   "base_url": "https://miner-wine.vercel.app",
+   "wallet_address": "0xdad201ef02f5c1fbb8f9e931ae9b7c1bf493a39e",
+   "fee_address": "0xdad201ef02f5c1fbb8f9e931ae9b7c1bf493a39e",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/Harshyadav442277/miner/2e8d1cfd418dab47694e2fd5d2f8f4c0fee6f5cc/track1-miner/miner.yaml",
+   "registered_at": "2026-10-16T09:59:29Z",
+   "total_requests_served": 2849,
+   "scored": true,
+   "last_scored_epoch": 444,
+   "last_scored_at": "2026-10-27T09:01:06Z",
+   "scores": [
+    {
+     "intent_id": "CVE_LOOKUP",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 1,
+     "scored_at": "2026-10-27T08:10:02.055336Z"
+    },
+    {
+     "intent_id": "FACT_CHECK",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 1,
+     "scored_at": "2026-10-27T08:24:14.422008Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.99899364,
+     "scored_at": "2026-10-27T08:33:44.92274Z"
+    },
+    {
+     "intent_id": "CURRENCY_EXCHANGE",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.0019296978,
+     "scored_at": "2026-10-27T08:30:14.488119Z"
+    },
+    {
+     "intent_id": "GAS_PRICE",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 1.5113598e-11,
+     "scored_at": "2026-10-27T08:14:28.330178Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.0076444214,
+     "scored_at": "2026-10-27T08:23:21.876919Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.99974203,
+     "scored_at": "2026-10-27T08:33:21.419601Z"
+    },
+    {
+     "intent_id": "QUESTION_ANSWERING",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.65508634,
+     "scored_at": "2026-10-27T08:27:54.132057Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.010220798,
+     "scored_at": "2026-10-27T08:26:04.224734Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 7.78686e-12,
+     "scored_at": "2026-10-27T08:15:28.313502Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK",
+     "epoch_id": 444,
+     "rank": 2,
+     "score": 0.99999964,
+     "scored_at": "2026-10-27T08:59:26.992685Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 1,
+     "scored_at": "2026-10-27T08:13:57.81137Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.34014976,
+     "scored_at": "2026-10-27T08:11:21.165917Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 6.297849e-14,
+     "scored_at": "2026-10-27T08:32:15.288576Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 1.2095237e-10,
+     "scored_at": "2026-10-27T08:22:44.433204Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.7389029,
+     "scored_at": "2026-10-27T09:00:58.488741Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.60928005,
+     "scored_at": "2026-10-27T08:27:39.23177Z"
+    },
+    {
+     "intent_id": "STOCK_PRICE",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 3.8567253e-13,
+     "scored_at": "2026-10-27T08:47:26.57715Z"
+    },
+    {
+     "intent_id": "URL_SCAN",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.9854208,
+     "scored_at": "2026-10-27T08:04:35.761788Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST",
+     "epoch_id": 444,
+     "rank": 3,
+     "score": 0.00047921806,
+     "scored_at": "2026-10-27T08:51:58.616486Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 0.48429465,
+     "scored_at": "2026-10-27T08:37:04.251711Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY",
+     "epoch_id": 444,
+     "rank": 5,
+     "score": 0.3504603,
+     "scored_at": "2026-10-27T09:01:06.528359Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP",
+     "epoch_id": 444,
+     "rank": 6,
+     "score": 0.007820348,
+     "scored_at": "2026-10-27T08:07:43.316442Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH",
+     "epoch_id": 444,
+     "rank": 7,
+     "score": 0.010438684,
+     "scored_at": "2026-10-27T08:52:09.876059Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY",
+     "epoch_id": 444,
+     "rank": 7,
+     "score": 0.009080452,
+     "scored_at": "2026-10-27T08:21:01.368227Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK",
+     "epoch_id": 444,
+     "rank": 7,
+     "score": 0.014619989,
+     "scored_at": "2026-10-27T08:45:12.162652Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH",
+     "epoch_id": 444,
+     "rank": 7,
+     "score": 8.46044e-12,
+     "scored_at": "2026-10-27T08:55:04.864571Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 4.04896e-38,
+     "scored_at": "2026-10-27T08:13:58.310009Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0.004479489,
+     "scored_at": "2026-10-27T08:38:29.558811Z"
+    },
+    {
+     "intent_id": "STORM_ALERT",
+     "epoch_id": 444,
+     "rank": 8,
+     "score": 0.0056376634,
+     "scored_at": "2026-10-27T08:16:35.278441Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS",
+     "epoch_id": 444,
+     "rank": 16,
+     "score": 0,
+     "scored_at": "2026-10-27T08:25:01.458676Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION",
+     "epoch_id": 444,
+     "rank": 18,
+     "score": 0,
+     "scored_at": "2026-10-27T08:18:19.25146Z"
+    }
+   ]
+  },
+  {
+   "id": "1900999000",
+   "slug": "referenceforge-numeric",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "ReferenceForge",
+   "description": "Source-backed numeric references with explicit observation periods and exact decimal strings. FX_NOW serves latest ECB daily reference conversions, not intraday or transaction quotes. MACRO_ECONOMIC_INDICATOR serves published annual World Bank GDP, growth, inflation, unemployment (ILO modelled) and population, not monthly data or forecasts. Unsupported requests fail explicitly. Two-operator verification of Base and Base Sepolia transactions and exact block-pinned metrics. No Solana, internal ETH transfers, NFT decoding, trace execution or bridge-settlement verification. Independent RPC agreement is not a cryptographic proof. Unknown, pending and unavailable are explicit. Dedicated currency conversion, transaction lookup and current wallet balance endpoints preserve exact units and source evidence. FX_NOW, when retained, remains limited to daily ECB references; institutional live mid-market rates/spreads are not implemented. US weather: official NWS hourly forecasts, recent nearby station observations and issued storm alerts. Coordinates required; unsupported regions and stale/missing requested data are refused. No global weather or unissued-storm prediction. ONCHAIN_METRIC_VERIFY has separate fixed-metric endpoint contracts so balance addresses and transaction hashes are unambiguously required.",
+   "endpoints": [
+    {
+     "path": "/fx",
+     "method": "GET",
+     "description": "Return one latest published daily reference exchange rate. For example base=USD, quote=INR. The node supplies structured currency fields; the original whole question may also be passed in question. No intraday quotes or historical dates."
+    },
+    {
+     "path": "/macro",
+     "method": "GET",
+     "description": "Return one World Bank published annual observation. The node supplies country and indicator; pass the requested year whenever one is stated. Supports ILO-modelled annual unemployment, including US 2019/2010 and Germany 2019. The exact requested year is honored; latest never silently substitutes a missing exact year."
+    },
+    {
+     "path": "/verify-transfer",
+     "method": "GET",
+     "description": "Verify top-level native value or ERC-20 Transfer events against optional expectations. Returns exact raw amounts, execution status, L2 confirmations, fees and block evidence. Token event recipients can differ from the transaction recipient. One event must satisfy every expectation."
+    },
+    {
+     "path": "/onchain-metric/native-balance",
+     "method": "GET",
+     "description": "Verify the native ETH balance of one exact hex address on Base or Base Sepolia at a safe, finalized or named block. Returns raw wei from two agreeing operators. Requires address; never use a transaction hash here."
+    },
+    {
+     "path": "/onchain-metric/erc20-balance",
+     "method": "GET",
+     "description": "Verify raw ERC-20 base units for an exact wallet and token contract on Base or Base Sepolia at a safe, finalized or named block. Both address and token are mandatory hex addresses. Use /wallet-balance for human token units."
+    },
+    {
+     "path": "/onchain-metric/transaction",
+     "method": "GET",
+     "description": "Verify transaction execution status on Base or Base Sepolia: 1 for success, 0 for reverted, null for pending/unknown. Requires a transaction hash, not a wallet address. Transaction details remain in evidence. Not a primary native-value metric or internal transfer trace."
+    },
+    {
+     "path": "/onchain-metric/gas",
+     "method": "GET",
+     "description": "Verify receipt gas USED by one Base/Base Sepolia transaction. Requires tx_hash. Not current gas price, total fee, token price or gas limit."
+    },
+    {
+     "path": "/onchain-metric/logs",
+     "method": "GET",
+     "description": "Verify receipt log COUNT for one Base/Base Sepolia transaction. Requires tx_hash. Receipt logs remain in evidence; no chain-wide or time-range aggregation."
+    },
+    {
+     "path": "/convert",
+     "method": "GET",
+     "description": "Convert an amount between ECB-covered currencies using latest published daily reference rates. The primary score is the converted amount, not the rate; default amount 1 also returns an exchange rate. This is not an executable, intraday or historical quote."
+    },
+    {
+     "path": "/tx",
+     "method": "GET",
+     "description": "Look up one exact transaction on Base or Base Sepolia, including execution status, gas used, sender, recipient, native value, inclusion block, confirmations and receipt logs. Select field to match the requested primary value. Pending/unknown is inconclusive, not proof of absence. No internal execution traces or other chains."
+    },
+    {
+     "path": "/wallet-balance",
+     "method": "GET",
+     "description": "Current native ETH or ERC-20 balance of one Base/Base Sepolia address, resolved to a fresh common canonical block from two independent operators. Returns exact human units and raw base units; ERC-20 decimals is verified at the same block. No ENS, other chains, portfolio valuation or token legitimacy claims. Missing/nonstandard decimals makes a human token balance unavailable; it is never assumed to be 18."
+    },
+    {
+     "path": "/weather/forecast",
+     "method": "GET",
+     "description": "Future hourly forecast for a US NWS-covered land point. Supply the requested hours/window. Returns Celsius, km/h wind ranges and hourly precipitation probability percent, with source issue time. Requested full window must be covered. No forecast verification or current observation substitute."
+    },
+    {
+     "path": "/weather/current",
+     "method": "GET",
+     "description": "Latest actual NWS station observation near a US land point. Looks among the nearest three stations within 50 km and requires an observation no older than 90 minutes. Shows exact station, distance, observation timestamp and units. Not a measurement at the precise requested point; not a model estimate."
+    },
+    {
+     "path": "/weather/alerts",
+     "method": "GET",
+     "description": "Issued NWS storm, wind, flood and winter weather alerts overlapping now through the next 24 hours at a US NWS land point. Includes severity, expiry and official instructions. No alerts returned means no matching issued warnings, never no risk. No predictions of unissued storms, official all-clear, global alerts or flight disruption status."
+    }
+   ],
+   "input_schema": null,
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "score_value",
+    "reason_field": "summary"
+   },
+   "supported_intents": [
+    "FX_NOW",
+    "MACRO_ECONOMIC_INDICATOR",
+    "CRYPTO_TRANSFER_VERIFY",
+    "ONCHAIN_METRIC_VERIFY",
+    "CURRENCY_EXCHANGE",
+    "ONCHAIN_TX_LOOKUP",
+    "WALLET_BALANCE_CHECK",
+    "WEATHER_FORECAST",
+    "WEATHER_CHECK",
+    "STORM_ALERT"
+   ],
+   "base_url": "https://referenceforge.0xsaroj001.workers.dev",
+   "wallet_address": "0xfec66e0f5c64296ff190edced88c781eeedfd9d3",
+   "fee_address": "0xfec66e0f5c64296ff190edced88c781eeedfd9d3",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://referenceforge.0xsaroj001.workers.dev/referenceforge-routing.yaml",
+   "registered_at": "2026-10-26T12:44:09Z",
+   "total_requests_served": 41,
+   "scored": true,
+   "last_scored_epoch": 444,
+   "last_scored_at": "2026-10-27T09:00:58Z",
+   "scores": [
+    {
+     "intent_id": "STORM_ALERT",
+     "epoch_id": 444,
+     "rank": 1,
+     "score": 0.008905984,
+     "scored_at": "2026-10-27T08:16:35.278441Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR",
+     "epoch_id": 444,
+     "rank": 4,
+     "score": 0.7388277,
+     "scored_at": "2026-10-27T09:00:58.488741Z"
+    },
+    {
+     "intent_id": "CURRENCY_EXCHANGE",
+     "epoch_id": 444,
+     "rank": 11,
+     "score": 2.0806566e-07,
+     "scored_at": "2026-10-27T08:30:14.488119Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP",
+     "epoch_id": 444,
+     "rank": 13,
+     "score": 0,
+     "scored_at": "2026-10-27T08:07:43.316442Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK",
+     "epoch_id": 444,
+     "rank": 13,
+     "score": 0,
+     "scored_at": "2026-10-27T08:59:26.992685Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK",
+     "epoch_id": 444,
+     "rank": 17,
+     "score": 0,
+     "scored_at": "2026-10-27T08:45:12.162652Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST",
+     "epoch_id": 444,
+     "rank": 18,
+     "score": 0,
+     "scored_at": "2026-10-27T08:51:58.616486Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY",
+     "epoch_id": 444,
+     "rank": 31,
+     "score": 0,
+     "scored_at": "2026-10-27T08:12:42.479834Z"
+    }
+   ]
+  },
+  {
+   "id": "190116",
+   "slug": "xfer-blockstream",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Xfer Blockstream",
+   "description": "Semantic V2 miner for CRYPTO_TRANSFER_VERIFY. Verifies on-chain transaction status, gas fee burn, sender/recipient addresses, and block confirmations. Capture pin answers: Must return the on-chain status of the transaction (confirmed, block, parties/amounts).",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Xfer Blockstream."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "answer"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://blockstream.info",
+    "documentation": "https://blockstream.info/"
+   },
+   "base_url": "https://blockstream.info",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/xfer-blockstream-655afa47.yaml",
+   "registered_at": "2026-10-07T12:43:18Z",
+   "total_requests_served": 1,
+   "scored": false
+  },
+  {
+   "id": "140003",
+   "slug": "ctx-binance",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Binance Transfer Ticker",
+   "description": "Binance ticker transfer verify. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Binance Transfer Ticker."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "symbol": {
+      "default": "ETHUSDT",
+      "description": "Symbol",
+      "type": "string"
+     }
+    },
+    "required": [
+     "symbol"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "price"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://www.binance.com",
+    "documentation": "https://binance-docs.github.io/apidocs/spot/en/"
+   },
+   "base_url": "https://api.binance.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/SJnno",
+   "registered_at": "2026-09-25T15:44:00Z",
+   "scored": false
+  },
+  {
+   "id": "140004",
+   "slug": "ctx-binance-btc",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Binance BTC Transfer",
+   "description": "Binance BTCUSDT transfer verify. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Binance BTC Transfer."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "symbol": {
+      "default": "BTCUSDT",
+      "description": "Symbol",
+      "type": "string"
+     }
+    },
+    "required": [
+     "symbol"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "price"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://www.binance.com",
+    "documentation": "https://binance-docs.github.io/apidocs/spot/en/"
+   },
+   "base_url": "https://api.binance.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/2GJ0A",
+   "registered_at": "2026-09-25T15:44:01Z",
+   "scored": false
+  },
+  {
+   "id": "140006",
+   "slug": "ctx-cg",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "CoinGecko Transfer Price",
+   "description": "CoinGecko price transfer verify. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via CoinGecko Transfer Price."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "ids": {
+      "default": "ethereum",
+      "description": "Ids",
+      "type": "string"
+     },
+     "vs_currencies": {
+      "default": "usd",
+      "description": "VS",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ids",
+     "vs_currencies"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "ethereum"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://www.coingecko.com",
+    "documentation": "https://www.coingecko.com/en/api"
+   },
+   "base_url": "https://api.coingecko.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/t9ryn",
+   "registered_at": "2026-09-25T15:44:03Z",
+   "scored": false
+  },
+  {
+   "id": "140009",
+   "slug": "ctx-circle",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Circle Stablecoin Transfer",
+   "description": "Circle stablecoin transfer supply. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Circle Stablecoin Transfer."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "data"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://www.circle.com",
+    "documentation": "https://developers.circle.com/"
+   },
+   "base_url": "https://api.circle.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/1za4y",
+   "registered_at": "2026-09-25T15:44:04Z",
+   "scored": false
+  },
+  {
+   "id": "140005",
+   "slug": "ctx-coinbase",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Coinbase Transfer Spot",
+   "description": "Coinbase spot transfer verify. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Coinbase Transfer Spot."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "pair": {
+      "default": "ETH-USD",
+      "description": "Pair",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pair"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "data"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://www.coinbase.com",
+    "documentation": "https://docs.cdp.coinbase.com/"
+   },
+   "base_url": "https://api.coinbase.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/9NltC",
+   "registered_at": "2026-09-25T15:44:06Z",
+   "scored": false
+  },
+  {
+   "id": "140010",
+   "slug": "ctx-frank",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Frankfurter Transfer FX",
+   "description": "FX for cross-border crypto transfer. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Frankfurter Transfer FX."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "from": {
+      "default": "USD",
+      "description": "From",
+      "type": "string"
+     },
+     "to": {
+      "default": "EUR",
+      "description": "To",
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "rates"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://www.frankfurter.app",
+    "documentation": "https://www.frankfurter.app/docs/"
+   },
+   "base_url": "https://api.frankfurter.app",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/wpQ5w",
+   "registered_at": "2026-09-25T15:44:07Z",
+   "scored": false
+  },
+  {
+   "id": "140002",
+   "slug": "ctx-llama-btc",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "DefiLlama BTC Price Transfer",
+   "description": "DefiLlama BTC price transfer context. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via DefiLlama BTC Price Transfer."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "coins": {
+      "default": "coingecko:bitcoin",
+      "description": "Coins",
+      "type": "string"
+     }
+    },
+    "required": [
+     "coins"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "coins"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://defillama.com",
+    "documentation": "https://defillama.com/docs/api"
+   },
+   "base_url": "https://coins.llama.fi",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/U1okr",
+   "registered_at": "2026-09-25T15:44:08Z",
+   "scored": false
+  },
+  {
+   "id": "140008",
+   "slug": "ctx-llama-chains",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "DefiLlama Chains Transfer",
+   "description": "DefiLlama chains TVL transfer context. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via DefiLlama Chains Transfer."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "0"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://defillama.com",
+    "documentation": "https://defillama.com/docs/api"
+   },
+   "base_url": "https://api.llama.fi",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/sQFFL",
+   "registered_at": "2026-09-25T15:44:10Z",
+   "scored": false
+  },
+  {
+   "id": "140001",
+   "slug": "ctx-llama-eth",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "DefiLlama ETH Price Transfer",
+   "description": "DefiLlama ETH price transfer context. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via DefiLlama ETH Price Transfer."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "coins": {
+      "default": "coingecko:ethereum",
+      "description": "Coins",
+      "type": "string"
+     }
+    },
+    "required": [
+     "coins"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "coins"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://defillama.com",
+    "documentation": "https://defillama.com/docs/api"
+   },
+   "base_url": "https://coins.llama.fi",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/RH3Ub",
+   "registered_at": "2026-09-25T15:44:11Z",
+   "scored": false
+  },
+  {
+   "id": "140007",
+   "slug": "ctx-llama-stable",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "DefiLlama Stablecoins Transfer",
+   "description": "DefiLlama stablecoins transfer context. Intent CRYPTO_TRANSFER_VERIFY.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via DefiLlama Stablecoins Transfer."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "includePrices": {
+      "default": "true",
+      "description": "Include",
+      "type": "string"
+     }
+    },
+    "required": [
+     "includePrices"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "peggedAssets"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://defillama.com",
+    "documentation": "https://defillama.com/docs/api"
+   },
+   "base_url": "https://stablecoins.llama.fi",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/4mjFr",
+   "registered_at": "2026-09-25T15:44:13Z",
+   "scored": false
+  },
+  {
+   "id": "91021",
+   "slug": "ctx-tx-receipt",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "ETH Tx Receipt Success",
+   "description": "Blockscout ETH tx receipt \u2192 success (0/1). Intent CRYPTO_TRANSFER_VERIFY \u2014 Usman truth-spec miner.\n",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via ETH Tx Receipt Success."
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "hash": {
+      "default": "0x7393e1e64e355379c59b037dd3c3653289e0bdaa473ec36b07c77d57ac589cee",
+      "description": "Transaction hash",
+      "type": "string"
+     }
+    },
+    "required": [
+     "hash"
+    ],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "success"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://omni-chat.13.237.89.59.sslip.io",
+    "documentation": "https://docs.telegraphprotocol.com/"
+   },
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/ctx-tx-receipt.yaml",
+   "registered_at": "2026-09-23T12:07:52Z",
+   "scored": false
+  },
+  {
+   "id": "7374",
+   "slug": "verifywire-crypto-transfer",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "VerifyWire Crypto Transfer Verify",
+   "description": "Verifies an on-chain transaction from its hash and covers what the intent asks: the status, the gas fee burned under EIP-1559, the sender and recipient, plus the block confirmations. Read live from the transaction, its receipt and the block over public RPC. When the caller does not name a chain the hash is probed across Ethereum, Base, Arbitrum, Optimism and Polygon and answered for whichever holds it. Answers the CRYPTO_TRANSFER_VERIFY intent. No API key, nothing cached that can go stale.\n",
+   "endpoints": [
+    {
+     "path": "/transfer",
+     "method": "GET",
+     "description": "Verify one transaction, hash as a query parameter (?hash=0x...&chain=base). Chain is optional and auto-detected when omitted. A whole question is accepted in ?question=.\n"
+    }
+   ],
+   "input_schema": {
+    "properties": {
+     "chain": {
+      "description": "Optional chain to look on. Omit to auto-detect.",
+      "type": "string"
+     },
+     "hash": {
+      "description": "Transaction hash, 0x followed by 64 hex characters.",
+      "type": "string"
+     },
+     "question": {
+      "description": "The full natural-language question, verbatim, for example \"Is transaction 0xabc... confirmed and how much gas did it burn?\". The miner reads the hash and any chain from it, so passing the whole question works as well as the structured fields.\n",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "output_schema": {
+    "properties": {
+     "as_of": {
+      "description": "ISO 8601 timestamp of the read.",
+      "type": "string"
+     },
+     "block_number": {
+      "description": "Block the transaction was mined in.",
+      "type": "integer"
+     },
+     "chain": {
+      "description": "Chain the transaction was found on.",
+      "type": "string"
+     },
+     "chain_id": {
+      "description": "EVM chain id.",
+      "type": "integer"
+     },
+     "confidence": {
+      "description": "0.98 for a mined transaction, 0.9 while pending.",
+      "type": "number"
+     },
+     "confirmations": {
+      "description": "Blocks mined since, from the current head.",
+      "type": "integer"
+     },
+     "fee_wei": {
+      "description": "Total fee, effective gas price times gas used, in wei.",
+      "type": "string"
+     },
+     "from": {
+      "description": "Sender address.",
+      "type": "string"
+     },
+     "gas_burned_wei": {
+      "description": "Base fee burned, base fee per gas times gas used, in wei.",
+      "type": "string"
+     },
+     "gas_used": {
+      "description": "Gas the transaction consumed.",
+      "type": "integer"
+     },
+     "hash": {
+      "description": "The transaction hash the answer is for.",
+      "type": "string"
+     },
+     "status": {
+      "description": "success, failed or pending.",
+      "type": "string"
+     },
+     "summary": {
+      "description": "One sentence with status, parties, block, confirmations and gas burn.",
+      "type": "string"
+     },
+     "to": {
+      "description": "Recipient address, null for a contract creation.",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "signal_mapping": {
+    "confidence_field": "confidence",
+    "label_field": "summary",
+    "reason_field": "summary"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "documentation": "https://telegraph-verify.margyn.workers.dev/"
+   },
+   "limitations": [
+    {
+     "code": "MAX_PARAM_VALUE",
+     "message": "hash is a 66 character transaction hash (0x and 64 hex). chain is optional, one of ethereum, base, arbitrum, optimism, polygon; omit it to auto-detect.",
+     "param": "hash",
+     "property": "length",
+     "value_num": 66,
+     "operator": "lte"
+    }
+   ],
+   "base_url": "https://telegraph-verify.margyn.workers.dev",
+   "wallet_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/zkasuran/telegraph-catalog-miners/master/verifywire-crypto-transfer.yaml",
+   "registered_at": "2026-10-01T23:36:44Z",
+   "scored": false
+  },
+  {
+   "id": "190114",
+   "slug": "xfer-blockchain-info",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Xfer Blockchain Info",
+   "description": "Semantic V2 miner for CRYPTO_TRANSFER_VERIFY. Verifies on-chain transaction status, gas fee burn, sender/recipient addresses, and block confirmations. Capture pin answers: Must return the on-chain status of the transaction (confirmed, block, parties/amounts).",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Xfer Blockchain Info."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "answer"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://blockchain.info",
+    "documentation": "https://blockchain.info/"
+   },
+   "base_url": "https://blockchain.info",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/xfer-blockchain-info-4f8c3060.yaml",
+   "registered_at": "2026-10-07T12:45:17Z",
+   "scored": false
+  },
+  {
+   "id": "190115",
+   "slug": "xfer-blockcypher",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Xfer Blockcypher",
+   "description": "Semantic V2 miner for CRYPTO_TRANSFER_VERIFY. Verifies on-chain transaction status, gas fee burn, sender/recipient addresses, and block confirmations. Capture pin answers: Must return the on-chain status of the transaction (confirmed, block, parties/amounts).",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Xfer Blockcypher."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "answer"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://api.blockcypher.com",
+    "documentation": "https://api.blockcypher.com/"
+   },
+   "base_url": "https://api.blockcypher.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/xfer-blockcypher-6e013191.yaml",
+   "registered_at": "2026-10-07T12:43:15Z",
+   "scored": false
+  },
+  {
+   "id": "190117",
+   "slug": "xfer-haskoin",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Xfer Haskoin",
+   "description": "Semantic V2 miner for CRYPTO_TRANSFER_VERIFY. Verifies on-chain transaction status, gas fee burn, sender/recipient addresses, and block confirmations. Capture pin answers: Must return the on-chain status of the transaction (confirmed, block, parties/amounts).",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Xfer Haskoin."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "answer"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://api.haskoin.com",
+    "documentation": "https://api.haskoin.com/"
+   },
+   "base_url": "https://api.haskoin.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/xfer-haskoin-e3d6f532.yaml",
+   "registered_at": "2026-10-07T12:39:48Z",
+   "scored": false
+  },
+  {
+   "id": "190118",
+   "slug": "xfer-publicnode-rpc",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Xfer Publicnode Rpc",
+   "description": "Semantic V2 miner for CRYPTO_TRANSFER_VERIFY. Verifies on-chain transaction status, gas fee burn, sender/recipient addresses, and block confirmations. Capture pin answers: Must return the on-chain status of the transaction (confirmed, block, parties/amounts).",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Xfer Publicnode Rpc."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "answer"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://bitcoin-rpc.publicnode.com",
+    "documentation": "https://bitcoin-rpc.publicnode.com/"
+   },
+   "base_url": "https://bitcoin-rpc.publicnode.com",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/xfer-publicnode-rpc-7c6d236a.yaml",
+   "registered_at": "2026-10-07T12:39:51Z",
+   "scored": false
+  },
+  {
+   "id": "190119",
+   "slug": "xfer-trezor-blockbook",
+   "kind": "miner",
+   "protocol": "generic",
+   "name": "Xfer Trezor Blockbook",
+   "description": "Semantic V2 miner for CRYPTO_TRANSFER_VERIFY. Verifies on-chain transaction status, gas fee burn, sender/recipient addresses, and block confirmations. Capture pin answers: Must return the on-chain status of the transaction (confirmed, block, parties/amounts).",
+   "endpoints": [
+    {
+     "path": "/query",
+     "method": "GET",
+     "description": "Query for intent CRYPTO_TRANSFER_VERIFY via Xfer Trezor Blockbook."
+    }
+   ],
+   "input_schema": {
+    "properties": {},
+    "required": [],
+    "type": "object"
+   },
+   "output_schema": null,
+   "signal_mapping": {
+    "label_field": "answer"
+   },
+   "supported_intents": [
+    "CRYPTO_TRANSFER_VERIFY"
+   ],
+   "docs": {
+    "website": "https://btc1.trezor.io",
+    "documentation": "https://btc1.trezor.io/"
+   },
+   "base_url": "https://btc1.trezor.io",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/xfer-trezor-blockbook-d5327773.yaml",
+   "registered_at": "2026-10-07T12:39:53Z",
+   "scored": false
+  }
+ ]
+}

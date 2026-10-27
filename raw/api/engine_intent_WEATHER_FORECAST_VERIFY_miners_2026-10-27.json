@@ -1,0 +1,430 @@
+{
+ "count": 20,
+ "intent_id": "WEATHER_FORECAST_VERIFY",
+ "miners": [
+  {
+   "id": "76007",
+   "name": "7Timer Forecast Verify",
+   "slug": "wxfv-7timer",
+   "description": "7Timer civil light forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://www.7timer.info",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "7613",
+   "name": "SkyWire Forecast Verify",
+   "slug": "skywire-forecast-verify",
+   "description": "Verifies a weather-forecast claim against the authoritative forecast, read live at request time. Name a place and the window and optionally a claim such as a temperature threshold or whether it will rain and the miner returns a verdict (correct, incorrect or partially correct) with the real figures or states the authoritative forecast when there is no claim to check. Forecast values come from MET Norway locationforecast 2.0 (CC BY 4.0 and NLOD 2.0) and the US National Weather Service, with place coordinates from Wikidata (CC0 1.0). Keyless, no API key ever. Serves the WEATHER_FORECAST_VERIFY intent.\n",
+   "base_url": "https://telegraph-sky.margyn.workers.dev",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76021",
+   "name": "Open-Meteo Archive Hourly Wind",
+   "slug": "wxfv-om-archive-wind",
+   "description": "ERA5 archive hourly wind_speed_10m \u2192 wind_kmh_milli for pinned lat/lon/date/hour. Intent WEATHER_FORECAST_VERIFY \u2014 Usman truth-spec miner.\n",
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76002",
+   "name": "Open-Meteo Daily Forecast Verify",
+   "slug": "wxfv-om-daily",
+   "description": "Daily forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "9002",
+   "name": "TxLens",
+   "slug": "txlens",
+   "description": "TxLens provides live, verifiable answers to on-chain and market questions from authoritative sources. Covering 72 intents across blockchain, finance, weather, content, security, and general intelligence domains\u2014each answer includes source attribution and fetch timestamps for transparency.\n",
+   "base_url": "https://telegraph-onchain-tx-lookup-miner.onrender.com",
+   "capabilities": [
+    "ONCHAIN_TX_LOOKUP",
+    "GAS_PRICE",
+    "WALLET_BALANCE_CHECK",
+    "TOKEN_HOLDER_COUNT",
+    "TVL_LOOKUP",
+    "CRYPTO_PRICE",
+    "STOCK_PRICE",
+    "SSL_VERIFICATION",
+    "WEATHER_FORECAST",
+    "STORM_ALERT",
+    "IP_GEOLOCATION",
+    "ACADEMIC_SEARCH",
+    "FRAUD_DETECTION",
+    "WEB_SEARCH",
+    "CONTENT_EXTRACTION",
+    "TEXT_CLASSIFICATION",
+    "TEXT_GENERATION",
+    "LANGUAGE_GENERATION",
+    "RESEARCH_SYNTHESIS",
+    "CROSS_CHAIN_STATE_VERIFY",
+    "EVENT_OUTCOME_RESOLUTION",
+    "WEATHER_CHECK",
+    "LANGUAGE_TRANSLATION",
+    "CHAT_COMPLETION",
+    "NEWS_SEARCH",
+    "NEWS_HEADLINES",
+    "FACT_CHECK",
+    "SENTIMENT_ANALYSIS",
+    "CONTENT_MODERATION",
+    "CVE_LOOKUP",
+    "TELEGRAPH_KNOWLEDGE",
+    "TEXT_SUMMARIZATION",
+    "CHATBOT_CONVERSATION",
+    "SEMANTIC_SIMILARITY",
+    "GRAMMAR_SPELL_CHECK",
+    "AI_TEXT_DETECTION",
+    "RESEARCH_QUERY",
+    "THREAT_INTELLIGENCE",
+    "PACKAGE_STATUS",
+    "URL_SCAN",
+    "CURRENCY_EXCHANGE",
+    "SANCTIONS_SCREENING_MATCH",
+    "VULNERABILITY_TRIAGE",
+    "SPORTS_SCORE",
+    "GAME_RESULT",
+    "ROUTE_ETA",
+    "REGULATORY_FILING_MONITOR",
+    "CREDIT_SCORE_VERIFY",
+    "MACRO_ECONOMIC_INDICATOR",
+    "WEATHER_FORECAST_VERIFY",
+    "CUSTOMER_TICKET_RESOLUTION",
+    "RETURN_POLICY_VERIFY",
+    "TASK_EXECUTION_QUALITY",
+    "CARRIER_SERVICEABILITY",
+    "DELIVERY_WINDOW_VERIFY",
+    "PAYMENT_METHOD_VERIFY",
+    "INVOICE_LEDGER_RECONCILE",
+    "URL_SAFE",
+    "MALWARE_DETECTION",
+    "DNS_RECORD_LOOKUP",
+    "THREAT_IP_REPUTATION",
+    "FX_NOW",
+    "TOKEN_TOTAL_SUPPLY_VERIFY",
+    "CORPORATE_REGISTRY_LOOKUP",
+    "EMAIL_SECURITY",
+    "MINING_HASHPRICE_VERIFY",
+    "SECURITY_REVIEW",
+    "LLM_OUTPUT_EVALUATION",
+    "CONTRACT_OBLIGATION_AUDIT",
+    "CODE_GENERATION",
+    "CODE_REVIEW",
+    "TEXT_AUTHENTICITY_CHECK"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "170041",
+   "name": "AviationWeather METAR archive",
+   "slug": "wnd-metar",
+   "description": "AviationWeather METAR archive -> wind_kmh_milli (Observed 10 m wind speed at that hour, km/h x1000). Intent WEATHER_FORECAST_VERIFY - one publisher per miner.\n",
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "302",
+   "name": "ChainSight \u2014 On-Chain Intelligence Hub",
+   "slug": "chainsight-oracle",
+   "description": "A single authoritative oracle for real-time on-chain and market intelligence: crypto prices, market cap and volume, DeFi TVL, fiat exchange rates, network gas prices, wallet balances and transaction lookups across Ethereum and Base. Every answer is number-first, canonical and independently reproducible \u2014 sourced from professional public feeds (CoinGecko, DefiLlama, public RPC, exchange-rate feeds) and recorded on Telegraph as a hashed, verifiable signal. Purpose-built for trading, risk and analytics agents that need one reliable endpoint for the full on-chain data surface. Accepts explicit params or a plain-language question and returns the exact figure with a concise statement.\n",
+   "base_url": "https://hub.shadrakbessanh.me",
+   "capabilities": [
+    "CRYPTO_PRICE",
+    "FINANCIAL_DATA",
+    "TVL_LOOKUP",
+    "CURRENCY_EXCHANGE",
+    "GAS_PRICE",
+    "WALLET_BALANCE_CHECK",
+    "ONCHAIN_TX_LOOKUP",
+    "TOKEN_HOLDER_COUNT",
+    "STOCK_PRICE",
+    "FRAUD_DETECTION",
+    "URL_SCAN",
+    "WEATHER_FORECAST",
+    "WEATHER_CHECK",
+    "STORM_ALERT",
+    "IP_GEOLOCATION",
+    "CONTENT_EXTRACTION",
+    "SSL_VERIFICATION",
+    "CVE_LOOKUP",
+    "CHAT_COMPLETION",
+    "TEXT_GENERATION",
+    "LANGUAGE_GENERATION",
+    "FACT_CHECK",
+    "WEB_SEARCH",
+    "NEWS_SEARCH",
+    "RESEARCH_QUERY",
+    "RESEARCH_SYNTHESIS",
+    "ACADEMIC_SEARCH",
+    "LANGUAGE_TRANSLATION",
+    "SENTIMENT_ANALYSIS",
+    "TEXT_CLASSIFICATION",
+    "AI_TEXT_DETECTION",
+    "CONTENT_MODERATION",
+    "TEXT_AUTHENTICITY_CHECK",
+    "CONTENT_VERIFICATION",
+    "TELEGRAPH_KNOWLEDGE",
+    "NEWS_HEADLINES",
+    "EVENT_OUTCOME_RESOLUTION",
+    "CROSS_CHAIN_STATE_VERIFY",
+    "IMAGE_VERIFICATION",
+    "DEEPFAKE_DETECTION",
+    "VIDEO_VERIFICATION",
+    "MEDIA_AUTHENTICITY_CHECK",
+    "TEXT_SUMMARIZATION",
+    "CODE_GENERATION",
+    "CODE_REVIEW",
+    "GRAMMAR_SPELL_CHECK",
+    "SEMANTIC_SIMILARITY",
+    "THREAT_INTELLIGENCE",
+    "VULNERABILITY_TRIAGE",
+    "SECURITY_REVIEW",
+    "CUSTOMER_TICKET_RESOLUTION",
+    "TASK_EXECUTION_QUALITY",
+    "LLM_OUTPUT_EVALUATION",
+    "CHATBOT_CONVERSATION",
+    "CONTRACT_OBLIGATION_AUDIT",
+    "SANCTIONS_SCREENING_MATCH",
+    "MACRO_ECONOMIC_INDICATOR",
+    "DNS_RECORD_LOOKUP",
+    "TOKEN_TOTAL_SUPPLY_VERIFY",
+    "CORPORATE_REGISTRY_LOOKUP",
+    "FX_NOW",
+    "CRYPTO_YIELD_RATE",
+    "THREAT_IP_REPUTATION",
+    "REGULATORY_FILING_MONITOR",
+    "LOAN_INTEREST_RATE_QUOTE",
+    "EMAIL_SECURITY",
+    "API_HEALTH_CHECK",
+    "SERVER_UPTIME_MONITOR",
+    "SLA_COMPLIANCE",
+    "VENDOR_VERIFY",
+    "QUESTION_ANSWERING",
+    "KEYWORD_EXTRACTION",
+    "ENTITY_EXTRACTION",
+    "ONCHAIN_METRIC_VERIFY",
+    "B2B_IDENTITY_ENRICHMENT",
+    "PAYMENT_METHOD_VERIFY",
+    "CRYPTO_TRANSFER_VERIFY",
+    "SMART_CONTRACT_AUDIT",
+    "TRANSACTION_RISK",
+    "SOCIAL_BOT_DETECTION",
+    "DOCUMENT_AUTHENTICITY",
+    "PRODUCT_AUTHENTICITY",
+    "WEATHER_FORECAST_VERIFY",
+    "ASSET_RESERVE_ATTESTATION",
+    "LIQUIDITY_DEPTH_VERIFY",
+    "WASH_TRADING_DETECTION",
+    "MEDIA_FORENSIC_VERIFY",
+    "MINING_HASHPRICE_VERIFY",
+    "AIR_QUALITY_INDEX",
+    "URL_SAFE",
+    "FRAUD_RISK",
+    "ROUTE_ETA",
+    "SENSOR_TELEMETRY_VERIFY",
+    "SATELLITE_IMAGERY_ANALYSIS",
+    "IMAGE_CAPTIONING",
+    "VESSEL_TELEMETRY_VERIFY",
+    "GRID_POWER_PRICE",
+    "LIVE_SHELF_PRICE",
+    "LIVE_PORT_CONGESTION",
+    "SHIP_RATE_ETA",
+    "CARRIER_SERVICEABILITY",
+    "SHIPMENT_DELAY_RISK",
+    "PACKAGE_STATUS",
+    "SKU_IN_STOCK",
+    "WAREHOUSE_INVENTORY",
+    "COMMERCE_PURCHASE_VERIFY",
+    "DATACENTER_TELEMETRY_VERIFY",
+    "CLOUD_RESOURCE_USAGE",
+    "CODE_PATCH_VERIFY",
+    "REGRESSION_VERIFY",
+    "AGENT_TASK",
+    "VALIDATOR_PERFORMANCE_VERIFY",
+    "TRAVEL_DISRUPTION"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "170040",
+   "name": "Bright Sky (DWD observations)",
+   "slug": "wnd-brightsky",
+   "description": "Bright Sky (DWD observations) -> wind_kmh_milli (Observed 10 m wind speed at that hour, km/h x1000). Intent WEATHER_FORECAST_VERIFY - one publisher per miner.\n",
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "170039",
+   "name": "Open-Meteo Historical (ERA5)",
+   "slug": "wnd-era5",
+   "description": "Open-Meteo Historical (ERA5) -> wind_kmh_milli (Observed 10 m wind speed at that hour, km/h x1000). Intent WEATHER_FORECAST_VERIFY - one publisher per miner.\n",
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "170042",
+   "name": "ECCC climate-hourly",
+   "slug": "wnd-envcanada",
+   "description": "ECCC climate-hourly -> wind_kmh_milli (Observed 10 m wind speed at that hour, km/h x1000). Intent WEATHER_FORECAST_VERIFY - one publisher per miner.\n",
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76001",
+   "name": "Open-Meteo Hourly Forecast Verify",
+   "slug": "wxfv-om",
+   "description": "Hourly forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76009",
+   "name": "NWS Grid Forecast Verify",
+   "slug": "wxfv-nws",
+   "description": "NWS gridpoint forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://api.weather.gov",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76006",
+   "name": "Open-Meteo Flood Forecast Verify",
+   "slug": "wxfv-om-flood",
+   "description": "Flood discharge forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://flood-api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76005",
+   "name": "Open-Meteo Ensemble Forecast Verify",
+   "slug": "wxfv-om-ens",
+   "description": "Ensemble forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://ensemble-api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "170043",
+   "name": "JMA AMeDAS",
+   "slug": "wnd-jma",
+   "description": "JMA AMeDAS -> wind_kmh_milli (Observed 10 m wind speed at that hour, km/h x1000). Intent WEATHER_FORECAST_VERIFY - one publisher per miner.\n",
+   "base_url": "https://omni-chat.13.237.89.59.sslip.io",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76008",
+   "name": "Open-Meteo Archive Verify",
+   "slug": "wxfv-om-archive",
+   "description": "Historical archive daily max for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://archive-api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76003",
+   "name": "Open-Meteo AQ Forecast Verify",
+   "slug": "wxfv-om-aq",
+   "description": "Air quality forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://air-quality-api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76004",
+   "name": "Open-Meteo Marine Forecast Verify",
+   "slug": "wxfv-om-marine",
+   "description": "Marine forecast for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://marine-api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "9603",
+   "name": "Weather Forecast Verify (Open-Meteo)",
+   "slug": "weather-verify-openmeteo",
+   "description": "Point weather forecasts and recent observed weather from the Open-Meteo API (default best_match model blend). Answers \"what will the temperature/wind/precipitation be at latitude X longitude Y over the next N days\" (WEATHER_FORECAST) and \"did a forecast for latitude X longitude Y over the past N days verify against what was observed\" (WEATHER_FORECAST_VERIFY) with hourly and daily values in metric units.",
+   "base_url": "https://api.open-meteo.com",
+   "capabilities": [
+    "WEATHER_FORECAST",
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  },
+  {
+   "id": "76010",
+   "name": "Canada Weather Forecast Verify",
+   "slug": "wxfv-canada",
+   "description": "Environment Canada citypage for verify. Intent WEATHER_FORECAST_VERIFY.\n",
+   "base_url": "https://api.weather.gc.ca",
+   "capabilities": [
+    "WEATHER_FORECAST_VERIFY"
+   ],
+   "cost_per_call": "0.00",
+   "protocol": "generic"
+  }
+ ]
+}

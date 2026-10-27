@@ -1,0 +1,1786 @@
+{
+ "source": "GET https://devnode.telegraphprotocol.com/daemon/api/questions?limit=100&offset=N (default sort=recent, desc)",
+ "fetched": "2026-10-27",
+ "feed_total_at_fetch": 146149,
+ "pages": {
+  "contiguous_offsets": "0 to 5900 step 100 (newest 6,000 rows)",
+  "sparse_offsets": "6000 to 145200 step 2400"
+ },
+ "rows_scanned": 11900,
+ "created_at_range": [
+  "2026-07-31T18:30:55.635993Z",
+  "2026-10-27T08:08:35.531692Z"
+ ],
+ "routed_to_CRYPTO_TRANSFER_VERIFY": [],
+ "other_rows_mentioning_intent": [
+  {
+   "id": "23d88d9c-aa97-4f79-a9c2-75d461f57e45",
+   "type": "daemon",
+   "source": "collector-clinicaltrials:industry_trial_update",
+   "status": "success",
+   "created_at": "2026-10-27T03:04:39.658539Z",
+   "signal_hash": "0x4efbd759c62c38176f7a9187fbfdb246c4bd51bea28608c9215f826a74e48994",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "2a7a016877a7ec4f224fba33e1e5f8ef55ce75e9f548dc6dee6e7692325d48f7",
+    "text": "Will KSX01-TCRT Injection enter Phase 2 trials?",
+    "category": "PHARMA",
+    "interest_score": 4,
+    "affected_pct": 0.01,
+    "audience_pct": 0.5,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "7374",
+    "subnet_name": "VerifyWire Crypto Transfer Verify",
+    "miner_slug": "verifywire-crypto-transfer",
+    "reasoning": "The user is asking a question about a potential future event ('enter Phase 2 trials') related to a specific entity ('KSX01-TCRT Injection'). This falls under the broad category of verification or fact-checking. The 'VerifyWire Crypto Transfer Verify' miner has an endpoint that accepts a 'question' parameter, which is suitable for this type of query, even though the intent name is specific to crypto transfers. This miner is chosen because it's a general-purpose question-answering endpoint that can handle verification tasks.",
+    "intent": "VERIFY_QUESTION"
+   },
+   "execution": {
+    "result": {
+     "as_of": "2026-10-27T03:04:39.652Z",
+     "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+     "confidence": 0.3,
+     "hash": null,
+     "intent": "CRYPTO_TRANSFER_VERIFY",
+     "summary": "No transaction hash was named, so no transfer can be verified. Supply a 66 character hash (0x and 64 hex) to check status, gas burn, parties and confirmations on ethereum, base, arbitrum, optimism, polygon, base-sepolia, sepolia.",
+     "supported": true
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 65,
+    "timestamp": "2026-10-27T03:04:39.657442153Z"
+   }
+  }
+ ],
+ "routing_intent_counts": {
+  "null": 4580,
+  "STORM_ALERT": 1445,
+  "CHAT_COMPLETION": 1437,
+  "WEATHER_FORECAST": 1241,
+  "WEB_SEARCH": 742,
+  "CRYPTO_PRICE": 309,
+  "URL_SCAN": 280,
+  "RESEARCH_QUERY": 263,
+  "SANCTIONS_SCREENING_MATCH": 127,
+  "WEATHER_CHECK": 114,
+  "NEWS_SEARCH": 106,
+  "FACT_CHECK": 96,
+  "ONCHAIN_TX_LOOKUP": 91,
+  "CVE_LOOKUP": 77,
+  "TVL_LOOKUP": 77,
+  "TOKEN_HOLDER_COUNT": 76,
+  "FRAUD_DETECTION": 66,
+  "TELEGRAPH_KNOWLEDGE": 60,
+  "CORPORATE_REGISTRY_LOOKUP": 55,
+  "STOCK_PRICE": 45,
+  "REGULATORY_FILING_MONITOR": 44,
+  "FINANCIAL_DATA": 43,
+  "SMART_CONTRACT_AUDIT": 43,
+  "SSL_VERIFICATION": 39,
+  "EVENT_OUTCOME_RESOLUTION": 35,
+  "SOCIAL_BOT_DETECTION": 35,
+  "ONCHAIN_METRIC_VERIFY": 34,
+  "WALLET_BALANCE_CHECK": 32,
+  "QUESTION_ANSWERING": 27,
+  "CODE_REVIEW": 26,
+  "CONTRACT_OBLIGATION_AUDIT": 21,
+  "AGENT_TASK": 14,
+  "LANGUAGE_TRANSLATION": 12,
+  "SECURITY_REVIEW": 11,
+  "IP_GEOLOCATION": 11,
+  "TOKEN_TOTAL_SUPPLY_VERIFY": 10,
+  "MACRO_ECONOMIC_INDICATOR": 9,
+  "AI_TEXT_DETECTION": 9,
+  "GAS_PRICE": 9,
+  "CREDIT_SCORE_VERIFY": 8,
+  "TRAVEL_DISRUPTION": 7,
+  "SENTIMENT_ANALYSIS": 7,
+  "NEWS_HEADLINES": 7,
+  "ACADEMIC_SEARCH": 6,
+  "CONTENT_MODERATION": 5,
+  "CONTENT_VERIFICATION": 5,
+  "SERVER_UPTIME_MONITOR": 4,
+  "CONTENT_EXTRACTION": 4,
+  "CURRENCY_EXCHANGE": 4,
+  "CODE_GENERATION": 4,
+  "TRANSACTION_RISK": 3,
+  "RESEARCH_SYNTHESIS": 3,
+  "WASH_TRADING_DETECTION": 3,
+  "TEXT_SUMMARIZATION": 3,
+  "LIQUIDITY_DEPTH_VERIFY": 3,
+  "TEXT_CLASSIFICATION": 3,
+  "TASK_COMPLETION": 3,
+  "LANGUAGE_GENERATION": 3,
+  "CODE_PATCH_VERIFY": 3,
+  "WEATHER_RISK_ASSESSMENT": 3,
+  "SEMANTIC_SIMILARITY": 3,
+  "ENTITY_EXTRACTION": 2,
+  "LIVE_PORT_CONGESTION": 2,
+  "VESSEL_TELEMETRY_VERIFY": 2,
+  "DOMAIN_REPUTATION": 2,
+  "PHISHING_DETECTION": 2,
+  "THREAT_INTELLIGENCE": 2,
+  "ASSET_RESERVE_ATTESTATION": 2,
+  "WEATHER_FORECAST_VERIFY": 2,
+  "B2B_IDENTITY_ENRICHMENT": 2,
+  "CLOUD_RESOURCE_USAGE": 2,
+  "CHATBOT_CONVERSATION": 2,
+  "SPORTS_SCORE": 2,
+  "VERIFY_QUESTION": 1,
+  "DOCUMENT_AUTHENTICITY": 1,
+  "LIVE_SHELF_PRICE": 1,
+  "FX_NOW": 1,
+  "DNS_RECORD_LOOKUP": 1,
+  "PURCHASE_ORDER_VERIFY": 1,
+  "URL_SAFE": 1,
+  "TRIAL_SUCCESS_VERIFICATION": 1,
+  "DRUG_APPROVAL_STATUS": 1,
+  "IMAGE_CAPTIONING": 1,
+  "CROSS_CHAIN_STATE_VERIFY": 1,
+  "LLM_OUTPUT_EVALUATION": 1,
+  "FARE_RULE_VERIFY": 1,
+  "VULNERABILITY_CHECK": 1,
+  "FRAUD_RISK": 1,
+  "EMBEDDING_GENERATION": 1,
+  "GLOBAL_EXPANSION_VERIFY": 1,
+  "CLINICAL_TRIAL_RESULTS_VERIFY": 1,
+  "TWITTER_SEARCH": 1,
+  "AIR_QUALITY_INDEX": 1,
+  "PRODUCT_AUTHENTICITY": 1,
+  "LOAN_INTEREST_RATE_QUOTE": 1,
+  "TASK_EXECUTION_QUALITY": 1,
+  "CLINICAL_TRIAL_OUTCOME_VERIFY": 1,
+  "SANCTIONS_SCREENING": 1,
+  "VALIDATOR_PERFORMANCE_VERIFY": 1,
+  "RETURN_POLICY_VERIFY": 1,
+  "GAME_RESULT": 1,
+  "SLA_COMPLIANCE": 1,
+  "TEXT_GENERATION": 1,
+  "TEXT_TO_SPEECH": 1
+ },
+ "rows_with_tx_hash_routed_elsewhere": [
+  {
+   "id": "307e2591-ffc2-4d95-9749-8a4865eea8f5",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-10-17T16:47:15.930584Z",
+   "signal_hash": "0x1d202043c10d1a8e4a6fbce53489c94143a87157956eec21dc6bddb457328dd2",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "d16a6d633ef5f65b512675671706725d642d7b039339daca8d52073128ad153b",
+    "text": "Is this transaction successful and what did it transfer: 0x5a050261b344414db568a8deb9b472f1171ed3f5a70ac63e66280f5f62421701 on Base Sepolia?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "7376",
+    "subnet_name": "VerifyWire Cross Chain State Verify",
+    "miner_slug": "verifywire-cross-chain-state",
+    "reasoning": "The user is asking for information about a specific transaction on the Base Sepolia network, including its success status and what it transferred. The 'VerifyWire Cross Chain State Verify' subnet (ID: 7376) has an intent 'CROSS_CHAIN_STATE_VERIFY' and an endpoint '/crosschain' that can handle transaction lookups. The parameters 'hash' and 'chain' are required, and the provided transaction hash and chain ('Base Sepolia') can be directly mapped.",
+    "intent": "CROSS_CHAIN_STATE_VERIFY"
+   },
+   "execution": {
+    "result": {
+     "as_of": "2026-10-17T16:47:15.926Z",
+     "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+     "confidence": 0.3,
+     "detail": "Error: no chain answered totalSupply for this token",
+     "intent": "CROSS_CHAIN_STATE_VERIFY",
+     "summary": "No cross-chain state could be verified. Name a token known on more than one chain (for example token=USDC) or a view call with to, data and chains, to compare the same state across chains.",
+     "supported": true,
+     "verified": false
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 526,
+    "timestamp": "2026-10-17T16:47:15.930349217Z"
+   }
+  },
+  {
+   "id": "e0f4f1a1-961f-4e06-bbec-f41c95589212",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:43:40.62087Z",
+   "signal_hash": "0x0824718ec664748387db5a1f3f148d184e766bb261ff55a849214bdaa2a7eb29",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "b8bf0377c04621facbae7bf530d3b0cf6503e4fda363011f1fafd4ce8c7ca6fc",
+    "text": "Status of Ethereum tx 0x59a439c8cebd31573880c1518d730ddd2e4b42955f123fb57cd230e7a9edf1c8?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9007",
+    "subnet_name": "INTERLOCK On-Chain Transaction Lookup",
+    "miner_slug": "interlock-onchain-tx-lookup",
+    "reasoning": "Intent: The query explicitly asks for the 'Status of Ethereum tx' followed by a transaction hash. This directly maps to the ONCHAIN_TX_LOOKUP intent, which is designed to retrieve details about a specific on-chain transaction. CHAT_COMPLETION is a fallback if the specific intent cannot be fulfilled.\nMiner: The user is asking for the status of a specific Ethereum transaction, which directly maps to the ONCHAIN_TX_LOOKUP intent. The INTERLOCK On-Chain Transaction Lookup miner has an endpoint specifically for this intent. The request correctly identifies the chainId as 1 for Ethereum mainnet and uses the provided transaction hash.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "approvals": [],
+     "blockHash": "0x9ca360140fb5eba39bd6e3553ea3165d6bd91b12145181effc3b3e8ffb861c2f",
+     "blockNumber": 25890345,
+     "chainId": 1,
+     "chainName": "Ethereum",
+     "confirmations": 80940,
+     "contractAddress": null,
+     "contractCreation": false,
+     "effectiveGasPriceWei": "211025895",
+     "evidenceScope": {
+      "approvals": true,
+      "erc1155Transfers": true,
+      "erc20Transfers": true,
+      "erc721Transfers": true,
+      "executionTrace": false,
+      "internalNativeTransfers": false,
+      "logs": true,
+      "receipt": true,
+      "revertReason": false
+     },
+     "exists": true,
+     "feeNative": "0.00002836736696127",
+     "feeWei": "28367366961270",
+     "from": "0xebedc8e9ff409b23dd251f87ccbffa8075f87255",
+     "gasUsed": "134426",
+     "intent": "ONCHAIN_TX_LOOKUP",
+     "lifecycle": "mined",
+     "logs": [
+      {
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "data": "0x00000000000000000000000000000000000000000000000000000001c4ab4991",
+       "logIndex": 0,
+       "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x000000000000000000000000e0554a476a092703abdb3ef35c80e0d76d32939f",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f"
+       ]
+      },
+      {
+       "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+       "data": "0x0000000000000000000000000000000000000000000000002bfced8b1039d600",
+       "logIndex": 1,
+       "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f",
+        "0x000000000000000000000000e0554a476a092703abdb3ef35c80e0d76d32939f"
+       ]
+      },
+      {
+       "address": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+       "data": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffe3b54b66f0000000000000000000000000000000000000000000000002bfced8b1039d6000000000000000000000000000000000000004fcfcf435d108800054119e83f74000000000000000000000000000000000000000000000000067fe1ea4bc1b34d000000000000000000000000000000000000000000000000000000000003076a",
+       "logIndex": 2,
+       "topics": [
+        "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f"
+       ]
+      }
+     ],
+     "nativeSymbol": "ETH",
+     "nativeValue": "0",
+     "nativeValueWei": "0",
+     "nonce": 133478,
+     "observedAt": "2026-09-13T21:43:40.479Z",
+     "resultVersion": "1.1.0",
+     "revertReason": null,
+     "schemaVersion": "1.1.0",
+     "status": "success",
+     "summary": "Transaction 0x59a439c8cebd31573880c1518d730ddd2e4b42955f123fb57cd230e7a9edf1c8 succeeded on Ethereum in block 25890345. It sent 0 ETH in native value from 0xebedc8e9ff409b23dd251f87ccbffa8075f87255 to 0x51c72848c68a965f66fa7a88855f9f7784502a7f. It made 2 token transfers.",
+     "to": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+     "transactionIndex": 0,
+     "transfers": [
+      {
+       "amount": "7594527121",
+       "from": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+       "kind": "erc20",
+       "logIndex": 0,
+       "to": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+       "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      {
+       "amount": "3169669419290449408",
+       "from": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+       "kind": "erc20",
+       "logIndex": 1,
+       "to": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+       "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      }
+     ],
+     "txHash": "0x59a439c8cebd31573880c1518d730ddd2e4b42955f123fb57cd230e7a9edf1c8"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 647,
+    "timestamp": "2026-09-13T21:43:40.620467804Z"
+   }
+  },
+  {
+   "id": "89e7d9d0-3dd1-4fab-bfe1-a49ca864ff52",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:40:22.675188Z",
+   "signal_hash": "0x43cd073060010fe2e2c91edcadb8175b50294220184a078c3010d1ce5956cec2",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "ecb1fbe67fc679091d9d0e006fcad0498c0377bd88652952fb5366bece205db4",
+    "text": "Did transaction 0x0494eeab52ec30a2ab2c03fb83ed5b46422cf01d1e4341cbff8e4a5ffb35b33c on Ethereum actually go through?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9007",
+    "subnet_name": "INTERLOCK On-Chain Transaction Lookup",
+    "miner_slug": "interlock-onchain-tx-lookup",
+    "reasoning": "Intent: The query provides a specific transaction hash and asks about its status ('Did transaction ... actually go through?'), which directly maps to the ONCHAIN_TX_LOOKUP intent. As a fallback, CHAT_COMPLETION is suitable for general knowledge or if the specific lookup fails.\nMiner: The intent is ONCHAIN_TX_LOOKUP, and the endpoint /miner/onchain-tx-lookup explicitly serves this intent. The question asks about a specific transaction hash on Ethereum, which requires the chainId (1 for Ethereum mainnet) and the txHash as parameters. These are provided in the request body.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "approvals": [],
+     "blockHash": null,
+     "blockNumber": null,
+     "chainId": 1,
+     "chainName": "Ethereum",
+     "confirmations": 0,
+     "contractAddress": null,
+     "contractCreation": false,
+     "effectiveGasPriceWei": null,
+     "evidenceScope": {
+      "approvals": false,
+      "erc1155Transfers": false,
+      "erc20Transfers": false,
+      "erc721Transfers": false,
+      "executionTrace": false,
+      "internalNativeTransfers": false,
+      "logs": false,
+      "receipt": false,
+      "revertReason": false
+     },
+     "exists": false,
+     "feeNative": null,
+     "feeWei": null,
+     "from": null,
+     "gasUsed": null,
+     "intent": "ONCHAIN_TX_LOOKUP",
+     "lifecycle": "not_found",
+     "logs": [],
+     "nativeSymbol": "ETH",
+     "nativeValue": null,
+     "nativeValueWei": null,
+     "nonce": null,
+     "observedAt": "2026-09-13T21:40:22.533Z",
+     "resultVersion": "1.1.0",
+     "revertReason": null,
+     "schemaVersion": "1.1.0",
+     "status": "not_found",
+     "summary": "Transaction 0x0494eeab52ec30a2ab2c03fb83ed5b46422cb01d1e4341cbff8e4a5ffb35b33c was not found on Ethereum; it does not exist on-chain from this node's view.",
+     "to": null,
+     "transactionIndex": null,
+     "transfers": [],
+     "txHash": "0x0494eeab52ec30a2ab2c03fb83ed5b46422cb01d1e4341cbff8e4a5ffb35b33c"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 635,
+    "timestamp": "2026-09-13T21:40:22.674910288Z"
+   }
+  },
+  {
+   "id": "1dd6ea2a-0dea-44af-b420-f9fcb65d0d1b",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:37:59.222515Z",
+   "signal_hash": "0x817a6e496161049175add2a2667d33d5354da2b061b331f9af266511150700c9",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "13b1c3ba140810ed9a5ee1ae82cb819f5e2084984d8f1b85b8288855b11df56e",
+    "text": "Explain transaction 0xbb31742ace23e2fde4d2455c030edd4397babbcea7e30f6049fe7e2b10d9bc55 in one sentence: did it work, and what did it move?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9007",
+    "subnet_name": "INTERLOCK On-Chain Transaction Lookup",
+    "miner_slug": "interlock-onchain-tx-lookup",
+    "reasoning": "Intent: The query provides a transaction hash and asks for specific details about its success and what it moved, which directly maps to the ONCHAIN_TX_LOOKUP intent. As a fallback, CHAT_COMPLETION can provide a general explanation if the specific lookup fails.\nMiner: The user is asking to look up a specific on-chain transaction and determine its status and value transferred. The INTERLOCK On-Chain Transaction Lookup miner has an endpoint specifically designed for the ONCHAIN_TX_LOOKUP intent, which takes the chainId and txHash as parameters. The provided transaction hash is used for txHash, and since no chainId was specified, the default mainnet chainId (1) is used.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "approvals": [],
+     "blockHash": "0x5f5a4995c4ea704829844bf12622d8dc147f52ba7a6ddcbbca5987a416100459",
+     "blockNumber": 25970059,
+     "chainId": 1,
+     "chainName": "Ethereum",
+     "confirmations": 1197,
+     "contractAddress": null,
+     "contractCreation": false,
+     "effectiveGasPriceWei": "3056139284",
+     "evidenceScope": {
+      "approvals": true,
+      "erc1155Transfers": true,
+      "erc20Transfers": true,
+      "erc721Transfers": true,
+      "executionTrace": false,
+      "internalNativeTransfers": false,
+      "logs": true,
+      "receipt": true,
+      "revertReason": false
+     },
+     "exists": true,
+     "feeNative": "0.000064178924964",
+     "feeWei": "64178924964000",
+     "from": "0x3e0a91dc5848e17765e3167249a2cb018cbb60ee",
+     "gasUsed": "21000",
+     "intent": "ONCHAIN_TX_LOOKUP",
+     "lifecycle": "mined",
+     "logs": [],
+     "nativeSymbol": "ETH",
+     "nativeValue": "0.000045",
+     "nativeValueWei": "45000000000000",
+     "nonce": 719729,
+     "observedAt": "2026-09-13T21:37:59.062Z",
+     "resultVersion": "1.1.0",
+     "revertReason": null,
+     "schemaVersion": "1.1.0",
+     "status": "success",
+     "summary": "Transaction 0xbb31742ace23e2fde4d2455c030edd4397babbcea7e30f6049fe7e2b10d9bc55 succeeded on Ethereum in block 25970059. It sent 0.000045 ETH in native value from 0x3e0a91dc5848e17765e3167249a2cb018cbb60ee to 0xa5e5250792502e489f9991293b749ca75fcb244b. No token transfers occurred.",
+     "to": "0xa5e5250792502e489f9991293b749ca75fcb244b",
+     "transactionIndex": 2,
+     "transfers": [
+      {
+       "amount": "45000000000000",
+       "from": "0x3e0a91dc5848e17765e3167249a2cb018cbb60ee",
+       "kind": "native",
+       "logIndex": null,
+       "to": "0xa5e5250792502e489f9991293b749ca75fcb244b",
+       "token": null
+      }
+     ],
+     "txHash": "0xbb31742ace23e2fde4d2455c030edd4397babbcea7e30f6049fe7e2b10d9bc55"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 683,
+    "timestamp": "2026-09-13T21:37:59.222164992Z"
+   }
+  },
+  {
+   "id": "668f056f-6f32-4c60-9039-fe4dcb514f57",
+   "type": "direct",
+   "source": "user",
+   "status": "error",
+   "created_at": "2026-09-13T21:35:18.954017Z",
+   "signal_hash": "0x9ce6243916fb620eb500e1fd0a92184ffb0b444450d6a20f1658c4292cc966d3",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "814e075878198f44be3baa82a25f8153da55c6d906c23c9968cbe3e322108707",
+    "text": "Did the Ethereum network ever accept 0x2f1c1b5d0b0c1e4b8e9a0d7c6b5a4938271605f4e3d2c1b0a998877665544332, or is it still floating unconfirmed somewhere?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "",
+    "subnet_name": "",
+    "error_stage": "routing"
+   },
+   "execution": {
+    "result": null,
+    "cost_usd": 0,
+    "duration_ms": 0,
+    "timestamp": "2026-09-13T21:35:18.953936007Z",
+    "error": "miner \"verity-onchain-lookup\" is not currently routable for intent \"ONCHAIN_TX_LOOKUP\""
+   }
+  },
+  {
+   "id": "2819c443-2039-4505-80a0-1b0dc938dd41",
+   "type": "direct",
+   "source": "user",
+   "status": "error",
+   "created_at": "2026-09-13T21:34:49.47941Z",
+   "signal_hash": "0x40dd528d3d46e6a0cb888ed46107b52025ed5e48ecbea1b774fca9c2e36ce9d7",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "814e075878198f44be3baa82a25f8153da55c6d906c23c9968cbe3e322108707",
+    "text": "Did the Ethereum network ever accept 0x2f1c1b5d0b0c1e4b8e9a0d7c6b5a4938271605f4e3d2c1b0a998877665544332, or is it still floating unconfirmed somewhere?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "",
+    "subnet_name": "",
+    "error_stage": "routing"
+   },
+   "execution": {
+    "result": null,
+    "cost_usd": 0,
+    "duration_ms": 0,
+    "timestamp": "2026-09-13T21:34:49.479326594Z",
+    "error": "miner \"verity-onchain-lookup\" is not currently routable for intent \"ONCHAIN_TX_LOOKUP\""
+   }
+  },
+  {
+   "id": "ebbfc399-458c-4cc8-bc86-46b62b684c50",
+   "type": "direct",
+   "source": "user",
+   "status": "error",
+   "created_at": "2026-09-13T21:34:28.216664Z",
+   "signal_hash": "0xed7a369399f0211497c4574d5bd7fdfb67b0d827ac289dd6b0ecfa20dcba5104",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "814e075878198f44be3baa82a25f8153da55c6d906c23c9968cbe3e322108707",
+    "text": "Did the Ethereum network ever accept 0x2f1c1b5d0b0c1e4b8e9a0d7c6b5a4938271605f4e3d2c1b0a998877665544332, or is it still floating unconfirmed somewhere?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "",
+    "subnet_name": "",
+    "error_stage": "routing"
+   },
+   "execution": {
+    "result": null,
+    "cost_usd": 0,
+    "duration_ms": 0,
+    "timestamp": "2026-09-13T21:34:28.216560597Z",
+    "error": "miner \"verity-onchain-lookup\" is not currently routable for intent \"ONCHAIN_TX_LOOKUP\""
+   }
+  },
+  {
+   "id": "bf84dbc3-66af-4008-ad64-46015bfce462",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:32:12.71765Z",
+   "signal_hash": "0xb61ffbc2edf7bc9d0152c8894720a9050a730a5406091ae65cdab0aa8a8d7bb5",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "d163d3236dac3a34eea5a21d464906772151993737bb21a1169b3fb34d0ad145",
+    "text": "Give me the receipt details for 0x59a439c8cebd31573880c1518d730ddd2e4b42955f123fb57cd230e7a9edf1c8 on Ethereum.",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9007",
+    "subnet_name": "INTERLOCK On-Chain Transaction Lookup",
+    "miner_slug": "interlock-onchain-tx-lookup",
+    "reasoning": "Intent: The query asks for 'receipt details' for a specific Ethereum transaction hash. This directly maps to the ONCHAIN_TX_LOOKUP intent, which is designed to retrieve details about a given transaction. CHAT_COMPLETION is a fallback as the query is not a direct command but a request for information.\nMiner: The user is asking for transaction receipt details for a specific transaction hash on the Ethereum mainnet. The INTERLOCK On-Chain Transaction Lookup miner has an endpoint specifically designed for ONCHAIN_TX_LOOKUP intents, which requires the chainId and txHash as parameters. Ethereum mainnet corresponds to chainId 1.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "approvals": [],
+     "blockHash": "0x9ca360140fb5eba39bd6e3553ea3165d6bd91b12145181effc3b3e8ffb861c2f",
+     "blockNumber": 25890345,
+     "chainId": 1,
+     "chainName": "Ethereum",
+     "confirmations": 80882,
+     "contractAddress": null,
+     "contractCreation": false,
+     "effectiveGasPriceWei": "211025895",
+     "evidenceScope": {
+      "approvals": true,
+      "erc1155Transfers": true,
+      "erc20Transfers": true,
+      "erc721Transfers": true,
+      "executionTrace": false,
+      "internalNativeTransfers": false,
+      "logs": true,
+      "receipt": true,
+      "revertReason": false
+     },
+     "exists": true,
+     "feeNative": "0.00002836736696127",
+     "feeWei": "28367366961270",
+     "from": "0xebedc8e9ff409b23dd251f87ccbffa8075f87255",
+     "gasUsed": "134426",
+     "intent": "ONCHAIN_TX_LOOKUP",
+     "lifecycle": "mined",
+     "logs": [
+      {
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "data": "0x00000000000000000000000000000000000000000000000000000001c4ab4991",
+       "logIndex": 0,
+       "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x000000000000000000000000e0554a476a092703abdb3ef35c80e0d76d32939f",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f"
+       ]
+      },
+      {
+       "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+       "data": "0x0000000000000000000000000000000000000000000000002bfced8b1039d600",
+       "logIndex": 1,
+       "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f",
+        "0x000000000000000000000000e0554a476a092703abdb3ef35c80e0d76d32939f"
+       ]
+      },
+      {
+       "address": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+       "data": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffe3b54b66f0000000000000000000000000000000000000000000000002bfced8b1039d6000000000000000000000000000000000000004fcfcf435d108800054119e83f74000000000000000000000000000000000000000000000000067fe1ea4bc1b34d000000000000000000000000000000000000000000000000000000000003076a",
+       "logIndex": 2,
+       "topics": [
+        "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f",
+        "0x00000000000000000000000051c72848c68a965f66fa7a88855f9f7784502a7f"
+       ]
+      }
+     ],
+     "nativeSymbol": "ETH",
+     "nativeValue": "0",
+     "nativeValueWei": "0",
+     "nonce": 133478,
+     "observedAt": "2026-09-13T21:32:12.558Z",
+     "resultVersion": "1.1.0",
+     "revertReason": null,
+     "schemaVersion": "1.1.0",
+     "status": "success",
+     "summary": "Transaction 0x59a439c8cebd31573880c1518d730ddd2e4b42955f123fb57cd230e7a9edf1c8 succeeded on Ethereum in block 25890345. It sent 0 ETH in native value from 0xebedc8e9ff409b23dd251f87ccbffa8075f87255 to 0x51c72848c68a965f66fa7a88855f9f7784502a7f. It made 2 token transfers.",
+     "to": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+     "transactionIndex": 0,
+     "transfers": [
+      {
+       "amount": "7594527121",
+       "from": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+       "kind": "erc20",
+       "logIndex": 0,
+       "to": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+       "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      {
+       "amount": "3169669419290449408",
+       "from": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+       "kind": "erc20",
+       "logIndex": 1,
+       "to": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+       "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      }
+     ],
+     "txHash": "0x59a439c8cebd31573880c1518d730ddd2e4b42955f123fb57cd230e7a9edf1c8"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 674,
+    "timestamp": "2026-09-13T21:32:12.717250269Z"
+   }
+  },
+  {
+   "id": "16af220e-26b5-414a-b29c-60d3a4ba5e51",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:30:16.675825Z",
+   "signal_hash": "0x838f73c304c636b09024f50ec8b3ee4508924dcd5952d9bcf7961952d52d52af",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "bc5cf072d37ed39abbe4a221c56cf8fc865e25ca43e43c5d008a5cfbd6c90c10",
+    "text": "Treat this as a dispute: the counterparty claims 0x0494eeab52ec30a2ab2c03fb83ed5b46422cf01d1e4341cbff8e4a5ffb35b33c settled in their favour. Pull the on-chain record and tell me what it actually says about the sender, the recipient and the status.",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9002",
+    "subnet_name": "TxLens",
+    "miner_slug": "txlens",
+    "reasoning": "The user is asking to pull an on-chain record for a specific transaction hash and understand its details regarding sender, recipient, and status. The TxLens miner (subnet_id: 9002) with the ONCHAIN_TX_LOOKUP intent is the most suitable for this task as it is designed to retrieve and report on transaction details from the blockchain.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "answer": "Ethereum transaction 0x0494eeab52ec30a2ab2c03fb83ed5b46422cf01d1e4341cbff8e4a5ffb35b33c sent 0.0630566179 ETH from 0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0 to 0x8680b28b49b76446179921c9d2abc369112ade74 in block 25970059; status success.",
+     "block_hash": "0x5f5a4995c4ea704829844bf12622d8dc147f52ba7a6ddcbbca5987a416100459",
+     "block_number": 25970059,
+     "canonical": "eth:0x0494eeab52ec30a2ab2c03fb83ed5b46422cf01d1e4341cbff8e4a5ffb35b33c:confirmed:25970059:0x5f5a4995c4ea704829844bf12622d8dc147f52ba7a6ddcbbca5987a416100459:success",
+     "chain": "eth",
+     "confidence": 1,
+     "from": "0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0",
+     "method": null,
+     "method_selector": null,
+     "method_signature": null,
+     "receipt_status": "success",
+     "status": "confirmed",
+     "summary": "Ethereum transaction 0x0494eeab52ec30a2ab2c03fb83ed5b46422cf01d1e4341cbff8e4a5ffb35b33c sent 0.0630566179 ETH from 0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0 to 0x8680b28b49b76446179921c9d2abc369112ade74 in block 25970059; status success.",
+     "to": "0x8680b28b49b76446179921c9d2abc369112ade74",
+     "tx_hash": "0x0494eeab52ec30a2ab2c03fb83ed5b46422cf01d1e4341cbff8e4a5ffb35b33c",
+     "value_eth": 0.0630566179,
+     "value_wei": "63056617900000000"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 475,
+    "timestamp": "2026-09-13T21:30:16.675304116Z"
+   }
+  },
+  {
+   "id": "7a5c6a49-cc03-456e-9d1f-551da0ad4e3c",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:28:02.577305Z",
+   "signal_hash": "0xa54cb69bedf258033a8dc66c8a25118c2909a7d0d8f8f6afd7b0c00a21584b21",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "6492775da4d9ac443e288b4d7912665f795da3358013a497da97d1075d29890a",
+    "text": "How much ETH changed hands in transaction 0x4911771cc660f4a907078f4c2a3863e2b5b209337eaeee38ca20254de3d08684?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9002",
+    "subnet_name": "TxLens",
+    "miner_slug": "txlens",
+    "reasoning": "The user is asking for the amount of ETH that changed hands in a specific transaction. The TxLens miner (subnet_id: 9002) has an endpoint `/check-tx` that handles `ONCHAIN_TX_LOOKUP` intent and can provide transaction details including value transferred. The `tx_hash` is provided in the query, and the `query` parameter is also passed verbatim as per the miner's input schema.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "answer": "Ethereum transaction 0x4911771cc660f4a907078f4c2a3863e2b5b209337eaeee38ca20254de3d08684 sent 0.01966266 ETH from 0xa9ac43f5b5e38155a288d1a01d2cbc4478e14573 to 0x7fa2b5fc2a16b9c31f0f413199935ea7c533f3a5 in block 25970059; status success.",
+     "block_hash": "0x5f5a4995c4ea704829844bf12622d8dc147f52ba7a6ddcbbca5987a416100459",
+     "block_number": 25970059,
+     "canonical": "eth:0x4911771cc660f4a907078f4c2a3863e2b5b209337eaeee38ca20254de3d08684:confirmed:25970059:0x5f5a4995c4ea704829844bf12622d8dc147f52ba7a6ddcbbca5987a416100459:success",
+     "chain": "eth",
+     "confidence": 1,
+     "from": "0xa9ac43f5b5e38155a288d1a01d2cbc4478e14573",
+     "method": null,
+     "method_selector": null,
+     "method_signature": null,
+     "receipt_status": "success",
+     "status": "confirmed",
+     "summary": "Ethereum transaction 0x4911771cc660f4a907078f4c2a3863e2b5b209337eaeee38ca20254de3d08684 sent 0.01966266 ETH from 0xa9ac43f5b5e38155a288d1a01d2cbc4478e14573 to 0x7fa2b5fc2a16b9c31f0f413199935ea7c533f3a5 in block 25970059; status success.",
+     "to": "0x7fa2b5fc2a16b9c31f0f413199935ea7c533f3a5",
+     "tx_hash": "0x4911771cc660f4a907078f4c2a3863e2b5b209337eaeee38ca20254de3d08684",
+     "value_eth": 0.01966266,
+     "value_wei": "19662660000000000"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 721,
+    "timestamp": "2026-09-13T21:28:02.577096689Z"
+   }
+  },
+  {
+   "id": "373a6661-4e12-43e9-be84-087e093d9a98",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:26:09.832115Z",
+   "signal_hash": "0x96f367ee50ac5485de7cc67ad03c90572a37882baf4d6763c53cf7852be39ee6",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "7c57da08422ac76f5432a9951c9f7a6309a4640f2c751e2860933ed48e20bad2",
+    "text": "Is 0xbb31742ace23e2fde4d2455c030edd4397babbcea7e30f6049fe7e2b10d9bc55 confirmed on Ethereum mainnet, yes or no, and what block?",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9007",
+    "subnet_name": "INTERLOCK On-Chain Transaction Lookup",
+    "miner_slug": "interlock-onchain-tx-lookup",
+    "reasoning": "Intent: The query asks for confirmation of a specific transaction hash on Ethereum mainnet and the block number it occurred in. This directly maps to ONCHAIN_TX_LOOKUP. ONCHAIN_METRIC_VERIFY is a secondary option as it also deals with on-chain data at a specific block, but ONCHAIN_TX_LOOKUP is more specific to transaction status.\nMiner: The user is asking to look up a specific on-chain transaction hash on Ethereum mainnet. The INTERLOCK On-Chain Transaction Lookup miner has an endpoint specifically for ONCHAIN_TX_LOOKUP intents. The provided question includes the transaction hash and specifies the chain as Ethereum mainnet, which maps directly to the `txHash` and `chainId` parameters required by the endpoint.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "approvals": [],
+     "blockHash": "0x5f5a4995c4ea704829844bf12622d8dc147f52ba7a6ddcbbca5987a416100459",
+     "blockNumber": 25970059,
+     "chainId": 1,
+     "chainName": "Ethereum",
+     "confirmations": 1138,
+     "contractAddress": null,
+     "contractCreation": false,
+     "effectiveGasPriceWei": "3056139284",
+     "evidenceScope": {
+      "approvals": true,
+      "erc1155Transfers": true,
+      "erc20Transfers": true,
+      "erc721Transfers": true,
+      "executionTrace": false,
+      "internalNativeTransfers": false,
+      "logs": true,
+      "receipt": true,
+      "revertReason": false
+     },
+     "exists": true,
+     "feeNative": "0.000064178924964",
+     "feeWei": "64178924964000",
+     "from": "0x3e0a91dc5848e17765e3167249a2cb018cbb60ee",
+     "gasUsed": "21000",
+     "intent": "ONCHAIN_TX_LOOKUP",
+     "lifecycle": "mined",
+     "logs": [],
+     "nativeSymbol": "ETH",
+     "nativeValue": "0.000045",
+     "nativeValueWei": "45000000000000",
+     "nonce": 719729,
+     "observedAt": "2026-09-13T21:26:09.672Z",
+     "resultVersion": "1.1.0",
+     "revertReason": null,
+     "schemaVersion": "1.1.0",
+     "status": "success",
+     "summary": "Transaction 0xbb31742ace23e2fde4d2455c030edd4397babbcea7e30f6049fe7e2b10d9bc55 succeeded on Ethereum in block 25970059. It sent 0.000045 ETH in native value from 0x3e0a91dc5848e17765e3167249a2cb018cbb60ee to 0xa5e5250792502e489f9991293b749ca75fcb244b. No token transfers occurred.",
+     "to": "0xa5e5250792502e489f9991293b749ca75fcb244b",
+     "transactionIndex": 2,
+     "transfers": [
+      {
+       "amount": "45000000000000",
+       "from": "0x3e0a91dc5848e17765e3167249a2cb018cbb60ee",
+       "kind": "native",
+       "logIndex": null,
+       "to": "0xa5e5250792502e489f9991293b749ca75fcb244b",
+       "token": null
+      }
+     ],
+     "txHash": "0xbb31742ace23e2fde4d2455c030edd4397babbcea7e30f6049fe7e2b10d9bc55"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 347,
+    "timestamp": "2026-09-13T21:26:09.83161608Z"
+   }
+  },
+  {
+   "id": "c222ae63-020e-46f1-9fb3-38fecf850970",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-13T21:23:38.867936Z",
+   "signal_hash": "0x810571089f90beec76592e839acba86c58f8c5c6a4cb54c4d4e3b089e0fa90f5",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "7f1f6be43bd696746d2e3453a8e5409dcf69a498773945c4fd9a969f1a8316fc",
+    "text": "For accounting purposes I need the settled value and the block height of Ethereum transaction 0x2f1c1b5d0b0c1e4b8e9a0d7c6b5a4938271605f4e3d2c1b0a998877665544332, and I need you to say plainly if the transaction failed rather than leaving the outcome implied.",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9007",
+    "subnet_name": "INTERLOCK On-Chain Transaction Lookup",
+    "miner_slug": "interlock-onchain-tx-lookup",
+    "reasoning": "Intent: The user is asking for specific details about a given Ethereum transaction hash, including its settled value, block height, and explicit failure status. This directly aligns with the ONCHAIN_TX_LOOKUP intent. ONCHAIN_METRIC_VERIFY is a secondary option as it also deals with on-chain data at a specific block height, but ONCHAIN_TX_LOOKUP is more precise for a direct transaction lookup.\nMiner: The user is asking for details about a specific Ethereum transaction, including its settled value, block height, and failure status. The ONCHAIN_TX_LOOKUP intent is the correct choice for retrieving on-chain transaction data. The INTERLOCK On-Chain Transaction Lookup miner provides an endpoint specifically for this purpose. The request correctly identifies the chainId as 1 for Ethereum mainnet and uses the provided transaction hash.",
+    "intent": "ONCHAIN_TX_LOOKUP"
+   },
+   "execution": {
+    "result": {
+     "approvals": [],
+     "blockHash": null,
+     "blockNumber": null,
+     "chainId": 1,
+     "chainName": "Ethereum",
+     "confirmations": 0,
+     "contractAddress": null,
+     "contractCreation": false,
+     "effectiveGasPriceWei": null,
+     "evidenceScope": {
+      "approvals": false,
+      "erc1155Transfers": false,
+      "erc20Transfers": false,
+      "erc721Transfers": false,
+      "executionTrace": false,
+      "internalNativeTransfers": false,
+      "logs": false,
+      "receipt": false,
+      "revertReason": false
+     },
+     "exists": false,
+     "feeNative": null,
+     "feeWei": null,
+     "from": null,
+     "gasUsed": null,
+     "intent": "ONCHAIN_TX_LOOKUP",
+     "lifecycle": "not_found",
+     "logs": [],
+     "nativeSymbol": "ETH",
+     "nativeValue": null,
+     "nativeValueWei": null,
+     "nonce": null,
+     "observedAt": "2026-09-13T21:23:38.725Z",
+     "resultVersion": "1.1.0",
+     "revertReason": null,
+     "schemaVersion": "1.1.0",
+     "status": "not_found",
+     "summary": "Transaction 0x2f1c1b5d0b0c1e4b8e9a0d7c6b5a4938271605f4e3d2c1b0a998877665544332 was not found on Ethereum; it does not exist on-chain from this node's view.",
+     "to": null,
+     "transactionIndex": null,
+     "transfers": [],
+     "txHash": "0x2f1c1b5d0b0c1e4b8e9a0d7c6b5a4938271605f4e3d2c1b0a998877665544332"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 659,
+    "timestamp": "2026-09-13T21:23:38.867499514Z"
+   }
+  },
+  {
+   "id": "97dbd074-b9e9-41b6-a1ab-c029f512dd3c",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-06T18:02:42.82717Z",
+   "signal_hash": "0x712f7f76a7ce22ab314f1dc7a116e2a7d4d21b291cc12c60ccb7755ac6bda1f7",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "6f6fc3f095ac2442814b926127c58a0e5f5486f03de4a5b8698d5757e98b1b56",
+    "text": "Assess observable fraud-risk signals for address 0x6762be38e4f4a38f24aa3533826311cc61466283fdf479faa7fcda5945f0e84c on ethereum. Report screening measurements and coverage only. Do not infer the real-world identity or ownership of this address.",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "9002",
+    "subnet_name": "TxLens",
+    "miner_slug": "txlens",
+    "reasoning": "Intent: The user is asking to assess fraud-risk signals for a specific Ethereum address, which directly maps to the FRAUD_DETECTION intent. The request also mentions 'screening measurements and coverage,' which could imply looking up on-chain data related to the address, making ONCHAIN_TX_LOOKUP a relevant secondary intent.\nMiner: The intent is FRAUD_DETECTION. The miner TxLens has an endpoint '/assess-wallet' that is specifically designed for FRAUD_DETECTION for a given wallet address. The question asks to assess fraud-risk signals for a specific Ethereum address, which directly maps to the functionality of this endpoint. The address is provided in the question and is used as the 'wallet' parameter in the POST request body.",
+    "intent": "FRAUD_DETECTION"
+   },
+   "execution": {
+    "result": {
+     "answer": "I cannot assess this wallet for fraud risk: body must include a valid `wallet` address. Pass a wallet address, 42 characters long and starting with \"0x\", as the wallet parameter, and I will return a risk verdict with the reasons behind it.",
+     "confidence": 0.1,
+     "status": "invalid_input",
+     "summary": "I cannot assess this wallet for fraud risk: body must include a valid `wallet` address. Pass a wallet address, 42 characters long and starting with \"0x\", as the wallet parameter, and I will return a risk verdict with the reasons behind it."
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 218,
+    "timestamp": "2026-09-06T18:02:42.826942987Z"
+   }
+  },
+  {
+   "id": "fbb9f9aa-4a4a-4237-8cb9-438997fa9175",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-05T15:44:21.225079Z",
+   "signal_hash": "0x232297a1e8e1e3386cac2308d883d66104249093a57fedc2edffe032a7f64e0a",
+   "routing_mode": "direct",
+   "question": {
+    "hash": "c9668b20ddcbd0fc87e82ef938b3351f1ff37c51238bd820b2693d28e0db9b61",
+    "text": "[direct] 10002 \u2192 {\"method\":\"POST\",\"endpoint\":\"/transaction/lookup\",\"payload\":{\"chain\":\"bsc\",\"query\":\"Did transaction 0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16 succeed on bsc, and what did it move?\",\"tx_hash\":\"0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16\"}}",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "10002",
+    "subnet_name": "DegenLens On-Chain Intelligence",
+    "miner_slug": "degenlens-onchain",
+    "reasoning": "user-directed"
+   },
+   "execution": {
+    "result": {
+     "associations": [],
+     "block_hash": "0x58e4c731c0b7276d17684de23f75328bf0590c4fbaf4d8b22530e6a08705448e",
+     "block_number": 119980204,
+     "block_timestamp": "2026-09-04T20:10:12+00:00",
+     "chain": "bsc",
+     "classification": "unattributed",
+     "confidence": 1,
+     "contract_address": null,
+     "data_source": "live",
+     "effective_gas_price_wei": "50000000",
+     "evidence": [
+      {
+       "chain": "bsc",
+       "tx_hash": "0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16",
+       "type": "transaction"
+      }
+     ],
+     "fee_native": 4.221255e-05,
+     "fee_wei": "42212550000000",
+     "from_address": "0xe38f2572abed9c20c24c7d49feb628ebd50518e5",
+     "gas": 1397500,
+     "gas_limit": 1397500,
+     "gas_price_wei": "50000000",
+     "gas_used": 844251,
+     "input": "0x0d58b1db00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000032000000000000000000000000999ec4637a87a0b2432822b247a197ea626ca093000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000006b76d7d9dfee4ce41b770000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d000000000000000000000000d4ccd45479268cf2c77a738d7661ffb06f41a9e0000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000010ce1d3d8cb31800000000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d000000000000000000000000b288d85a3ee9b0e6004124203f59cca0f08b81e4000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000005e26812b0f917a4000000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d0000000000000000000000008ce180fe8e3e1ff8bcd62da685ead69962567e96000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000ed2b525841adfc0000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000034a9565c17e9cf2c0adf85d81b8a63134d034c8000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000039d8575d382f130000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ce9dbd60869993e7c85595185c61ab607748651e000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000001e7d63665412c3c000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000004e66f689e5638ba8494a89828a6c5739085c7863000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000017833af1de4c252000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ea9c060b21028e1b7180253cb89e4900d17e051c000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000f40dcd31f38f47c00000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000bf57b867d54902350d45c4792035dc87540fa63f000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000e084aea7bcfaf8c00000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d95c95f78846872faf36c507ec55412906d86cf7000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000d59ec759f7f550400000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000c97f47bab08849cf0c8eff7c6c19ff63b42274a8000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000cc5d2da97a8a59000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000487115a17cee4bc1459fd18d8eb66244b74ecf3a000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000a2a15d09519be0000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000007164093aade51c0b1e2787424cc9731aa44899dd000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000006193e1183e875f000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d58a6e424514f41e47875c46688599bf15c96fde000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000874062fe3038d7000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000008ba0fc096889fd96622cc0fbb895c4abdd7dcfa000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000004b8d0cb245c443c00000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000e07d598a4fe2650d27d717a23dc9dec631bafff2000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000452bc7999176ee000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ac720a5221a2045efa45325ff0dd9d9b57c862f5000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003e5774bb09f338000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000065b4793a350515ac95a39082caa1a5d7a5aee53f000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003ce0c176174bac000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000080b550d96b8518cf3a7ca221d422d364aecf7076000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003ba1910bf341b0000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000053bd6937162ac06e415bd0d4d89c8c8ca48c8bf1000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000036e3f43c47b9c7000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ce237f202ce59629373e4e3505406318127df6bf000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003635c9adc5dea0000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000092e64f91fa3e6608dc2ea26e77d3573b61f07f20000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003635c9adc5dea0000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000554007d0b00f56b81b9dcf4f03d6be360f528dba000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003635a626d36edf000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000c0c4e9acda6ab681deca0975671fc2ed2322b675000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000035f0661c4399ac000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000010087944347f6556df2fc51b1c685cbdb7f4c5dc000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000030ca024f987b90000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000f3f91f8f96913ae86a3c64b8940cb7bd65e04b5c000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000303f3b2c93f1a8000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000002fc71d6698dca3e42eeb056607b10fa6b037da2d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002e141ea081ca08000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000075fa943139eaa9e8fe9f4f61fc698a3f5f249f83000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002e141ea081ca08000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000001541b763fbf753be3ca7a69c44af82da0f0a0f7d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002b5e3af16b1880000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000498fd73b8b8513d293ef0797784886eb1391ba54000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002b5e3af16b1880000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000040e40ba266a9a1c03f8abc9a2313a932e5252b6d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002a1f0a87470e84000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000078e61975596f750d1bdf4c20045055cdc0cfbbde000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000028a857425466f8000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000084e3cb1d20cfd7c56d25660e3f46a691b77ef6c5000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000028a857425466f8000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000037ac380e2d7f99d82707bc7c2df92e37ba778c18000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002086ac35105260000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000005199e5a04a9ee3429690ef9105942f921f575a06000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001b1ae4d6e2ef50000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000008c9f0bc04400c0951757178dccd16958f966fc0f000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000015245655b10258000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000014bc1dfcadfd839fed2a3477a65bbb6ced21b8ba000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000066b8bf223f03abe2723ee04af01a0e9239cc303d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000713fba536aa07406b11177bccc06dd1db36889ab000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000006a968e139d90358a6a5021cead60f16f8860a617000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000092af97d153a7d7d5b7e5961e4d9e0054d9bb49d0000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d66346e6a3861bf45d27d006727def7458a70293000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000b63420e444e682b9b36fcdf4574184187f1b9eb4000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000106268a12b4d49800000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000000f1384c0d29d28a1afd6781f000f9c7668015459000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001043561a882930000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000002cde4119723c9b7ce52b3a7c381b25318822821d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001043561a882930000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000000fa74ff6c3649f70aa8feb9e8ce3ed6aec114cc6000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001043561a882930000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000009db181abcb6756aec65ebde40aa9d62d7c24caf7000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000010414132539ce1000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000679972b521ba6f72426a358d14f6f5087bc3c627000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000000f6527285b432f000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d30997f84d77fb323dca37b4598902724fd10a7e000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000000e871bbd20ccef000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000007494619af9b669bba050da883a28fd4d36b725e4000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000000e5d799905d6c3000000000000000000000000000055d398326f99059ff775485246999027b3197955",
+     "method": "direct_rpc_lookup",
+     "method_id": "0x0d58b1db",
+     "native_symbol": "BNB",
+     "nonce": 758307,
+     "reasoning": "The recipient was 0x000000000022d473030f116ddee9f6b43ac78ba3, and the transaction carried 0 BNB in native value (the call invoked function selector 0x0d58b1db). It was sent from 0xe38f2572abed9c20c24c7d49feb628ebd50518e5 in block 119980204 with status ok.",
+     "served_at": "2026-09-05T15:44:21.131904+00:00",
+     "status": "confirmed",
+     "timestamp": "2026-09-05T15:44:21.131904+00:00",
+     "to_address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "token_transfer_count": 25,
+     "token_transfers": [
+      {
+       "amount": 507485.48317675246,
+       "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "decimals": 18,
+       "from_address": "0x999ec4637a87a0b2432822b247a197ea626ca093",
+       "raw_amount": "507485483176752450902903",
+       "symbol": "USDC",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 310,
+       "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "decimals": 18,
+       "from_address": "0xd4ccd45479268cf2c77a738d7661ffb06f41a9e0",
+       "raw_amount": "310000000000000000000",
+       "symbol": "USDC",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 108.54803057,
+       "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "decimals": 18,
+       "from_address": "0xb288d85a3ee9b0e6004124203f59cca0f08b81e4",
+       "raw_amount": "108548030570000000000",
+       "symbol": "USDC",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 70000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x8ce180fe8e3e1ff8bcd62da685ead69962567e96",
+       "raw_amount": "70000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 17072.855093320002,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x034a9565c17e9cf2c0adf85d81b8a63134d034c8",
+       "raw_amount": "17072855093320000471040",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 8999,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xce9dbd60869993e7c85595185c61ab607748651e",
+       "raw_amount": "8999000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 6939.7,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x4e66f689e5638ba8494a89828a6c5739085c7863",
+       "raw_amount": "6939700000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 4502.00006,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xea9c060b21028e1b7180253cb89e4900d17e051c",
+       "raw_amount": "4502000060000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 4141.631436,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xbf57b867d54902350d45c4792035dc87540fa63f",
+       "raw_amount": "4141631436000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 3940.5977,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xd95c95f78846872faf36c507ec55412906d86cf7",
+       "raw_amount": "3940597700000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 3769.85,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xc97f47bab08849cf0c8eff7c6c19ff63b42274a8",
+       "raw_amount": "3769850000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 3000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x487115a17cee4bc1459fd18d8eb66244b74ecf3a",
+       "raw_amount": "3000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1799.99,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x7164093aade51c0b1e2787424cc9731aa44899dd",
+       "raw_amount": "1799990000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 2494.95,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xd58a6e424514f41e47875c46688599bf15c96fde",
+       "raw_amount": "2494950000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1393.6695,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x08ba0fc096889fd96622cc0fbb895c4abdd7dcfa",
+       "raw_amount": "1393669500000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1275.98,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xe07d598a4fe2650d27d717a23dc9dec631bafff2",
+       "raw_amount": "1275980000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1150,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xac720a5221a2045efa45325ff0dd9d9b57c862f5",
+       "raw_amount": "1150000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1123,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x65b4793a350515ac95a39082caa1a5d7a5aee53f",
+       "raw_amount": "1123000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1100,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x80b550d96b8518cf3a7ca221d422d364aecf7076",
+       "raw_amount": "1100000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1012.55,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x53bd6937162ac06e415bd0d4d89c8c8ca48c8bf1",
+       "raw_amount": "1012550000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xce237f202ce59629373e4e3505406318127df6bf",
+       "raw_amount": "1000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x92e64f91fa3e6608dc2ea26e77d3573b61f07f20",
+       "raw_amount": "1000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 999.99,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x554007d0b00f56b81b9dcf4f03d6be360f528dba",
+       "raw_amount": "999990000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 995,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xc0c4e9acda6ab681deca0975671fc2ed2322b675",
+       "raw_amount": "995000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 900,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x10087944347f6556df2fc51b1c685cbdb7f4c5dc",
+       "raw_amount": "900000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      }
+     ],
+     "transaction_index": 47,
+     "tx_hash": "0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16",
+     "value_native": 0,
+     "value_wei": "0",
+     "verdict": "confirmed"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 6379,
+    "timestamp": "2026-09-05T15:44:21.224379484Z"
+   }
+  },
+  {
+   "id": "7e6da0ff-d5f5-461f-9ea8-53f7cb20f3a7",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-06T07:03:52.523602Z",
+   "signal_hash": "0x1e9be5a9804de5261d931f8d30ed3415a8a37ae6c0ddc8d629e658c451fb84a2",
+   "routing_mode": "auto",
+   "question": {
+    "hash": "b67c27aa07cd269e76ebc503e28c182e91656c2a62e9cf750bb409a5a77432eb",
+    "text": "Use the ItsAI AI text detector (Telegraph Miner 32) when available.\nClassify only whether the exact text below is AI-generated or human-written.\nDo not treat AI authorship as malicious. Return the detector result without rewriting the text.\nContent SHA256: 0x7b1aea2cde7fb5420ab6d8aeaa81e3f257ada3c0ae236aed9498c907235e2717\nExact text: URGENT: Your account is suspended. Verify your wallet immediately and send crypto to restore access.",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "20260830",
+    "subnet_name": "CALIBER TRUTHPORT Text Authenticity",
+    "miner_slug": "caliber-truthport-text-auth",
+    "reasoning": "Intent: The user explicitly asks to classify provided text for AI authorship using a specific tool. This directly matches the AI_TEXT_DETECTION intent. The user also mentions 'malicious' and 'verify your wallet', which could imply a need for content moderation, making it a secondary consideration.\nMiner: The intent is AI_TEXT_DETECTION. The miner configuration provides multiple endpoints for this intent: /predict, /detect, and /ai-detect. The /detect endpoint is a POST endpoint that accepts a 'text' parameter, which aligns with the requirement to analyze the provided text for AI authorship. The question explicitly asks to classify the provided text, making this endpoint suitable.",
+    "intent": "AI_TEXT_DETECTION"
+   },
+   "execution": {
+    "result": {
+     "confidence": 0.147805,
+     "isAI": false,
+     "label": "human_written",
+     "model": "caliber-truthport-v2",
+     "reason": "human_written p(AI)=0.148; personal pronouns (human-leaning); high hapax (lexical diversity). Model caliber-truthport-v2; not legal proof of authorship.",
+     "verdict": "human_written",
+     "version": "2.0.0"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 961,
+    "timestamp": "2026-09-06T07:03:52.523316822Z"
+   }
+  },
+  {
+   "id": "fa6e8548-47ab-466a-b308-95327f12d849",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-29T07:53:34.524809Z",
+   "signal_hash": "0x321f974b31bbdc9873998d3c72b84bba8de7aa88ad63cc769597954e9d5e7150",
+   "routing_mode": "direct",
+   "question": {
+    "hash": "8d250241c98df20ed658df9ce1f37dc0dae174ab302826caa85c2b4909fb1c4e",
+    "text": "[direct] 8453 \u2192 {\"method\":\"GET\",\"endpoint\":\"/tx\",\"payload\":{\"chain\":\"base\",\"hash\":\"0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769\"}}",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "8453",
+    "subnet_name": "Truvian Exact On-Chain Truth Engine",
+    "miner_slug": "truvian-onchain-truth",
+    "reasoning": "user-directed"
+   },
+   "execution": {
+    "result": {
+     "answer": "Transaction 0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769 on Base (chain id 8453) succeeded in block 50928880. It transferred 4.780685820786330477 ETH (4780685820786330477 wei) from 0x1171537969e665F6b87853bf52b9A8CB352D37B5 to the recipient 0x4cD00E387622C35bDDB9b4c962C136462338BC31, invoking function selector 0x49290c1c.",
+     "blockHash": "0x8d4f2f5f440a12e56efdf9d04e69588eaeb4dc96de6b61e42b4054d9c6aef157",
+     "blockNumber": "50928880",
+     "chain": "base",
+     "chainId": 8453,
+     "confidence": 0.99,
+     "confirmations": "1010654",
+     "contractAddress": null,
+     "effectiveGasPrice": "6100000",
+     "erc20Transfers": [],
+     "from": "0x1171537969e665F6b87853bf52b9A8CB352D37B5",
+     "gasUsed": "24824",
+     "inputData": "0x49290c1c0000000000000000000000006ff950032f13057b77bf2c9774cd38dceb26a5755427a185267913ea7686b8dca9181617b192a11b3e208dd5354e4c9af0355b59",
+     "l1FeeWei": "525771985",
+     "logCount": 1,
+     "nonce": 0,
+     "signal": "Transaction 0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769 on Base (chain id 8453) succeeded in block 50928880. It transferred 4.780685820786330477 ETH (4780685820786330477 wei) from 0x1171537969e665F6b87853bf52b9A8CB352D37B5 to the recipient 0x4cD00E387622C35bDDB9b4c962C136462338BC31, invoking function selector 0x49290c1c.",
+     "source": "Base JSON-RPC eth_getTransactionReceipt + eth_getTransactionByHash",
+     "status": "success",
+     "to": "0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+     "totalFeeWei": "151952171985",
+     "transactionIndex": 22,
+     "txHash": "0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769",
+     "valueWei": "4780685820786330477"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 334,
+    "timestamp": "2026-09-29T07:53:34.524646188Z"
+   }
+  },
+  {
+   "id": "a1af0112-c4ac-4c14-b8fd-6cafd96b6c80",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-29T07:53:31.247574Z",
+   "signal_hash": "0x117a988f6a2b97ec7ba4a0bf77d3690f01155c72907765b0935c1323b733e694",
+   "routing_mode": "direct",
+   "question": {
+    "hash": "8d250241c98df20ed658df9ce1f37dc0dae174ab302826caa85c2b4909fb1c4e",
+    "text": "[direct] 8453 \u2192 {\"method\":\"GET\",\"endpoint\":\"/tx\",\"payload\":{\"chain\":\"base\",\"hash\":\"0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769\"}}",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "8453",
+    "subnet_name": "Truvian Exact On-Chain Truth Engine",
+    "miner_slug": "truvian-onchain-truth",
+    "reasoning": "user-directed"
+   },
+   "execution": {
+    "result": {
+     "answer": "Transaction 0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769 on Base (chain id 8453) succeeded in block 50928880. It transferred 4.780685820786330477 ETH (4780685820786330477 wei) from 0x1171537969e665F6b87853bf52b9A8CB352D37B5 to the recipient 0x4cD00E387622C35bDDB9b4c962C136462338BC31, invoking function selector 0x49290c1c.",
+     "blockHash": "0x8d4f2f5f440a12e56efdf9d04e69588eaeb4dc96de6b61e42b4054d9c6aef157",
+     "blockNumber": "50928880",
+     "chain": "base",
+     "chainId": 8453,
+     "confidence": 0.99,
+     "confirmations": "1010653",
+     "contractAddress": null,
+     "effectiveGasPrice": "6100000",
+     "erc20Transfers": [],
+     "from": "0x1171537969e665F6b87853bf52b9A8CB352D37B5",
+     "gasUsed": "24824",
+     "inputData": "0x49290c1c0000000000000000000000006ff950032f13057b77bf2c9774cd38dceb26a5755427a185267913ea7686b8dca9181617b192a11b3e208dd5354e4c9af0355b59",
+     "l1FeeWei": "525771985",
+     "logCount": 1,
+     "nonce": 0,
+     "signal": "Transaction 0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769 on Base (chain id 8453) succeeded in block 50928880. It transferred 4.780685820786330477 ETH (4780685820786330477 wei) from 0x1171537969e665F6b87853bf52b9A8CB352D37B5 to the recipient 0x4cD00E387622C35bDDB9b4c962C136462338BC31, invoking function selector 0x49290c1c.",
+     "source": "Base JSON-RPC eth_getTransactionReceipt + eth_getTransactionByHash",
+     "status": "success",
+     "to": "0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+     "totalFeeWei": "151952171985",
+     "transactionIndex": 22,
+     "txHash": "0x772e04669ec9ad56635d998be5638c5eae6f2897cb28192bdb8e1bdedad3c769",
+     "valueWei": "4780685820786330477"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 293,
+    "timestamp": "2026-09-29T07:53:31.247413872Z"
+   }
+  },
+  {
+   "id": "15cbe15e-82c6-482c-a68f-b6203130497c",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-29T07:53:22.442663Z",
+   "signal_hash": "0x5031614922d2f1d830df5a58d0374f34759e4689815fdeba888b372d16158d3e",
+   "routing_mode": "direct",
+   "question": {
+    "hash": "48d45a608369797fdecc2238f8b482cb34b03721bd2b13e5af854443b4b3d722",
+    "text": "[direct] 8453 \u2192 {\"method\":\"GET\",\"endpoint\":\"/tx\",\"payload\":{\"chain\":\"base\",\"hash\":\"0xef26d7918abb2ba7cbe6a121507a3f2a4f54bb9c31f3e568643501e2394c9863\"}}",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "8453",
+    "subnet_name": "Truvian Exact On-Chain Truth Engine",
+    "miner_slug": "truvian-onchain-truth",
+    "reasoning": "user-directed"
+   },
+   "execution": {
+    "result": {
+     "answer": "Transaction 0xef26d7918abb2ba7cbe6a121507a3f2a4f54bb9c31f3e568643501e2394c9863 on Base (chain id 8453) reverted in block 50928881. It transferred 0 ETH (0 wei) from 0x4ab6E6ce2c95CF2A1468295Bf83d140dF4022508 to the recipient 0x83D55aCDC72027eD339d267EeBAf9A41e47490d5, invoking function selector 0x7eb64413.",
+     "blockHash": "0x938b6cbf8b462df77f7a7ea6f35756079ca81bda0265579bc0349c93e056c3d4",
+     "blockNumber": "50928881",
+     "chain": "base",
+     "chainId": 8453,
+     "confidence": 0.99,
+     "confirmations": "1010647",
+     "contractAddress": null,
+     "effectiveGasPrice": "550818737",
+     "erc20Transfers": [],
+     "from": "0x4ab6E6ce2c95CF2A1468295Bf83d140dF4022508",
+     "gasUsed": "42655",
+     "inputData": "0x7eb644130000010000000000000000010fd87a1e0000000000197a29e97a089900000000000000000000000000000000000000000000000000034400df8fb5eaa0a5b8e662635f72627762636632780b0080218021802180218021802180218021",
+     "l1FeeWei": "509970074",
+     "logCount": 0,
+     "nonce": 718439,
+     "signal": "Transaction 0xef26d7918abb2ba7cbe6a121507a3f2a4f54bb9c31f3e568643501e2394c9863 on Base (chain id 8453) reverted in block 50928881. It transferred 0 ETH (0 wei) from 0x4ab6E6ce2c95CF2A1468295Bf83d140dF4022508 to the recipient 0x83D55aCDC72027eD339d267EeBAf9A41e47490d5, invoking function selector 0x7eb64413.",
+     "source": "Base JSON-RPC eth_getTransactionReceipt + eth_getTransactionByHash",
+     "status": "reverted",
+     "to": "0x83D55aCDC72027eD339d267EeBAf9A41e47490d5",
+     "totalFeeWei": "23495683196809",
+     "transactionIndex": 2,
+     "txHash": "0xef26d7918abb2ba7cbe6a121507a3f2a4f54bb9c31f3e568643501e2394c9863",
+     "valueWei": "0"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 895,
+    "timestamp": "2026-09-29T07:53:22.442473338Z"
+   }
+  },
+  {
+   "id": "d652435c-a6eb-4287-a117-e15b021ca133",
+   "type": "direct",
+   "source": "user",
+   "status": "success",
+   "created_at": "2026-09-06T03:13:41.452623Z",
+   "signal_hash": "0x99bf1593b2601cd238b5f5ba59638057a4a78b246281b4c28a9ff38514519a0a",
+   "routing_mode": "direct",
+   "question": {
+    "hash": "c9668b20ddcbd0fc87e82ef938b3351f1ff37c51238bd820b2693d28e0db9b61",
+    "text": "[direct] 10002 \u2192 {\"method\":\"POST\",\"endpoint\":\"/transaction/lookup\",\"payload\":{\"chain\":\"bsc\",\"query\":\"Did transaction 0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16 succeed on bsc, and what did it move?\",\"tx_hash\":\"0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16\"}}",
+    "category": "",
+    "interest_score": 0,
+    "affected_pct": 0,
+    "audience_pct": 0,
+    "source_url": ""
+   },
+   "routing": {
+    "subnet_id": "10002",
+    "subnet_name": "DegenLens On-Chain Intelligence",
+    "miner_slug": "degenlens-onchain",
+    "reasoning": "user-directed"
+   },
+   "execution": {
+    "result": {
+     "associations": [],
+     "block_hash": "0x58e4c731c0b7276d17684de23f75328bf0590c4fbaf4d8b22530e6a08705448e",
+     "block_number": 119980204,
+     "block_timestamp": "2026-09-04T20:10:12+00:00",
+     "chain": "bsc",
+     "classification": "unattributed",
+     "confidence": 1,
+     "contract_address": null,
+     "data_source": "live",
+     "effective_gas_price_wei": "50000000",
+     "evidence": [
+      {
+       "chain": "bsc",
+       "tx_hash": "0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16",
+       "type": "transaction"
+      }
+     ],
+     "fee_native": 4.221255e-05,
+     "fee_wei": "42212550000000",
+     "from_address": "0xe38f2572abed9c20c24c7d49feb628ebd50518e5",
+     "gas": 1397500,
+     "gas_limit": 1397500,
+     "gas_price_wei": "50000000",
+     "gas_used": 844251,
+     "input": "0x0d58b1db00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000032000000000000000000000000999ec4637a87a0b2432822b247a197ea626ca093000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000006b76d7d9dfee4ce41b770000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d000000000000000000000000d4ccd45479268cf2c77a738d7661ffb06f41a9e0000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000010ce1d3d8cb31800000000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d000000000000000000000000b288d85a3ee9b0e6004124203f59cca0f08b81e4000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000005e26812b0f917a4000000000000000000000000008ac76a51cc950d9822d68b83fe1ad97b32cd580d0000000000000000000000008ce180fe8e3e1ff8bcd62da685ead69962567e96000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000ed2b525841adfc0000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000034a9565c17e9cf2c0adf85d81b8a63134d034c8000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000039d8575d382f130000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ce9dbd60869993e7c85595185c61ab607748651e000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000001e7d63665412c3c000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000004e66f689e5638ba8494a89828a6c5739085c7863000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000017833af1de4c252000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ea9c060b21028e1b7180253cb89e4900d17e051c000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000f40dcd31f38f47c00000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000bf57b867d54902350d45c4792035dc87540fa63f000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000e084aea7bcfaf8c00000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d95c95f78846872faf36c507ec55412906d86cf7000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000d59ec759f7f550400000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000c97f47bab08849cf0c8eff7c6c19ff63b42274a8000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000cc5d2da97a8a59000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000487115a17cee4bc1459fd18d8eb66244b74ecf3a000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000a2a15d09519be0000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000007164093aade51c0b1e2787424cc9731aa44899dd000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000006193e1183e875f000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d58a6e424514f41e47875c46688599bf15c96fde000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000874062fe3038d7000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000008ba0fc096889fd96622cc0fbb895c4abdd7dcfa000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000004b8d0cb245c443c00000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000e07d598a4fe2650d27d717a23dc9dec631bafff2000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000452bc7999176ee000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ac720a5221a2045efa45325ff0dd9d9b57c862f5000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003e5774bb09f338000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000065b4793a350515ac95a39082caa1a5d7a5aee53f000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003ce0c176174bac000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000080b550d96b8518cf3a7ca221d422d364aecf7076000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003ba1910bf341b0000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000053bd6937162ac06e415bd0d4d89c8c8ca48c8bf1000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000036e3f43c47b9c7000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000ce237f202ce59629373e4e3505406318127df6bf000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003635c9adc5dea0000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000092e64f91fa3e6608dc2ea26e77d3573b61f07f20000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003635c9adc5dea0000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000554007d0b00f56b81b9dcf4f03d6be360f528dba000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000003635a626d36edf000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000c0c4e9acda6ab681deca0975671fc2ed2322b675000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000035f0661c4399ac000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000010087944347f6556df2fc51b1c685cbdb7f4c5dc000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000030ca024f987b90000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000f3f91f8f96913ae86a3c64b8940cb7bd65e04b5c000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000303f3b2c93f1a8000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000002fc71d6698dca3e42eeb056607b10fa6b037da2d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002e141ea081ca08000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000075fa943139eaa9e8fe9f4f61fc698a3f5f249f83000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002e141ea081ca08000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000001541b763fbf753be3ca7a69c44af82da0f0a0f7d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002b5e3af16b1880000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000498fd73b8b8513d293ef0797784886eb1391ba54000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002b5e3af16b1880000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000040e40ba266a9a1c03f8abc9a2313a932e5252b6d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002a1f0a87470e84000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000078e61975596f750d1bdf4c20045055cdc0cfbbde000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000028a857425466f8000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000084e3cb1d20cfd7c56d25660e3f46a691b77ef6c5000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000028a857425466f8000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000037ac380e2d7f99d82707bc7c2df92e37ba778c18000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000002086ac35105260000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000005199e5a04a9ee3429690ef9105942f921f575a06000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001b1ae4d6e2ef50000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000008c9f0bc04400c0951757178dccd16958f966fc0f000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000015245655b10258000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000014bc1dfcadfd839fed2a3477a65bbb6ced21b8ba000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000066b8bf223f03abe2723ee04af01a0e9239cc303d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000713fba536aa07406b11177bccc06dd1db36889ab000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000006a968e139d90358a6a5021cead60f16f8860a617000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000092af97d153a7d7d5b7e5961e4d9e0054d9bb49d0000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d66346e6a3861bf45d27d006727def7458a70293000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001088b9ac0a6e24000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000b63420e444e682b9b36fcdf4574184187f1b9eb4000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b0000000000000000000000000000000000000000000000106268a12b4d49800000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000000f1384c0d29d28a1afd6781f000f9c7668015459000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001043561a882930000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000002cde4119723c9b7ce52b3a7c381b25318822821d000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001043561a882930000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000000fa74ff6c3649f70aa8feb9e8ce3ed6aec114cc6000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000001043561a882930000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000009db181abcb6756aec65ebde40aa9d62d7c24caf7000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b000000000000000000000000000000000000000000000010414132539ce1000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000679972b521ba6f72426a358d14f6f5087bc3c627000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000000f6527285b432f000000000000000000000000000055d398326f99059ff775485246999027b3197955000000000000000000000000d30997f84d77fb323dca37b4598902724fd10a7e000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000000e871bbd20ccef000000000000000000000000000055d398326f99059ff775485246999027b31979550000000000000000000000007494619af9b669bba050da883a28fd4d36b725e4000000000000000000000000d352e0d71e14c45b719fe31d1eaa13051ede129b00000000000000000000000000000000000000000000000e5d799905d6c3000000000000000000000000000055d398326f99059ff775485246999027b3197955",
+     "method": "direct_rpc_lookup",
+     "method_id": "0x0d58b1db",
+     "native_symbol": "BNB",
+     "nonce": 758307,
+     "reasoning": "The recipient was 0x000000000022d473030f116ddee9f6b43ac78ba3, and the transaction carried 0 BNB in native value (the call invoked function selector 0x0d58b1db). It was sent from 0xe38f2572abed9c20c24c7d49feb628ebd50518e5 in block 119980204 with status ok.",
+     "served_at": "2026-09-06T03:13:41.192312+00:00",
+     "status": "confirmed",
+     "timestamp": "2026-09-06T03:13:41.192312+00:00",
+     "to_address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+     "token_transfer_count": 25,
+     "token_transfers": [
+      {
+       "amount": 507485.48317675246,
+       "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "decimals": 18,
+       "from_address": "0x999ec4637a87a0b2432822b247a197ea626ca093",
+       "raw_amount": "507485483176752450902903",
+       "symbol": "USDC",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 310,
+       "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "decimals": 18,
+       "from_address": "0xd4ccd45479268cf2c77a738d7661ffb06f41a9e0",
+       "raw_amount": "310000000000000000000",
+       "symbol": "USDC",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 108.54803057,
+       "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "decimals": 18,
+       "from_address": "0xb288d85a3ee9b0e6004124203f59cca0f08b81e4",
+       "raw_amount": "108548030570000000000",
+       "symbol": "USDC",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 70000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x8ce180fe8e3e1ff8bcd62da685ead69962567e96",
+       "raw_amount": "70000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 17072.855093320002,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x034a9565c17e9cf2c0adf85d81b8a63134d034c8",
+       "raw_amount": "17072855093320000471040",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 8999,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xce9dbd60869993e7c85595185c61ab607748651e",
+       "raw_amount": "8999000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 6939.7,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x4e66f689e5638ba8494a89828a6c5739085c7863",
+       "raw_amount": "6939700000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 4502.00006,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xea9c060b21028e1b7180253cb89e4900d17e051c",
+       "raw_amount": "4502000060000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 4141.631436,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xbf57b867d54902350d45c4792035dc87540fa63f",
+       "raw_amount": "4141631436000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 3940.5977,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xd95c95f78846872faf36c507ec55412906d86cf7",
+       "raw_amount": "3940597700000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 3769.85,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xc97f47bab08849cf0c8eff7c6c19ff63b42274a8",
+       "raw_amount": "3769850000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 3000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x487115a17cee4bc1459fd18d8eb66244b74ecf3a",
+       "raw_amount": "3000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1799.99,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x7164093aade51c0b1e2787424cc9731aa44899dd",
+       "raw_amount": "1799990000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 2494.95,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xd58a6e424514f41e47875c46688599bf15c96fde",
+       "raw_amount": "2494950000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1393.6695,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x08ba0fc096889fd96622cc0fbb895c4abdd7dcfa",
+       "raw_amount": "1393669500000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1275.98,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xe07d598a4fe2650d27d717a23dc9dec631bafff2",
+       "raw_amount": "1275980000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1150,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xac720a5221a2045efa45325ff0dd9d9b57c862f5",
+       "raw_amount": "1150000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1123,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x65b4793a350515ac95a39082caa1a5d7a5aee53f",
+       "raw_amount": "1123000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1100,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x80b550d96b8518cf3a7ca221d422d364aecf7076",
+       "raw_amount": "1100000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1012.55,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x53bd6937162ac06e415bd0d4d89c8c8ca48c8bf1",
+       "raw_amount": "1012550000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xce237f202ce59629373e4e3505406318127df6bf",
+       "raw_amount": "1000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 1000,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x92e64f91fa3e6608dc2ea26e77d3573b61f07f20",
+       "raw_amount": "1000000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 999.99,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x554007d0b00f56b81b9dcf4f03d6be360f528dba",
+       "raw_amount": "999990000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 995,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0xc0c4e9acda6ab681deca0975671fc2ed2322b675",
+       "raw_amount": "995000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      },
+      {
+       "amount": 900,
+       "contract": "0x55d398326f99059ff775485246999027b3197955",
+       "decimals": 18,
+       "from_address": "0x10087944347f6556df2fc51b1c685cbdb7f4c5dc",
+       "raw_amount": "900000000000000000000",
+       "symbol": "USDT",
+       "to_address": "0xd352e0d71e14c45b719fe31d1eaa13051ede129b"
+      }
+     ],
+     "transaction_index": 47,
+     "tx_hash": "0xf68e37a8461a6ce6ef59d56691275bc8b077ab7ed6a66d3e2ae9d23757623e16",
+     "value_native": 0,
+     "value_wei": "0",
+     "verdict": "confirmed"
+    },
+    "cost_usd": 0.01,
+    "duration_ms": 579,
+    "timestamp": "2026-09-06T03:13:41.451779802Z"
+   }
+  }
+ ]
+}

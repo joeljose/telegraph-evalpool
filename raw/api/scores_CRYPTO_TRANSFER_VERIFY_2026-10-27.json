@@ -1,0 +1,11 @@
+{
+ "requests": [
+  "GET https://devnode.telegraphprotocol.com/scores?intent=CRYPTO_TRANSFER_VERIFY&limit=500",
+  "GET https://devnode.telegraphprotocol.com/scores?intent=CRYPTO_TRANSFER_VERIFY&epoch={443,430,400,350,300,250,200}&limit=50",
+  "GET https://explorer.telegraphprotocol.com/api/scores?intent=CRYPTO_TRANSFER_VERIFY&limit=50",
+  "GET https://devnode.telegraphprotocol.com/scores?miner={verifywire-crypto-transfer,ctx-tx-receipt,xfer-publicnode-rpc}&limit=500"
+ ],
+ "fetched": "2026-10-27",
+ "result": "every request returned zero rows; leaderboard /leaderboard/miners (epoch 444) and /leaderboard/miners/epoch/{443,430,400,350,300,250,200} have no CRYPTO_TRANSFER_VERIFY key",
+ "scores": []
+}

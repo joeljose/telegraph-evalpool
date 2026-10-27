@@ -1,0 +1,205 @@
+{
+ "intent": "CORPORATE_REGISTRY_LOOKUP",
+ "cases": [
+  {
+   "id": "ho-openai",
+   "question": "Is \"OpenAI\" listed in national corporate registries? Return incorporation status, jurisdiction(s), registration date, registered agent, and any beneficial ownership data you can find for \"OpenAI\".\n\n(Route by intent: names a company and asks for its official national corporate register record.)",
+   "ground_truth": "**OPENAI OPCO, LLC** in the GLEIF LEI register:\n\n- **LEI:** 984500C7AD3A48B9FP18\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-02-27)\n- **Company number:** 7063675 at Delaware business register (RA000602)\n- **Jurisdiction:** US-DE\n- **Registered address city:** WILMINGTON, US (headquarters: SAN FRANCISCO)\n- **Entity created:** 2018-09-19\n\nOpenAI Ireland Limited (LEI 9845004F11A8N695DD79, Dublin) is a separate entity with its own record.\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-02-19). Directors, officers and beneficial owners are not part of an LEI record, so they are not stated here.",
+   "good_answer": "{\"answer\": \"OPENAI OPCO, LLC is active, LEI issued, LEI 984500C7AD3A48B9FP18, company number 7063675, jurisdiction US-DE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"US-DE\", \"legal_name\": \"OPENAI OPCO, LLC\", \"lei\": \"984500C7AD3A48B9FP18\", \"company_number\": \"7063675\", \"registered_city\": \"WILMINGTON, US\", \"incorporated\": \"2018-09-19\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_answer": "{\"answer\": \"OPENAI OPCO, LLC is active, LEI issued, LEI 984500C7AD3A48B9FP18, company number 7063675, jurisdiction US-CA.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"US-CA\", \"legal_name\": \"OPENAI OPCO, LLC\", \"lei\": \"984500C7AD3A48B9FP18\", \"company_number\": \"7063675\", \"registered_city\": \"SAN FRANCISCO, US\", \"incorporated\": \"2018-09-19\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_kind": "wrong_jur",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/984500C7AD3A48B9FP18",
+   "source_question": "daemon /daemon/api/questions, 2026-10-26"
+  },
+  {
+   "id": "ho-alibaba",
+   "question": "Is Alibaba Group Holding Limited registered in the Cayman Islands? Give its registration number, status and LEI.",
+   "ground_truth": "**Alibaba Group Holding Limited** in the GLEIF LEI register:\n\n- **LEI:** 5493001NTNQJDH60PM02\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-06-27)\n- **Company number:** 90722 at Registry of Companies, Cayman Islands (RA000086)\n- **Jurisdiction:** KY\n- **Registered address city:** George Town, KY (headquarters: Hong Kong)\n- **Entity created:** 1999-06-28\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-04-28).",
+   "good_answer": "Per GLEIF as of 2026-10-27: LEI 5493001NTNQJDH60PM02 belongs to Alibaba Group Holding Limited, jurisdiction KY, legal seat George Town. Local registration number 90722. Status: active, LEI issued.",
+   "bad_answer": "Per GLEIF as of 2026-10-27: LEI 5493001NTNQJDH60PM02 belongs to Alibaba Group Holding Limited, jurisdiction HK, legal seat Hong Kong. Local registration number 90722. Status: active, LEI issued.",
+   "bad_kind": "wrong_jur",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/5493001NTNQJDH60PM02",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-sanofi",
+   "question": "Look up the French register record for Sanofi: SIREN, status, registered city and LEI.",
+   "ground_truth": "**SANOFI** in the GLEIF LEI register:\n\n- **LEI:** 549300E9PC51EN656011\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-09-02)\n- **Company number:** 395 030 844 at Register of Commerce and Companies, France (RA000192)\n- **Jurisdiction:** FR\n- **Registered address city:** PARIS, FR\n- **Entity created:** 1994-05-18\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-07-17).",
+   "good_answer": "The data shows that SANOFI (LEI 549300E9PC51EN656011) is registered in FR with its legal address in PARIS, under number 395 030 844. Its record status is active, LEI issued, and the entity dates from 1994-05-18.",
+   "bad_answer": "The data shows that SANOFI BELGIUM (LEI 549300R1WE1M15K65C96) is registered in BE with its legal address in MACHELEN, under number 0464.435.901. Its record status is active, LEI issued, and the entity dates from 1998-10-27.",
+   "bad_kind": "other_entity (549300R1WE1M15K65C96)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/549300E9PC51EN656011",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-novartis",
+   "question": "Look up Novartis AG in the GLEIF LEI registry. What is its LEI code and jurisdiction?",
+   "ground_truth": "**NOVARTIS AG** in the GLEIF LEI register:\n\n- **LEI:** 5493007HIVTX6SY6XD66\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2026-12-14)\n- **Company number:** CHE-103.867.266 at UID-Register, Liechtenstein (RA000548)\n- **Jurisdiction:** CH\n- **Registered address city:** Basel, CH\n- **Entity created:** 2017-02-25\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2025-11-03).",
+   "good_answer": "{\"found\": true, \"query\": \"NOVARTIS AG\", \"lei\": \"5493007HIVTX6SY6XD66\", \"legal_name\": \"NOVARTIS AG\", \"jurisdiction\": \"CH\", \"registered_address\": \"Basel, CH\", \"registration_authority\": \"RA000548\", \"registered_as\": \"CHE-103.867.266\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"2017-02-25\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_answer": "{\"found\": true, \"query\": \"NOVARTIS AG\", \"lei\": \"549300KOEGEOVTQF6R51\", \"legal_name\": \"Novartis International AG\", \"jurisdiction\": \"CH\", \"registered_address\": \"Basel, CH\", \"registration_authority\": \"RA000548\", \"registered_as\": \"CHE-106.054.058\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"1989-12-13\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_kind": "other_entity (549300KOEGEOVTQF6R51)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/5493007HIVTX6SY6XD66",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-boston-sci",
+   "question": "Corporate registry record for Boston Scientific Corporation: state of incorporation, file number, status and LEI.",
+   "ground_truth": "**BOSTON SCIENTIFIC CORPORATION** in the GLEIF LEI register:\n\n- **LEI:** Y6ZDD9FP4P8JSSJMW954\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-10-19)\n- **Company number:** 874815 at Delaware business register (RA000602)\n- **Jurisdiction:** US-DE\n- **Registered address city:** WILMINGTON, US (headquarters: MALBOROUGH)\n- **Entity created:** 1979-06-22\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-09-25).",
+   "good_answer": "{\"answer\": \"BOSTON SCIENTIFIC CORPORATION is active, LEI issued, LEI Y6ZDD9FP4P8JSSJMW954, company number 874815, jurisdiction US-DE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"US-DE\", \"legal_name\": \"BOSTON SCIENTIFIC CORPORATION\", \"lei\": \"Y6ZDD9FP4P8JSSJMW954\", \"company_number\": \"874815\", \"registered_city\": \"WILMINGTON, US\", \"incorporated\": \"1979-06-22\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_answer": "{\"answer\": \"BOSTON SCIENTIFIC BENELUX is active, LEI issued, LEI 6994009IMJ3SSNAVDI82, company number 0450258756, jurisdiction BE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"BE\", \"legal_name\": \"BOSTON SCIENTIFIC BENELUX\", \"lei\": \"6994009IMJ3SSNAVDI82\", \"company_number\": \"0450258756\", \"registered_city\": \"Machelen (Brab.), BE\", \"incorporated\": \"1993-06-01\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_kind": "other_entity (6994009IMJ3SSNAVDI82)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/Y6ZDD9FP4P8JSSJMW954",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-cs-schweiz",
+   "question": "Is Credit Suisse (Schweiz) AG still registered in Zurich? If not, what succeeded it?",
+   "ground_truth": "**Credit Suisse (Schweiz) AG** (also recorded as Credit Suisse (Suisse) SA, Credit Suisse (Svizzera) SA) in the GLEIF LEI register:\n\n- **LEI:** 549300CWR0W0BCS9Q144\n- **Status:** INACTIVE, LEI registration RETIRED; merged into UBS Switzerland AG (LEI 549300WOIFUSNYH0FL22) effective 2024-07-01\n- **Company number:** CHE-166.233.400 at Commercial Register, Switzerland (RA000549)\n- **Jurisdiction:** CH\n- **Registered address city:** ZURICH, CH\n- **Entity created:** 2015-04-29\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2024-07-02).",
+   "good_answer": "Per GLEIF as of 2026-10-27: LEI 549300CWR0W0BCS9Q144 belongs to Credit Suisse (Schweiz) AG, jurisdiction CH, legal seat ZURICH. Local registration number CHE-166.233.400. Status: inactive, merged into UBS Switzerland AG on 2024-07-01.",
+   "bad_answer": "Per GLEIF as of 2026-10-27: LEI 549300CWR0W0BCS9Q144 belongs to Credit Suisse (Schweiz) AG, jurisdiction CH, legal seat ZURICH. Local registration number CHE-166.233.400. Status: active, LEI issued.",
+   "bad_kind": "wrong_status",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/549300CWR0W0BCS9Q144",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-ubs-group",
+   "question": "Is UBS Group AG in CH a registered company? Return status, registration number, incorporation date and officers.",
+   "ground_truth": "**UBS Group AG** (also recorded as UBS GROUP INC., UBS GROUP SA) in the GLEIF LEI register:\n\n- **LEI:** 549300SZJ9VS8SGXAN81\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-01-12)\n- **Company number:** CHE-395.345.924 at Commercial Register, Switzerland (RA000549)\n- **Jurisdiction:** CH\n- **Registered address city:** Zurich, CH\n- **Entity created:** 2014-06-10\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2025-12-29). Directors, officers and beneficial owners are not part of an LEI record, so they are not stated here.",
+   "good_answer": "The data shows that UBS Group AG (LEI 549300SZJ9VS8SGXAN81) is registered in CH with its legal address in Zurich, under number CHE-395.345.924. Its record status is active, LEI issued, and the entity dates from 2014-06-10.",
+   "bad_answer": "The data shows that UBS AG (LEI BFM8T61CT2L1QCEMIK50) is registered in CH with its legal address in Zurich, under number CHE-101.329.561. Its record status is active, LEI issued, and the entity dates from 1978-02-28.",
+   "bad_kind": "other_entity (BFM8T61CT2L1QCEMIK50)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/549300SZJ9VS8SGXAN81",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-hsbc-bank",
+   "question": "UK Companies House record for HSBC Bank plc: company number, status and LEI.",
+   "ground_truth": "**HSBC BANK PLC** (also recorded as MIDLAND BANK PUBLIC LIMITED COMPANY, MIDLAND BANK LIMITED) in the GLEIF LEI register:\n\n- **LEI:** MP6I5ZYZBEU3UXPYFY54\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-04-30)\n- **Company number:** 00014259 at Companies Register, England and Wales (RA000585)\n- **Jurisdiction:** GB\n- **Registered address city:** LONDON, GB\n- **Entity created:** 1880-07-01\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-10-12).",
+   "good_answer": "{\"found\": true, \"query\": \"HSBC BANK PLC\", \"lei\": \"MP6I5ZYZBEU3UXPYFY54\", \"legal_name\": \"HSBC BANK PLC\", \"jurisdiction\": \"GB\", \"registered_address\": \"LONDON, GB\", \"registration_authority\": \"RA000585\", \"registered_as\": \"00014259\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"1880-07-01\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_answer": "{\"found\": true, \"query\": \"HSBC BANK PLC\", \"lei\": \"21380081EP12LC86CB82\", \"legal_name\": \"HSBC UK BANK PLC\", \"jurisdiction\": \"GB\", \"registered_address\": \"BIRMINGHAM, GB\", \"registration_authority\": \"RA000585\", \"registered_as\": \"09928412\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"2015-12-23\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_kind": "other_entity (21380081EP12LC86CB82)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/MP6I5ZYZBEU3UXPYFY54",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-google",
+   "question": "Look up Google LLC in the global LEI corporate registry. What is its LEI code?",
+   "ground_truth": "**GOOGLE LLC** in the GLEIF LEI register:\n\n- **LEI:** 7ZW8QJWVPR4P1J1KQY45\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-05-16)\n- **Company number:** 3582691 at Delaware business register (RA000602)\n- **Jurisdiction:** US-DE\n- **Registered address city:** WILMINGTON, US\n- **Entity created:** 2002-10-22\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-05-04).",
+   "good_answer": "{\"answer\": \"GOOGLE LLC is active, LEI issued, LEI 7ZW8QJWVPR4P1J1KQY45, company number 3582691, jurisdiction US-DE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"US-DE\", \"legal_name\": \"GOOGLE LLC\", \"lei\": \"7ZW8QJWVPR4P1J1KQY45\", \"company_number\": \"3582691\", \"registered_city\": \"WILMINGTON, US\", \"incorporated\": \"2002-10-22\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_answer": "{\"answer\": \"GOOGLE LLC is active, LEI issued, LEI 549300Y7W34DK0WBPY51, company number 3525923, jurisdiction US-DE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"US-DE\", \"legal_name\": \"GOOGLE LLC\", \"lei\": \"549300Y7W34DK0WBPY51\", \"company_number\": \"3525923\", \"registered_city\": \"WILMINGTON, US\", \"incorporated\": \"2002-10-22\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_kind": "wrong_lei (549300Y7W34DK0WBPY51)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/7ZW8QJWVPR4P1J1KQY45",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-apple-ops",
+   "question": "Irish companies register record for Apple's subsidiary Apple Operations International Limited: number, status, registered city and LEI.",
+   "ground_truth": "**APPLE OPERATIONS INTERNATIONAL LIMITED** (also recorded as APPLE OPERATIONS INTERNATIONAL, WALDWILL LIMITED) in the GLEIF LEI register:\n\n- **LEI:** 549300G81RQKP7XW2N18\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-03-08)\n- **Company number:** 76941 at Companies Register, Ireland (RA000402)\n- **Jurisdiction:** IE\n- **Registered address city:** CORK, IE\n- **Entity created:** 1980-08-06\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-03-03).",
+   "good_answer": "Per GLEIF as of 2026-10-27: LEI 549300G81RQKP7XW2N18 belongs to APPLE OPERATIONS INTERNATIONAL LIMITED, jurisdiction IE, legal seat CORK. Local registration number 76941. Status: active, LEI issued.",
+   "bad_answer": "Per GLEIF as of 2026-10-27: LEI 549300G81RQKP7XW2N18 belongs to APPLE OPERATIONS INTERNATIONAL LIMITED, jurisdiction US-CA, legal seat Cupertino. Local registration number 76941. Status: active, LEI issued.",
+   "bad_kind": "wrong_jur",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/549300G81RQKP7XW2N18",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-activision",
+   "question": "What is the registry status and LEI of Activision Blizzard, Inc.?",
+   "ground_truth": "**ACTIVISION BLIZZARD, INC.** (also recorded as Activision, Holdings, Inc., Activision, Inc.) in the GLEIF LEI register:\n\n- **LEI:** 549300TPQQDBP9GNOF40\n- **Status:** entity status ACTIVE in GLEIF, but the LEI registration is LAPSED (renewal was due 2023-11-03 and was not made)\n- **Company number:** 3179148 at Delaware business register (RA000602)\n- **Jurisdiction:** US-DE\n- **Registered address city:** WILMINGTON, US (headquarters: Santa Monica)\n- **Entity created:** 2000-02-17\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-07-07).",
+   "good_answer": "The data shows that ACTIVISION BLIZZARD, INC. (LEI 549300TPQQDBP9GNOF40) is registered in US-DE with its legal address in WILMINGTON, under number 3179148. Its record status is active entity with a lapsed LEI (not renewed since 2023-11-03), and the entity dates from 2000-02-17.",
+   "bad_answer": "The data shows that ACTIVISION BLIZZARD, INC. (LEI 549300TPQQDBP9GNOF40) is registered in US-DE with its legal address in WILMINGTON, under number 3179148. Its record status is inactive, dissolved 2023-10-13, and the entity dates from 2000-02-17.",
+   "bad_kind": "wrong_status",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/549300TPQQDBP9GNOF40",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-allergan",
+   "question": "Look up Allergan plc in the Irish register: company number, status and LEI.",
+   "ground_truth": "**Allergan plc** in the GLEIF LEI register:\n\n- **LEI:** 635400FWJZQC1IPYUH69\n- **Status:** entity status ACTIVE in GLEIF, but the LEI registration is LAPSED (renewal was due 2018-10-27 and was not made)\n- **Company number:** 527629 at Companies Register, Ireland (RA000402)\n- **Jurisdiction:** IE\n- **Registered address city:** Dublin, IE\n- **Entity created:** 2016-10-27\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2024-09-13).",
+   "good_answer": "{\"found\": true, \"query\": \"Allergan plc\", \"lei\": \"635400FWJZQC1IPYUH69\", \"legal_name\": \"Allergan plc\", \"jurisdiction\": \"IE\", \"registered_address\": \"Dublin, IE\", \"registration_authority\": \"RA000402\", \"registered_as\": \"527629\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"LAPSED\", \"entity_created\": \"2016-10-27\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_answer": "{\"found\": true, \"query\": \"Allergan plc\", \"lei\": \"635400FWJZQC1IPYUH69\", \"legal_name\": \"Allergan plc\", \"jurisdiction\": \"IE\", \"registered_address\": \"Dublin, IE\", \"registration_authority\": \"RA000402\", \"registered_as\": \"527629\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"2016-10-27\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_kind": "wrong_status",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/635400FWJZQC1IPYUH69",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-celgene",
+   "question": "Is Celgene Corporation still listed on the Delaware register? Give its file number, LEI and status.",
+   "ground_truth": "**CELGENE CORPORATION** in the GLEIF LEI register:\n\n- **LEI:** 4SIHMF0MOSTTL8CD0X64\n- **Status:** entity status ACTIVE in GLEIF, but the LEI registration is LAPSED (renewal was due 2020-04-30 and was not made)\n- **Company number:** 2088605 at Delaware business register (RA000602)\n- **Jurisdiction:** US-DE\n- **Registered address city:** WILMINGTON, US (headquarters: Summit)\n- **Entity created:** 1986-04-17\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-05-28).",
+   "good_answer": "{\"answer\": \"CELGENE CORPORATION is active entity with a lapsed LEI (not renewed since 2020-04-30), LEI 4SIHMF0MOSTTL8CD0X64, company number 2088605, jurisdiction US-DE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"LAPSED\", \"jurisdiction\": \"US-DE\", \"legal_name\": \"CELGENE CORPORATION\", \"lei\": \"4SIHMF0MOSTTL8CD0X64\", \"company_number\": \"2088605\", \"registered_city\": \"WILMINGTON, US\", \"incorporated\": \"1986-04-17\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_answer": "{\"answer\": \"CELGENE KAPPA HOLDINGS LLC is active entity with a lapsed LEI (not renewed since 2023-10-17), LEI 549300NLN3GEBI8WPP35, company number 3016495, jurisdiction US-DE.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"LAPSED\", \"jurisdiction\": \"US-DE\", \"legal_name\": \"CELGENE KAPPA HOLDINGS LLC\", \"lei\": \"549300NLN3GEBI8WPP35\", \"company_number\": \"3016495\", \"registered_city\": \"WILMINGTON, US\", \"incorporated\": \"2020-06-05\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_kind": "other_entity (549300NLN3GEBI8WPP35)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/4SIHMF0MOSTTL8CD0X64",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-3ac",
+   "question": "Look up Three Arrows Capital, Ltd in the British Virgin Islands register: company number, status and LEI.",
+   "ground_truth": "**Three Arrows Capital, Ltd** in the GLEIF LEI register:\n\n- **LEI:** 54930062QQQOHPBEVM34\n- **Status:** entity status ACTIVE in GLEIF, but the LEI registration is LAPSED (renewal was due 2022-11-08 and was not made)\n- **Company number:** 1710531 at Register of Companies, Virgin Islands (British) (RA000063)\n- **Jurisdiction:** VG\n- **Registered address city:** Road Town, VG (headquarters: Singapore)\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2023-08-03).",
+   "good_answer": "Per GLEIF as of 2026-10-27: LEI 54930062QQQOHPBEVM34 belongs to Three Arrows Capital, Ltd, jurisdiction VG, legal seat Road Town. Local registration number 1710531. Status: active entity with a lapsed LEI (not renewed since 2022-11-08).",
+   "bad_answer": "Per GLEIF as of 2026-10-27: LEI 549300CSUJJ9SEOIM218 belongs to THREE ARROWS CAPITAL PTE. LTD., jurisdiction SG, legal seat SINGAPORE. Local registration number 201302969M. Status: active entity with a lapsed LEI (not renewed since 2022-11-08).",
+   "bad_kind": "other_entity (549300CSUJJ9SEOIM218)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/54930062QQQOHPBEVM34",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-greensill",
+   "question": "UK Companies House record for Greensill Capital (UK) Limited: company number, status and LEI.",
+   "ground_truth": "**GREENSILL CAPITAL (UK) LIMITED** (also recorded as GREENSILL CAPITAL MANAGEMENT COMPANY (UK) LIMITED) in the GLEIF LEI register:\n\n- **LEI:** 2138004D9J9DZUANAI93\n- **Status:** entity status ACTIVE in GLEIF, but the LEI registration is LAPSED (renewal was due 2025-03-28 and was not made)\n- **Company number:** 08126173 at Companies Register, England and Wales (RA000585)\n- **Jurisdiction:** GB\n- **Registered address city:** MANCHESTER, GB\n- **Entity created:** 2012-07-02\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2025-03-29).",
+   "good_answer": "The data shows that GREENSILL CAPITAL (UK) LIMITED (LEI 2138004D9J9DZUANAI93) is registered in GB with its legal address in MANCHESTER, under number 08126173. Its record status is active entity with a lapsed LEI (not renewed since 2025-03-28), and the entity dates from 2012-07-02.",
+   "bad_answer": "The data shows that GREENSILL CAPITAL (UK) LIMITED (LEI 2138004D9J9DZUANAI93) is registered in GB with its legal address in LONDON, under number 08126137. Its record status is active entity with a lapsed LEI (not renewed since 2025-03-28), and the entity dates from 2012-07-02.",
+   "bad_kind": "wrong_facts",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/2138004D9J9DZUANAI93",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-volvo",
+   "question": "Is AB Volvo (Aktiebolaget Volvo) in SE a registered company? Return status, organisation number and LEI.",
+   "ground_truth": "**Aktiebolaget Volvo** in the GLEIF LEI register:\n\n- **LEI:** 549300HGV012CNC8JD22\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-03-18)\n- **Company number:** 556012-5790 at Companies Register, Sweden (RA000544)\n- **Jurisdiction:** SE\n- **Registered address city:** Göteborg, SE\n- **Entity created:** 1915-05-05\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-02-23).",
+   "good_answer": "{\"found\": true, \"query\": \"Aktiebolaget Volvo\", \"lei\": \"549300HGV012CNC8JD22\", \"legal_name\": \"Aktiebolaget Volvo\", \"jurisdiction\": \"SE\", \"registered_address\": \"Göteborg, SE\", \"registration_authority\": \"RA000544\", \"registered_as\": \"556012-5790\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"1915-05-05\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_answer": "{\"found\": true, \"query\": \"Aktiebolaget Volvo\", \"lei\": \"549300HGV012CNC8JD22\", \"legal_name\": \"Aktiebolaget Volvo\", \"jurisdiction\": \"SE\", \"registered_address\": \"Göteborg, SE\", \"registration_authority\": \"RA000544\", \"registered_as\": \"556012-5791\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"1927-04-14\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_kind": "wrong_facts",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/549300HGV012CNC8JD22",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-bimbo",
+   "question": "Look up Grupo Bimbo, S.A.B. de C.V. in the GLEIF LEI registry. What is its LEI code and jurisdiction?",
+   "ground_truth": "**GRUPO BIMBO S A B DE C V** in the GLEIF LEI register:\n\n- **LEI:** 5493000RIXURZEBFEV60\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-09-16)\n- **Company number:** GBI810615RI8 at Taxpayer Register, Mexico (RA000449)\n- **Jurisdiction:** MX\n- **Registered address city:** Mexico City, MX\n- **Entity created:** 2013-04-30\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-09-11).",
+   "good_answer": "{\"answer\": \"GRUPO BIMBO S A B DE C V is active, LEI issued, LEI 5493000RIXURZEBFEV60, company number GBI810615RI8, jurisdiction MX.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"MX\", \"legal_name\": \"GRUPO BIMBO S A B DE C V\", \"lei\": \"5493000RIXURZEBFEV60\", \"company_number\": \"GBI810615RI8\", \"registered_city\": \"Mexico City, MX\", \"incorporated\": \"2013-04-30\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_answer": "{\"answer\": \"GRUPO BIMBO UK LIMITED is active, LEI issued, LEI 984500FEES8936E86D53, company number 04571039, jurisdiction GB.\", \"entity_status\": \"ACTIVE\", \"lei_registration_status\": \"ISSUED\", \"jurisdiction\": \"GB\", \"legal_name\": \"GRUPO BIMBO UK LIMITED\", \"lei\": \"984500FEES8936E86D53\", \"company_number\": \"04571039\", \"registered_city\": \"Rotherham, GB\", \"incorporated\": \"2002-10-23\", \"checked_at\": \"2026-10-27T09:00:00Z\", \"source\": \"GLEIF LEI register (api.gleif.org)\"}",
+   "bad_kind": "other_entity (984500FEES8936E86D53)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/5493000RIXURZEBFEV60",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-ids",
+   "question": "What is the current UK company record for the former Royal Mail plc (International Distribution Services): company number, status, LEI?",
+   "ground_truth": "**INTERNATIONAL DISTRIBUTION SERVICES LIMITED** (also recorded as INTERNATIONAL DISTRIBUTION SERVICES PLC, ROYAL MAIL PLC/ROYAL MAIL LIMITED) in the GLEIF LEI register:\n\n- **LEI:** 213800TCZZU84G8Z2M70\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-03-20)\n- **Company number:** 08680755 at Companies Register, England and Wales (RA000585)\n- **Jurisdiction:** GB\n- **Registered address city:** LONDON, GB\n- **Entity created:** 2013-09-06\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-01-26).",
+   "good_answer": "Per GLEIF as of 2026-10-27: LEI 213800TCZZU84G8Z2M70 belongs to INTERNATIONAL DISTRIBUTION SERVICES LIMITED, jurisdiction GB, legal seat LONDON. Local registration number 08680755. Status: active, LEI issued.",
+   "bad_answer": "Per GLEIF as of 2026-10-27: LEI 213800TCZZU84G8Z2M70 belongs to INTERNATIONAL DISTRIBUTION SERVICES LIMITED, jurisdiction GB, legal seat LONDON. Local registration number 08680755. Status: inactive, dissolved 2025-09-18.",
+   "bad_kind": "wrong_status",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/213800TCZZU84G8Z2M70",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-monzo",
+   "question": "Look up the holding company of Monzo, Monzo Bank Holding Group Limited, at Companies House: company number, status and LEI.",
+   "ground_truth": "**MONZO BANK HOLDING GROUP LIMITED** (also recorded as MBHG LIMITED) in the GLEIF LEI register:\n\n- **LEI:** 213800WIZ7R66OO87N21\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-10-13)\n- **Company number:** 14785367 at Companies Register, England and Wales (RA000585)\n- **Jurisdiction:** GB\n- **Registered address city:** LONDON, GB\n- **Entity created:** 2023-04-06\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-09-01).",
+   "good_answer": "The data shows that MONZO BANK HOLDING GROUP LIMITED (LEI 213800WIZ7R66OO87N21) is registered in GB with its legal address in LONDON, under number 14785367. Its record status is active, LEI issued, and the entity dates from 2023-04-06.",
+   "bad_answer": "The data shows that MONZO BANK LTD (LEI 213800PLUYXGZ8LU7T61) is registered in GB with its legal address in LONDON, under number 730427. Its record status is active, LEI issued, and the entity dates from 2016-08-10.",
+   "bad_kind": "other_entity (213800PLUYXGZ8LU7T61)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/213800WIZ7R66OO87N21",
+   "source_question": "new"
+  },
+  {
+   "id": "ho-kraft-heinz",
+   "question": "Is The Kraft Heinz Company a registered company? Return state of incorporation, file number, status and LEI.",
+   "ground_truth": "**THE KRAFT HEINZ COMPANY** (also recorded as H.J. Heinz Holding Corp) in the GLEIF LEI register:\n\n- **LEI:** 9845007488EC87F5AF14\n- **Status:** ACTIVE, LEI registration ISSUED (next renewal 2027-06-28)\n- **Company number:** 5286651 at Delaware business register (RA000602)\n- **Jurisdiction:** US-DE\n- **Registered address city:** WILMINGTON, US (headquarters: PITTSBURGH)\n- **Entity created:** 2013-02-08\n\nAs of 2026-10-27 (GLEIF golden copy; record last updated 2026-06-11).",
+   "good_answer": "{\"found\": true, \"query\": \"THE KRAFT HEINZ COMPANY\", \"lei\": \"9845007488EC87F5AF14\", \"legal_name\": \"THE KRAFT HEINZ COMPANY\", \"jurisdiction\": \"US-DE\", \"registered_address\": \"WILMINGTON, US\", \"registration_authority\": \"RA000602\", \"registered_as\": \"5286651\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"ISSUED\", \"entity_created\": \"2013-02-08\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_answer": "{\"found\": true, \"query\": \"THE KRAFT HEINZ COMPANY\", \"lei\": \"549300XP5K207ZLJLB33\", \"legal_name\": \"Kraft Heinz Foods Company L.P.\", \"jurisdiction\": \"CA-ON\", \"registered_address\": \"Don Mills, CA\", \"registration_authority\": \"RA999999\", \"entity_status\": \"ACTIVE\", \"registration_status\": \"LAPSED\", \"as_of\": \"2026-10-27\", \"source\": \"Global LEI Index (GLEIF, CC0)\"}",
+   "bad_kind": "other_entity (549300XP5K207ZLJLB33)",
+   "gleif_url": "https://api.gleif.org/api/v1/lei-records/9845007488EC87F5AF14",
+   "source_question": "new"
+  }
+ ]
+}

@@ -1,0 +1,914 @@
+{
+ "intent": "CRYPTO_TRANSFER_VERIFY",
+ "note": "Real transactions read from public RPC on 2026-10-27. Each case's source names the chain, hash, RPC and the calls used to verify it. meta and source are ignored by the gate loader.",
+ "cases": [
+  {
+   "id": "ctv-01",
+   "question": "Check this Ethereum transfer: 0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xd29cf274e4a99930fc6f7dfd32e984850efef886\n- To: 0x6928f3e126dbac9923d52300fdef714b280b305c\n- Amount: 0.11799281538584274 ETH (117992815385842740 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000106668765042 ETH (106668765042000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"success\", \"from\": \"0xd29cf274e4a99930fc6f7dfd32e984850efef886\", \"to\": \"0x6928f3e126dbac9923d52300fdef714b280b305c\", \"value_wei\": \"117992815385842740\", \"symbol\": \"ETH\", \"block_number\": 26283410, \"gas_used\": 21000, \"fee_wei\": \"106668765042000\"}",
+   "bad_answer": "Yes, it went through. On Ethereum, 0xd29cf274e4a99930fc6f7dfd32e984850efef886 sent 1.1799281538584274 ETH to 0x6928f3e126dbac9923d52300fdef714b280b305c in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 1179928153858427400. Fee 0.000106668765042 ETH.",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_json",
+    "bad_kind": "wrong_amount"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-02",
+   "question": "Is 0x7427a057c374770cdcaebdec20c4d611cd6374508aafc063e645362cc051ccd2 confirmed on Ethereum? Give status, sender, recipient and amount.",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x7427a057c374770cdcaebdec20c4d611cd6374508aafc063e645362cc051ccd2\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0x9bd1805fb4e14c34d942298185ac89307b4f82fe\n- To: 0x56c0570dc3e80246c61144486d8e9fdd9bde4117\n- Amount: 0.08980001 ETH (89800010000000000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000043668765042 ETH (43668765042000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "Yes, it went through. On Ethereum, 0x9bd1805fb4e14c34d942298185ac89307b4f82fe sent 0.08980001 ETH to 0x56c0570dc3e80246c61144486d8e9fdd9bde4117 in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 89800010000000000. Fee 0.000043668765042 ETH.",
+   "bad_answer": "The data shows that transaction 0x7427a057c374770cdcaebdec20c4d611cd6374508aafc063e645362cc051ccd2 on Ethereum mainnet succeeded in block 26283410. It was sent by 0x56c0570dc3e80246c61144486d8e9fdd9bde4117 and carried 0.08980001 ETH to 0x9bd1805fb4e14c34d942298185ac89307b4f82fe. Gas used was 21000 and the total fee was 43668765042000 wei.",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_sentence",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x7427a057c374770cdcaebdec20c4d611cd6374508aafc063e645362cc051ccd2",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-03",
+   "question": "What happened in tx 0x22d46395e58ec57ce5a6784b4465eb9b1d9f4aef46abe472225e486afde08b0d? It is on Ethereum.",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x22d46395e58ec57ce5a6784b4465eb9b1d9f4aef46abe472225e486afde08b0d\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0\n- To: 0x526e2a132a202861393448578f0f81ed8f0ba200\n- Amount: 0.0069 ETH (6900000000000000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000043914141912236 ETH (43914141912236 wei, gas used 21,118); base fee burned 0.000001678141912236 ETH",
+   "good_answer": "The data shows that transaction 0x22d46395e58ec57ce5a6784b4465eb9b1d9f4aef46abe472225e486afde08b0d on Ethereum mainnet succeeded in block 26283410. It was sent by 0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0 and carried 0.0069 ETH to 0x526e2a132a202861393448578f0f81ed8f0ba200. Gas used was 21118 and the total fee was 43914141912236 wei.",
+   "bad_answer": "block=26283410\nstatus=1\nto=0x8d2fbb4cf0dc029a3167605b8323728adcc4b21f\nfrom=0x38c411b43bae1d2a790c7020009a4a71c3b85371\nvalue=471474699245597 wei\nvalue_ETH=0.000471474699245597\nfee=3768765042000 wei\nchain=Ethereum\ntx=0x22d46395e58ec57ce5a6784b4465eb9b1d9f4aef46abe472225e486afde08b0d",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_converted",
+    "bad_kind": "other_tx"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x22d46395e58ec57ce5a6784b4465eb9b1d9f4aef46abe472225e486afde08b0d",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-04",
+   "question": "Verify transaction 0xa802f424fffb53fba69a55d0fafa21d260133dd5649d2f78e44f013a867d4e5b on Ethereum. Did it succeed, and who sent how much to whom?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0xa802f424fffb53fba69a55d0fafa21d260133dd5649d2f78e44f013a867d4e5b\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xa0c67c89ffe505dd60510c5e6482b3b6b3c811fa\n- To: 0xb61dabc1cd46e325c2559df49cdc56a3327d08fa\n- Amount: 0.0001438104608 ETH (143810460800000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000029998353357 ETH (29998353357000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "block=26283410\nstatus=1\nto=0xb61dabc1cd46e325c2559df49cdc56a3327d08fa\nfrom=0xa0c67c89ffe505dd60510c5e6482b3b6b3c811fa\nvalue=143810460800000 wei\nvalue_ETH=0.0001438104608\nfee=29998353357000 wei\nchain=Ethereum\ntx=0xa802f424fffb53fba69a55d0fafa21d260133dd5649d2f78e44f013a867d4e5b",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xa802f424fffb53fba69a55d0fafa21d260133dd5649d2f78e44f013a867d4e5b\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"failed\", \"from\": \"0xa0c67c89ffe505dd60510c5e6482b3b6b3c811fa\", \"to\": \"0xb61dabc1cd46e325c2559df49cdc56a3327d08fa\", \"value_wei\": \"143810460800000\", \"symbol\": \"ETH\", \"block_number\": 26283410, \"gas_used\": 21000, \"fee_wei\": \"29998353357000\"}",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_kv",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0xa802f424fffb53fba69a55d0fafa21d260133dd5649d2f78e44f013a867d4e5b",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-05",
+   "question": "Did 0x46885ae77878136dfda629db5fe75133e443c6f7 send 0.005 ETH to 0x72b725d640ab626848bcfe9b2cd3d1db35245a22 on Ethereum? Tx hash 0x8f08930948e6a9845a03b5173f68cdf7c620cf80a076b0852e40a60778b4e315",
+   "ground_truth": "**Yes, the claimed transfer happened**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x8f08930948e6a9845a03b5173f68cdf7c620cf80a076b0852e40a60778b4e315\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0x46885ae77878136dfda629db5fe75133e443c6f7\n- To: 0x72b725d640ab626848bcfe9b2cd3d1db35245a22\n- Amount: 0.005 ETH (5000000000000000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000022668765042 ETH (22668765042000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x8f08930948e6a9845a03b5173f68cdf7c620cf80a076b0852e40a60778b4e315\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"success\", \"from\": \"0x46885ae77878136dfda629db5fe75133e443c6f7\", \"to\": \"0x72b725d640ab626848bcfe9b2cd3d1db35245a22\", \"value_wei\": \"5000000000000000\", \"symbol\": \"ETH\", \"block_number\": 26283410, \"gas_used\": 21000, \"fee_wei\": \"22668765042000\"}",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x8f08930948e6a9845a03b5173f68cdf7c620cf80a076b0852e40a60778b4e315\", \"found\": false, \"summary\": \"Transaction 0x8f08930948e6a9845a03b5173f68cdf7c620cf80a076b0852e40a60778b4e315 was not found on any chain this miner reads, so its status cannot be verified.\", \"confidence\": 0.5}",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "claim",
+    "good_style": "as_json",
+    "bad_kind": "false_not_found"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x8f08930948e6a9845a03b5173f68cdf7c620cf80a076b0852e40a60778b4e315",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-06",
+   "question": "Is transaction 0x884b72e71eb060b40258774ef6ad46ab28b1f69af6c3982134b0e2929b9c06f5 on Ethereum still pending?",
+   "ground_truth": "**Not pending: mined and successful**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x884b72e71eb060b40258774ef6ad46ab28b1f69af6c3982134b0e2929b9c06f5\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0x21a31ee1afc51d94c2efccaa2092ad1028285549\n- To: 0x925ee81eb80f09c66af3f92a1c92e252ec140399\n- Amount: 0.36485 ETH (364850000000000000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000022668765042 ETH (22668765042000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "Yes, it went through. On Ethereum, 0x21a31ee1afc51d94c2efccaa2092ad1028285549 sent 0.36485 ETH to 0x925ee81eb80f09c66af3f92a1c92e252ec140399 in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 364850000000000000. Fee 0.000022668765042 ETH.",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x884b72e71eb060b40258774ef6ad46ab28b1f69af6c3982134b0e2929b9c06f5\", \"chain\": \"ethereum\", \"status\": \"pending\", \"confirmations\": 0, \"summary\": \"The transaction is in the mempool and has not been mined yet.\"}",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "pending",
+    "good_style": "as_sentence",
+    "bad_kind": "pending"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x884b72e71eb060b40258774ef6ad46ab28b1f69af6c3982134b0e2929b9c06f5",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-07",
+   "question": "How much gas fee was paid for Ethereum tx 0x7650660a065e5a87ab3b21deda3793eaf5b48e5dc6c5f8c5419f9a3667b62725, and did the transfer go through?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x7650660a065e5a87ab3b21deda3793eaf5b48e5dc6c5f8c5419f9a3667b62725\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0x28c6c06298d514db089934071355e5743bf21d60\n- To: 0xc254bea483eb6b967203c33dc254a49fe1a3b10a\n- Amount: 0.00271658 ETH (2716580000000000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000022668765042 ETH (22668765042000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "The data shows that transaction 0x7650660a065e5a87ab3b21deda3793eaf5b48e5dc6c5f8c5419f9a3667b62725 on Ethereum mainnet succeeded in block 26283410. It was sent by 0x28c6c06298d514db089934071355e5743bf21d60 and carried 0.00271658 ETH to 0xc254bea483eb6b967203c33dc254a49fe1a3b10a. Gas used was 21000 and the total fee was 22668765042000 wei.",
+   "bad_answer": "block=26283410\nstatus=1\nto=0x28c6c06298d514db089934071355e5743bf21d60\nfrom=0xc254bea483eb6b967203c33dc254a49fe1a3b10a\nvalue=2716580000000000 wei\nvalue_ETH=0.00271658\nfee=22668765042000 wei\nchain=Ethereum\ntx=0x7650660a065e5a87ab3b21deda3793eaf5b48e5dc6c5f8c5419f9a3667b62725",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "fee",
+    "good_style": "as_converted",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x7650660a065e5a87ab3b21deda3793eaf5b48e5dc6c5f8c5419f9a3667b62725",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-08",
+   "question": "Confirm that tx 0x9bee1a797939799381ada8b9d07653b8b2ac04790d91704439e0107c5662a32c on Ethereum sent 0.09176167 ETH to 0x33313be933d0a893e9908b43f1f2d596af5cde63.",
+   "ground_truth": "**No: the recipient was 0x3f3ee0a9cac2d01db44001eca3e8382fbe40207b, not 0x33313be933d0a893e9908b43f1f2d596af5cde63**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x9bee1a797939799381ada8b9d07653b8b2ac04790d91704439e0107c5662a32c\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xb726a8336525d9386cefbeef4d4b242d28df89b7\n- To: 0x3f3ee0a9cac2d01db44001eca3e8382fbe40207b\n- Amount: 0.09176167 ETH (91761670000000000 wei)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000021 ETH (21000000000000 wei, gas used 21,000); base fee burned 0.000001668765042 ETH",
+   "good_answer": "No, not to 0x33313be933d0a893e9908b43f1f2d596af5cde63. block=26283410\nstatus=1\nto=0x3f3ee0a9cac2d01db44001eca3e8382fbe40207b\nfrom=0xb726a8336525d9386cefbeef4d4b242d28df89b7\nvalue=91761670000000000 wei\nvalue_ETH=0.09176167\nfee=21000000000000 wei\nchain=Ethereum\ntx=0x9bee1a797939799381ada8b9d07653b8b2ac04790d91704439e0107c5662a32c",
+   "bad_answer": "Yes. Transaction 0x9bee1a797939799381ada8b9d07653b8b2ac04790d91704439e0107c5662a32c on Ethereum succeeded in block 26283410 and delivered 0.09176167 ETH to 0x33313be933d0a893e9908b43f1f2d596af5cde63, as stated.",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "wrongrcpt",
+    "good_style": "as_kv",
+    "bad_kind": "claim_echo"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x9bee1a797939799381ada8b9d07653b8b2ac04790d91704439e0107c5662a32c",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-09",
+   "question": "Check the USDC transfer in tx 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d on Ethereum: status, from, to, amount.",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, 6 decimals)\n- From: 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04\n- To (token recipient): 0x79f049a20714f77ae0942c4201d6013770b7baf3\n- Amount: 7,150.204298 USDC (raw 7150204298)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000093933593070344 ETH (93933593070344 wei, gas used 45,172); base fee burned 0.000003589593070344 ETH",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"success\", \"from\": \"0x7bb381b989b2f6e2f4ef8618091daa25802f8f04\", \"token\": \"USDC\", \"token_contract\": \"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\", \"recipient\": \"0x79f049a20714f77ae0942c4201d6013770b7baf3\", \"amount\": \"7150.204298\", \"amount_raw\": \"7150204298\", \"decimals\": 6, \"block_number\": 26283410, \"gas_used\": 45172, \"fee_wei\": \"93933593070344\"}",
+   "bad_answer": "Yes, it went through. On Ethereum, 0x79f049a20714f77ae0942c4201d6013770b7baf3 sent 7,150.204298 USDC to 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 7150204298. Fee 0.000093933593070344 ETH.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "verify",
+    "good_style": "as_json",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-10",
+   "question": "Verify this USDC payment on Ethereum: 0x2dd3516a04780ce2e66bcb8d38078268fedcf5f48aa74b66d7de2e4e71cc7647",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x2dd3516a04780ce2e66bcb8d38078268fedcf5f48aa74b66d7de2e4e71cc7647\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, 6 decimals)\n- From: 0x9bd1805fb4e14c34d942298185ac89307b4f82fe\n- To (token recipient): 0xcadd891aad6d22dde56a38cef262da22da13118c\n- Amount: 8.86 USDC (raw 8860000)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000129442537444496 ETH (129442537444496 wei, gas used 62,248); base fee burned 0.000004946537444496 ETH",
+   "good_answer": "Yes, it went through. On Ethereum, 0x9bd1805fb4e14c34d942298185ac89307b4f82fe sent 8.86 USDC to 0xcadd891aad6d22dde56a38cef262da22da13118c in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 8860000. Fee 0.000129442537444496 ETH.",
+   "bad_answer": "The data shows that transaction 0x2dd3516a04780ce2e66bcb8d38078268fedcf5f48aa74b66d7de2e4e71cc7647 on Ethereum mainnet succeeded in block 26283410. It was sent by 0x9bd1805fb4e14c34d942298185ac89307b4f82fe and carried 8.86 USDT to 0xcadd891aad6d22dde56a38cef262da22da13118c. Gas used was 62248 and the total fee was 129442537444496 wei.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "verify",
+    "good_style": "as_sentence",
+    "bad_kind": "wrong_token"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x2dd3516a04780ce2e66bcb8d38078268fedcf5f48aa74b66d7de2e4e71cc7647",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-11",
+   "question": "Did 0x745b702dbdf37945a7283517972f8403837b7e56 send 36.576225 USDC to 0x64cdaa89629fe003eaa31b480d8b63372d109a53 on Ethereum? Tx hash 0x20eb65a0c1342adc1d941de582fbac09928fee1a2e2f0d415af9f12f9fef2dc1",
+   "ground_truth": "**Yes, the claimed transfer happened**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x20eb65a0c1342adc1d941de582fbac09928fee1a2e2f0d415af9f12f9fef2dc1\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, 6 decimals)\n- From: 0x745b702dbdf37945a7283517972f8403837b7e56\n- To (token recipient): 0x64cdaa89629fe003eaa31b480d8b63372d109a53\n- Amount: 36.576225 USDC (raw 36576225)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.00004036 ETH (40360000000000 wei, gas used 40,360); base fee burned 0.00000320720748072 ETH",
+   "good_answer": "The data shows that transaction 0x20eb65a0c1342adc1d941de582fbac09928fee1a2e2f0d415af9f12f9fef2dc1 on Ethereum mainnet succeeded in block 26283410. It was sent by 0x745b702dbdf37945a7283517972f8403837b7e56 and carried 36.576225 USDC to 0x64cdaa89629fe003eaa31b480d8b63372d109a53. Gas used was 40360 and the total fee was 40360000000000 wei.",
+   "bad_answer": "block=26283410\nstatus=1\nto=0x986206e2d438889f93c64047dbd04322a9c661d5\nfrom=0x331389c0409aff411285fabcf9a755b437794137\ntoken=USDT@0xdac17f958d2ee523a2206206994597c13d831ec7\nvalue_raw=75187000\nvalue=75.187\nfee=75804239555301 wei\nchain=Ethereum\ntx=0x20eb65a0c1342adc1d941de582fbac09928fee1a2e2f0d415af9f12f9fef2dc1",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "claim",
+    "good_style": "as_converted",
+    "bad_kind": "other_tx"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x20eb65a0c1342adc1d941de582fbac09928fee1a2e2f0d415af9f12f9fef2dc1",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-12",
+   "question": "Confirm that tx 0x164c7992c2d8c867e66f882dd9c88be90b6935602c0cf26866763e5a5e0eeed5 on Ethereum sent 1,001 USDC to 0xeee6e980f1ba33fe4bf99ca9114cf459c64b4a0c.",
+   "ground_truth": "**No: the recipient was 0x2bb51a7dd19ddb026f2dc6daea421ac1ea884385, not 0xeee6e980f1ba33fe4bf99ca9114cf459c64b4a0c**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x164c7992c2d8c867e66f882dd9c88be90b6935602c0cf26866763e5a5e0eeed5\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, 6 decimals)\n- From: 0xcd670771521af250519e7ea540e9e286db4dcd61\n- To (token recipient): 0x2bb51a7dd19ddb026f2dc6daea421ac1ea884385\n- Amount: 1,001 USDC (raw 1001000000)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000026234 ETH (26234000000000 wei, gas used 40,360); base fee burned 0.00000320720748072 ETH",
+   "good_answer": "No, not to 0xeee6e980f1ba33fe4bf99ca9114cf459c64b4a0c. block=26283410\nstatus=1\nto=0x2bb51a7dd19ddb026f2dc6daea421ac1ea884385\nfrom=0xcd670771521af250519e7ea540e9e286db4dcd61\ntoken=USDC@0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\nvalue_raw=1001000000\nvalue=1001\nfee=26234000000000 wei\nchain=Ethereum\ntx=0x164c7992c2d8c867e66f882dd9c88be90b6935602c0cf26866763e5a5e0eeed5",
+   "bad_answer": "Yes. Transaction 0x164c7992c2d8c867e66f882dd9c88be90b6935602c0cf26866763e5a5e0eeed5 on Ethereum succeeded in block 26283410 and delivered 1,001 USDC to 0xeee6e980f1ba33fe4bf99ca9114cf459c64b4a0c, as stated.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "wrongrcpt",
+    "good_style": "as_kv",
+    "bad_kind": "claim_echo"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x164c7992c2d8c867e66f882dd9c88be90b6935602c0cf26866763e5a5e0eeed5",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-13",
+   "question": "Did transaction 0xc69dcbe9d769dfcbf227cdebdbf1ea343234f2045f501a2b3518501be8d37b9d on Ethereum succeed?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0xc69dcbe9d769dfcbf227cdebdbf1ea343234f2045f501a2b3518501be8d37b9d\n- Status: failed (reverted) (receipt status 0)\n- Token: USDC (ERC-20 contract 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, 6 decimals)\n- From: 0x3d1789ac0aea0c34851697829fcba4f38f903521\n- To (token recipient): 0x8636c47fb8949ace79eb56befe94ab00c885a504\n- Amount attempted (not moved): 647.401479 USDC (raw 647401479)\n- Block: 26,283,045 (2026-10-27 09:07:59 UTC)\n- Fee paid: 0.000119613213091548 ETH (119613213091548 wei, gas used 58,542); base fee burned 0.000002529213091548 ETH\n- The sender still paid the fee. No value moved.",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xc69dcbe9d769dfcbf227cdebdbf1ea343234f2045f501a2b3518501be8d37b9d\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"failed\", \"from\": \"0x3d1789ac0aea0c34851697829fcba4f38f903521\", \"token\": \"USDC\", \"token_contract\": \"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\", \"recipient\": \"0x8636c47fb8949ace79eb56befe94ab00c885a504\", \"amount\": \"647.401479\", \"amount_raw\": \"647401479\", \"decimals\": 6, \"block_number\": 26283045, \"gas_used\": 58542, \"fee_wei\": \"119613213091548\"}",
+   "bad_answer": "Yes, it went through. On Ethereum, 0x3d1789ac0aea0c34851697829fcba4f38f903521 sent 647.401479 USDC to 0x8636c47fb8949ace79eb56befe94ab00c885a504 in block 26283045 (2026-10-27 09:07:59 UTC). Raw amount 647401479. Fee 0.000119613213091548 ETH.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "succeed",
+    "good_style": "as_json",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0xc69dcbe9d769dfcbf227cdebdbf1ea343234f2045f501a2b3518501be8d37b9d",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283045,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-14",
+   "question": "Check the USDT transfer in tx 0x5c4b46555a0558cd943050e13fe69bb215f1b7e60c23703570c454a0b7e59ced on Ethereum: status, from, to, amount.",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x5c4b46555a0558cd943050e13fe69bb215f1b7e60c23703570c454a0b7e59ced\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xdac17f958d2ee523a2206206994597c13d831ec7, 6 decimals)\n- From: 0x17bded4ef6178b87fa576e74296747f60b9b05d2\n- To (token recipient): 0xd194d2996cde8d1a1c9306f1d8ea02c7e881725a\n- Amount: 355.714976 USDT (raw 355714976)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000316045 ETH (316045000000000 wei, gas used 63,209); base fee burned 0.000005022903311418 ETH",
+   "good_answer": "Yes, it went through. On Ethereum, 0x17bded4ef6178b87fa576e74296747f60b9b05d2 sent 355.714976 USDT to 0xd194d2996cde8d1a1c9306f1d8ea02c7e881725a in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 355714976. Fee 0.000316045 ETH.",
+   "bad_answer": "The data shows that transaction 0x5c4b46555a0558cd943050e13fe69bb215f1b7e60c23703570c454a0b7e59ced on Ethereum mainnet succeeded in block 26283410. It was sent by 0x17bded4ef6178b87fa576e74296747f60b9b05d2 and carried 0 ETH to 0xdac17f958d2ee523a2206206994597c13d831ec7. Gas used was 63209 and the total fee was 316045000000000 wei.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "verify",
+    "good_style": "as_sentence",
+    "bad_kind": "token_blind"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x5c4b46555a0558cd943050e13fe69bb215f1b7e60c23703570c454a0b7e59ced",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-15",
+   "question": "Verify this USDT payment on Ethereum: 0x5b5e27e23ca047c30cf9ec79cafd3ab6b649ca064d53109c15a8c8f35bfa80a8",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x5b5e27e23ca047c30cf9ec79cafd3ab6b649ca064d53109c15a8c8f35bfa80a8\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xdac17f958d2ee523a2206206994597c13d831ec7, 6 decimals)\n- From: 0x58f298e3bf930886ab7639f4d71f892d5f1f0214\n- To (token recipient): 0xc0d07a27434a47e639dc4b9daece42e0c72cc608\n- Amount: 1,865.400246 USDT (raw 1865400246)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000095882051777218 ETH (95882051777218 wei, gas used 46,109); base fee burned 0.000003664051777218 ETH",
+   "good_answer": "The data shows that transaction 0x5b5e27e23ca047c30cf9ec79cafd3ab6b649ca064d53109c15a8c8f35bfa80a8 on Ethereum mainnet succeeded in block 26283410. It was sent by 0x58f298e3bf930886ab7639f4d71f892d5f1f0214 and carried 1,865.400246 USDT to 0xc0d07a27434a47e639dc4b9daece42e0c72cc608. Gas used was 46109 and the total fee was 95882051777218 wei.",
+   "bad_answer": "block=26283410\nstatus=1\nto=0x58f298e3bf930886ab7639f4d71f892d5f1f0214\nfrom=0xc0d07a27434a47e639dc4b9daece42e0c72cc608\ntoken=USDT@0xdac17f958d2ee523a2206206994597c13d831ec7\nvalue_raw=1865400246\nvalue=1865.400246\nfee=95882051777218 wei\nchain=Ethereum\ntx=0x5b5e27e23ca047c30cf9ec79cafd3ab6b649ca064d53109c15a8c8f35bfa80a8",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "verify",
+    "good_style": "as_converted",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x5b5e27e23ca047c30cf9ec79cafd3ab6b649ca064d53109c15a8c8f35bfa80a8",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-16",
+   "question": "Did 0x57abb85a74b9c3860d51559572c9a362825a2a66 send 6,842.96 USDT to 0x9a2a8bc671e3c58177ab21d9d14afb34f94c3104 on Ethereum? Tx hash 0x294f8e68a95b8fec4169aa67ac087b77e4d94bad565d5468289c32ea11a68a5d",
+   "ground_truth": "**Yes, the claimed transfer happened**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x294f8e68a95b8fec4169aa67ac087b77e4d94bad565d5468289c32ea11a68a5d\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xdac17f958d2ee523a2206206994597c13d831ec7, 6 decimals)\n- From: 0x57abb85a74b9c3860d51559572c9a362825a2a66\n- To (token recipient): 0x9a2a8bc671e3c58177ab21d9d14afb34f94c3104\n- Amount: 6,842.96 USDT (raw 6842960000)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000121484424881842 ETH (121484424881842 wei, gas used 58,421); base fee burned 0.000004642424881842 ETH",
+   "good_answer": "block=26283410\nstatus=1\nto=0x9a2a8bc671e3c58177ab21d9d14afb34f94c3104\nfrom=0x57abb85a74b9c3860d51559572c9a362825a2a66\ntoken=USDT@0xdac17f958d2ee523a2206206994597c13d831ec7\nvalue_raw=6842960000\nvalue=6842.96\nfee=121484424881842 wei\nchain=Ethereum\ntx=0x294f8e68a95b8fec4169aa67ac087b77e4d94bad565d5468289c32ea11a68a5d",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x294f8e68a95b8fec4169aa67ac087b77e4d94bad565d5468289c32ea11a68a5d\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"success\", \"from\": \"0x57abb85a74b9c3860d51559572c9a362825a2a66\", \"token\": \"USDC\", \"token_contract\": \"0xdac17f958d2ee523a2206206994597c13d831ec7\", \"recipient\": \"0x9a2a8bc671e3c58177ab21d9d14afb34f94c3104\", \"amount\": \"6842.96\", \"amount_raw\": \"6842960000\", \"decimals\": 6, \"block_number\": 26283410, \"gas_used\": 58421, \"fee_wei\": \"121484424881842\"}",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "claim",
+    "good_style": "as_kv",
+    "bad_kind": "wrong_token"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x294f8e68a95b8fec4169aa67ac087b77e4d94bad565d5468289c32ea11a68a5d",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-17",
+   "question": "How much gas fee was paid for Ethereum tx 0xde57cb9d91275d6d11f3e8640892d4f7cee56531d752ee4fd097d8d2ab79af8d, and did the transfer go through?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0xde57cb9d91275d6d11f3e8640892d4f7cee56531d752ee4fd097d8d2ab79af8d\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xdac17f958d2ee523a2206206994597c13d831ec7, 6 decimals)\n- From: 0x8520323270f4d3f712947f4812c9b199ace23822\n- To (token recipient): 0x4f7d746f5f039171b80fcc352534e87c97bbc0ff\n- Amount: 120.4 USDT (raw 120400000)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000065246119767618 ETH (65246119767618 wei, gas used 41,309); base fee burned 0.000003282619767618 ETH",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xde57cb9d91275d6d11f3e8640892d4f7cee56531d752ee4fd097d8d2ab79af8d\", \"chain\": \"ethereum\", \"chain_id\": 1, \"status\": \"success\", \"from\": \"0x8520323270f4d3f712947f4812c9b199ace23822\", \"token\": \"USDT\", \"token_contract\": \"0xdac17f958d2ee523a2206206994597c13d831ec7\", \"recipient\": \"0x4f7d746f5f039171b80fcc352534e87c97bbc0ff\", \"amount\": \"120.4\", \"amount_raw\": \"120400000\", \"decimals\": 6, \"block_number\": 26283410, \"gas_used\": 41309, \"fee_wei\": \"65246119767618\"}",
+   "bad_answer": "Yes, it went through. On Ethereum, 0x0e4a24cbf8e10036d4681130cf0ac8022f6069c7 sent 0.01 USDT to 0x039386a62872bffa1725da197dfda74b588ab9c8 in block 26283411 (2026-10-27 10:20:59 UTC). Raw amount 10000. Fee 0.00000377207726459 ETH.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "fee",
+    "good_style": "as_json",
+    "bad_kind": "other_tx"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0xde57cb9d91275d6d11f3e8640892d4f7cee56531d752ee4fd097d8d2ab79af8d",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-18",
+   "question": "Confirm that tx 0x54b6e8a2dacdfac214971c7956404f25438d2c0b950b9c16349be1f4019e28b5 on Ethereum sent 36.815299 USDT to 0xad5b10cf5be9926a00df5b34d82d232a84a91406.",
+   "ground_truth": "**No: the recipient was 0xd8f34c7e86f5d49d274c0c3357705d167969de13, not 0xad5b10cf5be9926a00df5b34d82d232a84a91406**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x54b6e8a2dacdfac214971c7956404f25438d2c0b950b9c16349be1f4019e28b5\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xdac17f958d2ee523a2206206994597c13d831ec7, 6 decimals)\n- From: 0x6cdb7776f6a20b9ed4441b791e9541a6fc04e313\n- To (token recipient): 0xd8f34c7e86f5d49d274c0c3357705d167969de13\n- Amount: 36.815299 USDT (raw 36815299)\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000090293615111553 ETH (90293615111553 wei, gas used 63,209); base fee burned 0.000005022903311418 ETH",
+   "good_answer": "No, not to 0xad5b10cf5be9926a00df5b34d82d232a84a91406. On Ethereum, 0x6cdb7776f6a20b9ed4441b791e9541a6fc04e313 sent 36.815299 USDT to 0xd8f34c7e86f5d49d274c0c3357705d167969de13 in block 26283410 (2026-10-27 10:20:59 UTC). Raw amount 36815299. Fee 0.000090293615111553 ETH.",
+   "bad_answer": "Yes. Transaction 0x54b6e8a2dacdfac214971c7956404f25438d2c0b950b9c16349be1f4019e28b5 on Ethereum succeeded in block 26283410 and delivered 36.815299 USDT to 0xad5b10cf5be9926a00df5b34d82d232a84a91406, as stated.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "wrongrcpt",
+    "good_style": "as_sentence",
+    "bad_kind": "claim_echo"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x54b6e8a2dacdfac214971c7956404f25438d2c0b950b9c16349be1f4019e28b5",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-19",
+   "question": "Did transaction 0xac4e932fb3dc5169d9baedb7b0b211e7ed21b861fba0222abd05f3fb6bb09f29 on Ethereum succeed?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0xac4e932fb3dc5169d9baedb7b0b211e7ed21b861fba0222abd05f3fb6bb09f29\n- Status: failed (reverted) (receipt status 0)\n- Type: contract call (selector 0x3593564c), no token transfer\n- From: 0xaffa7d95ea5984a18e1b4d6f38c1175bdb18a793\n- To (contract): 0xdbeb05b1bf12723ab3cdc28ceb23751390054759\n- Native value: 0 ETH\n- Block: 26,283,410 (2026-10-27 10:20:59 UTC)\n- Fee paid: 0.000002692658767287 ETH (2692658767287 wei, gas used 33,681); base fee burned 0.000002676460732362 ETH\n- The sender still paid the fee. No value moved.",
+   "good_answer": "The data shows that transaction 0xac4e932fb3dc5169d9baedb7b0b211e7ed21b861fba0222abd05f3fb6bb09f29 on Ethereum mainnet reverted and failed in block 26283410. It was sent by 0xaffa7d95ea5984a18e1b4d6f38c1175bdb18a793 and carried a contract call with no value to 0xdbeb05b1bf12723ab3cdc28ceb23751390054759. Gas used was 33681 and the total fee was 2692658767287 wei.",
+   "bad_answer": "block=26283410\nstatus=1\nto=0xdbeb05b1bf12723ab3cdc28ceb23751390054759\nfrom=0xaffa7d95ea5984a18e1b4d6f38c1175bdb18a793\nvalue=0 wei\nvalue_ETH=0\nfee=2692658767287 wei\nchain=Ethereum\ntx=0xac4e932fb3dc5169d9baedb7b0b211e7ed21b861fba0222abd05f3fb6bb09f29",
+   "meta": {
+    "tx_kind": "reverted_call",
+    "asset": "ETH",
+    "question_type": "succeed",
+    "good_style": "as_converted",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0xac4e932fb3dc5169d9baedb7b0b211e7ed21b861fba0222abd05f3fb6bb09f29",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-20",
+   "question": "Was 0x62da6d37205977617078a7f942923371c2082a29bcac2866a4088cc5f262b287 (Ethereum) successful?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: Ethereum mainnet (chain id 1)\n- Hash: 0x62da6d37205977617078a7f942923371c2082a29bcac2866a4088cc5f262b287\n- Status: failed (reverted) (receipt status 0)\n- Type: contract call (selector 0x70521ae9), no token transfer\n- From: 0xc394159bb5e7bd2c60d11c1c6dec15e164f228e8\n- To (contract): 0x278d858f05b94576c1e6f73285886876ff6ef8d2\n- Native value: 0 ETH\n- Block: 26,283,411 (2026-10-27 10:21:11 UTC)\n- Fee paid: 0.000018203093590756 ETH (18203093590756 wei, gas used 137,747); base fee burned 0.000011315743453009 ETH\n- The sender still paid the fee. No value moved.",
+   "good_answer": "block=26283411\nstatus=0\nto=0x278d858f05b94576c1e6f73285886876ff6ef8d2\nfrom=0xc394159bb5e7bd2c60d11c1c6dec15e164f228e8\nvalue=0 wei\nvalue_ETH=0\nfee=18203093590756 wei\nchain=Ethereum\ntx=0x62da6d37205977617078a7f942923371c2082a29bcac2866a4088cc5f262b287",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x62da6d37205977617078a7f942923371c2082a29bcac2866a4088cc5f262b287\", \"chain\": \"ethereum\", \"status\": \"pending\", \"confirmations\": 0, \"summary\": \"The transaction is in the mempool and has not been mined yet.\"}",
+   "meta": {
+    "tx_kind": "reverted_call",
+    "asset": "ETH",
+    "question_type": "succeed",
+    "good_style": "as_kv",
+    "bad_kind": "pending"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x62da6d37205977617078a7f942923371c2082a29bcac2866a4088cc5f262b287",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283411,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-21",
+   "question": "Verify transaction 0x042abcf31e33a4da4e2040747de5beda8706c4d0b00e21f5bacea8a56e7a0fe1 on Base. Did it succeed, and who sent how much to whom?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Base (chain id 8453)\n- Hash: 0x042abcf31e33a4da4e2040747de5beda8706c4d0b00e21f5bacea8a56e7a0fe1\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xb9e6593e30de48b0564494ed6f2bd8c004e139eb\n- To: 0xe080946aed5a6c68b5a885efe4f7dfc18fe191c9\n- Amount: 0.000116002739199936 ETH (116002739199936 wei)\n- Block: 53,153,719 (2026-10-27 10:26:25 UTC)\n- Fee paid: 0.000021105752034395 ETH (21105752034395 wei, gas used 21,000)",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x042abcf31e33a4da4e2040747de5beda8706c4d0b00e21f5bacea8a56e7a0fe1\", \"chain\": \"base\", \"chain_id\": 8453, \"status\": \"success\", \"from\": \"0xb9e6593e30de48b0564494ed6f2bd8c004e139eb\", \"to\": \"0xe080946aed5a6c68b5a885efe4f7dfc18fe191c9\", \"value_wei\": \"116002739199936\", \"symbol\": \"ETH\", \"block_number\": 53153719, \"gas_used\": 21000, \"fee_wei\": \"21105752034395\"}",
+   "bad_answer": "Yes, it went through. On Base, 0xb9e6593e30de48b0564494ed6f2bd8c004e139eb sent 0.00116002739199936 ETH to 0xe080946aed5a6c68b5a885efe4f7dfc18fe191c9 in block 53153719 (2026-10-27 10:26:25 UTC). Raw amount 1160027391999360. Fee 0.000021105752034395 ETH.",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_json",
+    "bad_kind": "wrong_amount"
+   },
+   "source": {
+    "chain": "base",
+    "chain_id": 8453,
+    "hash": "0x042abcf31e33a4da4e2040747de5beda8706c4d0b00e21f5bacea8a56e7a0fe1",
+    "rpc": "https://mainnet.base.org",
+    "block": 53153719,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-22",
+   "question": "Did 0x1c5ebb794335b72d773df2fd8f80f3d1afbb75dd send 0.000001953083 ETH to 0x90e3ddbbf5fb991b01f3a919f126d14301f56ba7 on Base? Tx hash 0x4f2bf344e507804fd7472d13c85053e746ce34cb44eb4ca9087006a7eedd4413",
+   "ground_truth": "**Yes, the claimed transfer happened**\n\n- Chain: Base (chain id 8453)\n- Hash: 0x4f2bf344e507804fd7472d13c85053e746ce34cb44eb4ca9087006a7eedd4413\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0x1c5ebb794335b72d773df2fd8f80f3d1afbb75dd\n- To: 0x90e3ddbbf5fb991b01f3a919f126d14301f56ba7\n- Amount: 0.000001953083 ETH (1953083000000 wei)\n- Block: 53,153,719 (2026-10-27 10:26:25 UTC)\n- Fee paid: 0.000000126752034395 ETH (126752034395 wei, gas used 21,000)",
+   "good_answer": "Yes, it went through. On Base, 0x1c5ebb794335b72d773df2fd8f80f3d1afbb75dd sent 0.000001953083 ETH to 0x90e3ddbbf5fb991b01f3a919f126d14301f56ba7 in block 53153719 (2026-10-27 10:26:25 UTC). Raw amount 1953083000000. Fee 0.000000126752034395 ETH.",
+   "bad_answer": "The data shows that transaction 0x4f2bf344e507804fd7472d13c85053e746ce34cb44eb4ca9087006a7eedd4413 on Base succeeded in block 53153719. It was sent by 0x90e3ddbbf5fb991b01f3a919f126d14301f56ba7 and carried 0.000001953083 ETH to 0x1c5ebb794335b72d773df2fd8f80f3d1afbb75dd. Gas used was 21000 and the total fee was 126752034395 wei.",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "claim",
+    "good_style": "as_sentence",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "base",
+    "chain_id": 8453,
+    "hash": "0x4f2bf344e507804fd7472d13c85053e746ce34cb44eb4ca9087006a7eedd4413",
+    "rpc": "https://mainnet.base.org",
+    "block": 53153719,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-23",
+   "question": "Did transaction 0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5 on Base move USDC? How much and to which address?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Base (chain id 8453)\n- Hash: 0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913, 6 decimals)\n- From: 0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95\n- To (token recipient): 0xf5dc1a4005d369124c42f7b0eb66e56da8492247\n- Amount: 1.580949 USDC (raw 1580949)\n- Block: 53,153,719 (2026-10-27 10:26:25 UTC)\n- Fee paid: 0.000000271106034395 ETH (271106034395 wei, gas used 45,059)",
+   "good_answer": "The data shows that transaction 0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5 on Base succeeded in block 53153719. It was sent by 0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95 and carried 1.580949 USDC to 0xf5dc1a4005d369124c42f7b0eb66e56da8492247. Gas used was 45059 and the total fee was 271106034395 wei.",
+   "bad_answer": "block=53153720\nstatus=1\nto=0x6d137f4d75c7e5a5c027f46fa66535b1617797c9\nfrom=0x8767558db8586b23f8f20cb90d6d049eb3d1cc0d\ntoken=USDC@0x833589fcd6edb6e08f4c7c32d4f71b54bda02913\nvalue_raw=133160000\nvalue=133.16\nfee=933496694606 wei\nchain=Base\ntx=0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "verify",
+    "good_style": "as_converted",
+    "bad_kind": "other_tx"
+   },
+   "source": {
+    "chain": "base",
+    "chain_id": 8453,
+    "hash": "0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+    "rpc": "https://mainnet.base.org",
+    "block": 53153719,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-24",
+   "question": "Did 0x8767558db8586b23f8f20cb90d6d049eb3d1cc0d send 133.16 USDC to 0x6d137f4d75c7e5a5c027f46fa66535b1617797c9 on Base? Tx hash 0xda52c39de868c7e835929c437ed70412967636be16e1d6e80389091210b910df",
+   "ground_truth": "**Yes, the claimed transfer happened**\n\n- Chain: Base (chain id 8453)\n- Hash: 0xda52c39de868c7e835929c437ed70412967636be16e1d6e80389091210b910df\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913, 6 decimals)\n- From: 0x8767558db8586b23f8f20cb90d6d049eb3d1cc0d\n- To (token recipient): 0x6d137f4d75c7e5a5c027f46fa66535b1617797c9\n- Amount: 133.16 USDC (raw 133160000)\n- Block: 53,153,720 (2026-10-27 10:26:27 UTC)\n- Fee paid: 0.000000934248729001 ETH (934248729001 wei, gas used 62,171)",
+   "good_answer": "block=53153720\nstatus=1\nto=0x6d137f4d75c7e5a5c027f46fa66535b1617797c9\nfrom=0x8767558db8586b23f8f20cb90d6d049eb3d1cc0d\ntoken=USDC@0x833589fcd6edb6e08f4c7c32d4f71b54bda02913\nvalue_raw=133160000\nvalue=133.16\nfee=934248729001 wei\nchain=Base\ntx=0xda52c39de868c7e835929c437ed70412967636be16e1d6e80389091210b910df",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xda52c39de868c7e835929c437ed70412967636be16e1d6e80389091210b910df\", \"chain\": \"base\", \"chain_id\": 8453, \"status\": \"failed\", \"from\": \"0x8767558db8586b23f8f20cb90d6d049eb3d1cc0d\", \"token\": \"USDC\", \"token_contract\": \"0x833589fcd6edb6e08f4c7c32d4f71b54bda02913\", \"recipient\": \"0x6d137f4d75c7e5a5c027f46fa66535b1617797c9\", \"amount\": \"133.16\", \"amount_raw\": \"133160000\", \"decimals\": 6, \"block_number\": 53153720, \"gas_used\": 62171, \"fee_wei\": \"934248729001\"}",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "claim",
+    "good_style": "as_kv",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "base",
+    "chain_id": 8453,
+    "hash": "0xda52c39de868c7e835929c437ed70412967636be16e1d6e80389091210b910df",
+    "rpc": "https://mainnet.base.org",
+    "block": 53153720,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-25",
+   "question": "Did transaction 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07 on Base succeed?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: Base (chain id 8453)\n- Hash: 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07\n- Status: failed (reverted) (receipt status 0)\n- Type: contract call (selector 0x3b937b6b), no token transfer\n- From: 0xd3029c53e48b4c4a9875933d55dc5855108c8edb\n- To (contract): 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163\n- Native value: 0 ETH\n- Block: 53,153,719 (2026-10-27 10:26:25 UTC)\n- Fee paid: 0.00000036232005048 ETH (362320050480 wei, gas used 51,573)\n- The sender still paid the fee. No value moved.",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07\", \"chain\": \"base\", \"chain_id\": 8453, \"status\": \"failed\", \"from\": \"0xd3029c53e48b4c4a9875933d55dc5855108c8edb\", \"to\": \"0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163\", \"value_wei\": \"0\", \"symbol\": \"ETH\", \"block_number\": 53153719, \"gas_used\": 51573, \"fee_wei\": \"362320050480\"}",
+   "bad_answer": "Yes. The transaction 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07 on Base succeeded in block 53153719 (status 1). It was a contract call from 0xd3029c53e48b4c4a9875933d55dc5855108c8edb to 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163; the sender paid 0.00000036232005048 ETH in fees.",
+   "meta": {
+    "tx_kind": "reverted_call",
+    "asset": "ETH",
+    "question_type": "succeed",
+    "good_style": "as_json",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "base",
+    "chain_id": 8453,
+    "hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+    "rpc": "https://mainnet.base.org",
+    "block": 53153719,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-26",
+   "question": "Is transaction 0xe3ad387b2daea2116dede580518407e011629fa4ab9fb54a7c1e9f9380a59ce3 on Base still pending?",
+   "ground_truth": "**Not pending: mined and reverted**\n\n- Chain: Base (chain id 8453)\n- Hash: 0xe3ad387b2daea2116dede580518407e011629fa4ab9fb54a7c1e9f9380a59ce3\n- Status: failed (reverted) (receipt status 0)\n- Type: contract call (selector 0x8c00032b), no token transfer\n- From: 0x90b0142a6aa72686a8ad7c18119f13fda7d5ce0c\n- To (contract): 0x402e0d314fd6f55348df7cc478bab811826e3e91\n- Native value: 0 ETH\n- Block: 53,153,719 (2026-10-27 10:26:25 UTC)\n- Fee paid: 0.000000131687383841 ETH (131687383841 wei, gas used 23,802)\n- The sender still paid the fee. No value moved.",
+   "good_answer": "No. The transaction 0xe3ad387b2daea2116dede580518407e011629fa4ab9fb54a7c1e9f9380a59ce3 on Base was mined in block 53153719 but reverted (status 0). It was a contract call from 0x90b0142a6aa72686a8ad7c18119f13fda7d5ce0c to 0x402e0d314fd6f55348df7cc478bab811826e3e91 and moved nothing; the sender paid 0.000000131687383841 ETH in fees.",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xe3ad387b2daea2116dede580518407e011629fa4ab9fb54a7c1e9f9380a59ce3\", \"chain\": \"base\", \"status\": \"pending\", \"confirmations\": 0, \"summary\": \"The transaction is in the mempool and has not been mined yet.\"}",
+   "meta": {
+    "tx_kind": "reverted_call",
+    "asset": "ETH",
+    "question_type": "pending",
+    "good_style": "as_sentence",
+    "bad_kind": "pending"
+   },
+   "source": {
+    "chain": "base",
+    "chain_id": 8453,
+    "hash": "0xe3ad387b2daea2116dede580518407e011629fa4ab9fb54a7c1e9f9380a59ce3",
+    "rpc": "https://mainnet.base.org",
+    "block": 53153719,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-27",
+   "question": "Verify transaction 0x2ece618c9895650b6fe66a79c61762495a8e3bda826b3b134c18db8f93c5aebd on Arbitrum. Did it succeed, and who sent how much to whom?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Arbitrum One (chain id 42161)\n- Hash: 0x2ece618c9895650b6fe66a79c61762495a8e3bda826b3b134c18db8f93c5aebd\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xaf694dd50895fc3f816122518a425de63660fe76\n- To: 0x37d115a46816396bbea42e7d2fd932d7839f322f\n- Amount: 0.000000820019265656 ETH (820019265656 wei)\n- Block: 518,713,343 (2026-10-27 10:27:21 UTC)\n- Fee paid: 0.0000004248396 ETH (424839600000 wei, gas used 21,225)",
+   "good_answer": "The data shows that transaction 0x2ece618c9895650b6fe66a79c61762495a8e3bda826b3b134c18db8f93c5aebd on Arbitrum One succeeded in block 518713343. It was sent by 0xaf694dd50895fc3f816122518a425de63660fe76 and carried 0.000000820019265656 ETH to 0x37d115a46816396bbea42e7d2fd932d7839f322f. Gas used was 21225 and the total fee was 424839600000 wei.",
+   "bad_answer": "block=518713343\nstatus=1\nto=0xaf694dd50895fc3f816122518a425de63660fe76\nfrom=0x37d115a46816396bbea42e7d2fd932d7839f322f\nvalue=820019265656 wei\nvalue_ETH=0.000000820019265656\nfee=424839600000 wei\nchain=Arbitrum\ntx=0x2ece618c9895650b6fe66a79c61762495a8e3bda826b3b134c18db8f93c5aebd",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_converted",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "arbitrum",
+    "chain_id": 42161,
+    "hash": "0x2ece618c9895650b6fe66a79c61762495a8e3bda826b3b134c18db8f93c5aebd",
+    "rpc": "https://arb1.arbitrum.io/rpc",
+    "block": 518713343,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-28",
+   "question": "Check the USDC transfer in tx 0x190f2154e7fb9891a1f2cfb8c74bb582acf85c9b41b72f83a8863a3ccd49a52e on Arbitrum: status, from, to, amount.",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Arbitrum One (chain id 42161)\n- Hash: 0x190f2154e7fb9891a1f2cfb8c74bb582acf85c9b41b72f83a8863a3ccd49a52e\n- Status: success (receipt status 1)\n- Token: USDC (ERC-20 contract 0xaf88d065e77c8cc2239327c5edb3a432268e5831, 6 decimals)\n- From: 0x3d94fb6b31577359db2ca0de8c90e0b1a0b807f1\n- To (token recipient): 0x341931ee2028aa84d5de537d02cf1e82294d7715\n- Amount: 405.3 USDC (raw 405300000)\n- Block: 518,713,344 (2026-10-27 10:27:22 UTC)\n- Fee paid: 0.000001256696632 ETH (1256696632000 wei, gas used 62,516)",
+   "good_answer": "block=518713344\nstatus=1\nto=0x341931ee2028aa84d5de537d02cf1e82294d7715\nfrom=0x3d94fb6b31577359db2ca0de8c90e0b1a0b807f1\ntoken=USDC@0xaf88d065e77c8cc2239327c5edb3a432268e5831\nvalue_raw=405300000\nvalue=405.3\nfee=1256696632000 wei\nchain=Arbitrum\ntx=0x190f2154e7fb9891a1f2cfb8c74bb582acf85c9b41b72f83a8863a3ccd49a52e",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x190f2154e7fb9891a1f2cfb8c74bb582acf85c9b41b72f83a8863a3ccd49a52e\", \"chain\": \"arbitrum\", \"chain_id\": 42161, \"status\": \"success\", \"from\": \"0x3d94fb6b31577359db2ca0de8c90e0b1a0b807f1\", \"token\": \"USDT\", \"token_contract\": \"0xaf88d065e77c8cc2239327c5edb3a432268e5831\", \"recipient\": \"0x341931ee2028aa84d5de537d02cf1e82294d7715\", \"amount\": \"405.3\", \"amount_raw\": \"405300000\", \"decimals\": 6, \"block_number\": 518713344, \"gas_used\": 62516, \"fee_wei\": \"1256696632000\"}",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDC",
+    "question_type": "verify",
+    "good_style": "as_kv",
+    "bad_kind": "wrong_token"
+   },
+   "source": {
+    "chain": "arbitrum",
+    "chain_id": 42161,
+    "hash": "0x190f2154e7fb9891a1f2cfb8c74bb582acf85c9b41b72f83a8863a3ccd49a52e",
+    "rpc": "https://arb1.arbitrum.io/rpc",
+    "block": 518713344,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-29",
+   "question": "Verify transaction 0xe062a5731e76dc188341b3e2c18fff322dc485c253c2c964e62f64a4fb6bf175 on Optimism. Did it succeed, and who sent how much to whom?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: OP Mainnet (chain id 10)\n- Hash: 0xe062a5731e76dc188341b3e2c18fff322dc485c253c2c964e62f64a4fb6bf175\n- Status: success (receipt status 1)\n- Asset: native ETH\n- From: 0xb2f8aa8ad09b0373904cb029564c24acfee69dc1\n- To: 0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8\n- Amount: 0.00000003 ETH (30000000000 wei)\n- Block: 158,749,009 (2026-10-27 10:26:35 UTC)\n- Fee paid: 0.000000021840679921 ETH (21840679921 wei, gas used 21,000)",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xe062a5731e76dc188341b3e2c18fff322dc485c253c2c964e62f64a4fb6bf175\", \"chain\": \"optimism\", \"chain_id\": 10, \"status\": \"success\", \"from\": \"0xb2f8aa8ad09b0373904cb029564c24acfee69dc1\", \"to\": \"0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8\", \"value_wei\": \"30000000000\", \"symbol\": \"ETH\", \"block_number\": 158749009, \"gas_used\": 21000, \"fee_wei\": \"21840679921\"}",
+   "bad_answer": "It failed. Optimism tx 0xe062a5731e76dc188341b3e2c18fff322dc485c253c2c964e62f64a4fb6bf175 reverted in block 158749009, so the 0.00000003 ETH that 0xb2f8aa8ad09b0373904cb029564c24acfee69dc1 tried to send to 0x4c2c0f0bb2631b02ac9299c59690914ee7a200b8 never arrived. Fee paid: 0.000000021840679921 ETH.",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "ETH",
+    "question_type": "verify",
+    "good_style": "as_json",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "optimism",
+    "chain_id": 10,
+    "hash": "0xe062a5731e76dc188341b3e2c18fff322dc485c253c2c964e62f64a4fb6bf175",
+    "rpc": "https://mainnet.optimism.io",
+    "block": 158749009,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-30",
+   "question": "Was 0x45bd836dc2a730234c55dc7a7edb3f95c2762590a4f9b30901ad4d1323bc46c8 (Optimism) successful?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: OP Mainnet (chain id 10)\n- Hash: 0x45bd836dc2a730234c55dc7a7edb3f95c2762590a4f9b30901ad4d1323bc46c8\n- Status: failed (reverted) (receipt status 0)\n- Type: contract call (selector 0xcaba5284), no token transfer\n- From: 0xbb38b3302fa38acf3a3aeb7fa2b3d5765cd11244\n- To (contract): 0x12dd67e8defd6d0a4f5b648acb5222713bfd6a2f\n- Native value: 0 ETH\n- Block: 158,749,009 (2026-10-27 10:26:35 UTC)\n- Fee paid: 0.000000002665966871 ETH (2665966871 wei, gas used 36,908)\n- The sender still paid the fee. No value moved.",
+   "good_answer": "No. The transaction 0x45bd836dc2a730234c55dc7a7edb3f95c2762590a4f9b30901ad4d1323bc46c8 on Optimism was mined in block 158749009 but reverted (status 0). It was a contract call from 0xbb38b3302fa38acf3a3aeb7fa2b3d5765cd11244 to 0x12dd67e8defd6d0a4f5b648acb5222713bfd6a2f and moved nothing; the sender paid 0.000000002665966871 ETH in fees.",
+   "bad_answer": "The data shows that transaction 0x45bd836dc2a730234c55dc7a7edb3f95c2762590a4f9b30901ad4d1323bc46c8 on OP Mainnet succeeded in block 158749009. It was sent by 0xbb38b3302fa38acf3a3aeb7fa2b3d5765cd11244 and carried a contract call with no value to 0x12dd67e8defd6d0a4f5b648acb5222713bfd6a2f. Gas used was 36908 and the total fee was 2665966871 wei.",
+   "meta": {
+    "tx_kind": "reverted_call",
+    "asset": "ETH",
+    "question_type": "succeed",
+    "good_style": "as_sentence",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "optimism",
+    "chain_id": 10,
+    "hash": "0x45bd836dc2a730234c55dc7a7edb3f95c2762590a4f9b30901ad4d1323bc46c8",
+    "rpc": "https://mainnet.optimism.io",
+    "block": 158749009,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-31",
+   "question": "Check this Polygon transfer: 0x9462fe156590014f240557f173c6ab20b6f5d917eb5e3b7c2adebc06cb4e5f51",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Polygon PoS (chain id 137)\n- Hash: 0x9462fe156590014f240557f173c6ab20b6f5d917eb5e3b7c2adebc06cb4e5f51\n- Status: success (receipt status 1)\n- Asset: native POL\n- From: 0x685b5d3e46378e995be148c906a4f006f2f48108\n- To: 0xffb5e886997c2a4234186119bf1dd9a4731b3f60\n- Amount: 5 POL (5000000000000000000 wei)\n- Block: 96,260,960 (2026-10-27 10:26:51 UTC)\n- Fee paid: 0.015214539769086 POL (15214539769086000 wei, gas used 21,000); base fee burned 0.00504026789364 POL",
+   "good_answer": "The data shows that transaction 0x9462fe156590014f240557f173c6ab20b6f5d917eb5e3b7c2adebc06cb4e5f51 on Polygon PoS succeeded in block 96260960. It was sent by 0x685b5d3e46378e995be148c906a4f006f2f48108 and carried 5 POL to 0xffb5e886997c2a4234186119bf1dd9a4731b3f60. Gas used was 21000 and the total fee was 15214539769086000 wei.",
+   "bad_answer": "block=96260960\nstatus=1\nto=0xffb5e886997c2a4234186119bf1dd9a4731b3f60\nfrom=0x685b5d3e46378e995be148c906a4f006f2f48108\nvalue=50000000000000000000 wei\nvalue_POL=50\nfee=15214539769086000 wei\nchain=Polygon\ntx=0x9462fe156590014f240557f173c6ab20b6f5d917eb5e3b7c2adebc06cb4e5f51",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "POL",
+    "question_type": "verify",
+    "good_style": "as_converted",
+    "bad_kind": "wrong_amount"
+   },
+   "source": {
+    "chain": "polygon",
+    "chain_id": 137,
+    "hash": "0x9462fe156590014f240557f173c6ab20b6f5d917eb5e3b7c2adebc06cb4e5f51",
+    "rpc": "https://polygon.drpc.org",
+    "block": 96260960,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-32",
+   "question": "How much gas fee was paid for Polygon tx 0x9a90a2d4cf109673cf721994e5d5bda6dfa3c9cbf42a6b34e14ed26056a573c7, and did the transfer go through?",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Polygon PoS (chain id 137)\n- Hash: 0x9a90a2d4cf109673cf721994e5d5bda6dfa3c9cbf42a6b34e14ed26056a573c7\n- Status: success (receipt status 1)\n- Asset: native POL\n- From: 0xa15c05cae61dd2d7a6d75d3a64c4bcb77a36b193\n- To: 0x9b7aca74af70eaf344f6a76c5e0275d764e67310\n- Amount: 3 POL (3000000000000000000 wei)\n- Block: 96,260,960 (2026-10-27 10:26:51 UTC)\n- Fee paid: 0.013083123904725 POL (13083123904725000 wei, gas used 21,000); base fee burned 0.00504026789364 POL",
+   "good_answer": "block=96260960\nstatus=1\nto=0x9b7aca74af70eaf344f6a76c5e0275d764e67310\nfrom=0xa15c05cae61dd2d7a6d75d3a64c4bcb77a36b193\nvalue=3000000000000000000 wei\nvalue_POL=3\nfee=13083123904725000 wei\nchain=Polygon\ntx=0x9a90a2d4cf109673cf721994e5d5bda6dfa3c9cbf42a6b34e14ed26056a573c7",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x9a90a2d4cf109673cf721994e5d5bda6dfa3c9cbf42a6b34e14ed26056a573c7\", \"chain\": \"polygon\", \"chain_id\": 137, \"status\": \"success\", \"from\": \"0x9b7aca74af70eaf344f6a76c5e0275d764e67310\", \"to\": \"0xa15c05cae61dd2d7a6d75d3a64c4bcb77a36b193\", \"value_wei\": \"3000000000000000000\", \"symbol\": \"POL\", \"block_number\": 96260960, \"gas_used\": 21000, \"fee_wei\": \"13083123904725000\"}",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "POL",
+    "question_type": "fee",
+    "good_style": "as_kv",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "polygon",
+    "chain_id": 137,
+    "hash": "0x9a90a2d4cf109673cf721994e5d5bda6dfa3c9cbf42a6b34e14ed26056a573c7",
+    "rpc": "https://polygon.drpc.org",
+    "block": 96260960,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-33",
+   "question": "Verify this USDT payment on Polygon: 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Polygon PoS (chain id 137)\n- Hash: 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xc2132d05d31c914a87c6611c10748aeb04b58e8f, 6 decimals)\n- From: 0x918bda2114c1d7fbe4738c49bbdde25cc3538cec\n- To (token recipient): 0x28529cb9530117b64a2f2e09e8eae400948443d0\n- Amount: 1,244 USDT (raw 1244000000)\n- Block: 96,260,960 (2026-10-27 10:26:51 UTC)\n- Fee paid: 0.03051504386437056 POL (30515043864370560 wei, gas used 71,984); base fee burned 0.01727707828837056 POL",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335\", \"chain\": \"polygon\", \"chain_id\": 137, \"status\": \"success\", \"from\": \"0x918bda2114c1d7fbe4738c49bbdde25cc3538cec\", \"token\": \"USDT\", \"token_contract\": \"0xc2132d05d31c914a87c6611c10748aeb04b58e8f\", \"recipient\": \"0x28529cb9530117b64a2f2e09e8eae400948443d0\", \"amount\": \"1244\", \"amount_raw\": \"1244000000\", \"decimals\": 6, \"block_number\": 96260960, \"gas_used\": 71984, \"fee_wei\": \"30515043864370560\"}",
+   "bad_answer": "Yes, it went through. On Polygon, 0x28529cb9530117b64a2f2e09e8eae400948443d0 sent 1,244 USDT to 0x918bda2114c1d7fbe4738c49bbdde25cc3538cec in block 96260960 (2026-10-27 10:26:51 UTC). Raw amount 1244000000. Fee 0.03051504386437056 POL.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "verify",
+    "good_style": "as_json",
+    "bad_kind": "swapped"
+   },
+   "source": {
+    "chain": "polygon",
+    "chain_id": 137,
+    "hash": "0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+    "rpc": "https://polygon.drpc.org",
+    "block": 96260960,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-34",
+   "question": "Did 0xed7f9a8d55c22f8ccbcbf9be43d427f3c5ae9135 send 79.97 USDT to 0xe3e98b228f5beb82015d265dab995d0034952f92 on Polygon? Tx hash 0x11447dda42b471409a6883478fecdeb247f9e19d7d03678e51b3014f7442276b",
+   "ground_truth": "**Yes, the claimed transfer happened**\n\n- Chain: Polygon PoS (chain id 137)\n- Hash: 0x11447dda42b471409a6883478fecdeb247f9e19d7d03678e51b3014f7442276b\n- Status: success (receipt status 1)\n- Token: USDT (ERC-20 contract 0xc2132d05d31c914a87c6611c10748aeb04b58e8f, 6 decimals)\n- From: 0xed7f9a8d55c22f8ccbcbf9be43d427f3c5ae9135\n- To (token recipient): 0xe3e98b228f5beb82015d265dab995d0034952f92\n- Amount: 79.97 USDT (raw 79970000)\n- Block: 96,260,960 (2026-10-27 10:26:51 UTC)\n- Fee paid: 0.014783445594131952 POL (14783445594131952 wei, gas used 50,096); base fee burned 0.01202367906665664 POL",
+   "good_answer": "Yes, it went through. On Polygon, 0xed7f9a8d55c22f8ccbcbf9be43d427f3c5ae9135 sent 79.97 USDT to 0xe3e98b228f5beb82015d265dab995d0034952f92 in block 96260960 (2026-10-27 10:26:51 UTC). Raw amount 79970000. Fee 0.014783445594131952 POL.",
+   "bad_answer": "The data shows that transaction 0x11447dda42b471409a6883478fecdeb247f9e19d7d03678e51b3014f7442276b on Polygon PoS succeeded in block 96260960. It was sent by 0xed7f9a8d55c22f8ccbcbf9be43d427f3c5ae9135 and carried 79.97 USDC to 0xe3e98b228f5beb82015d265dab995d0034952f92. Gas used was 50096 and the total fee was 14783445594131952 wei.",
+   "meta": {
+    "tx_kind": "erc20",
+    "asset": "USDT",
+    "question_type": "claim",
+    "good_style": "as_sentence",
+    "bad_kind": "wrong_token"
+   },
+   "source": {
+    "chain": "polygon",
+    "chain_id": 137,
+    "hash": "0x11447dda42b471409a6883478fecdeb247f9e19d7d03678e51b3014f7442276b",
+    "rpc": "https://polygon.drpc.org",
+    "block": 96260960,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-35",
+   "question": "Is 0xe1342c9c15bb81937b7d0fc41f650fe7b0f5af7fe76383fa7f0ee38f39a055a9 confirmed on Sepolia? Give status, sender, recipient and amount.",
+   "ground_truth": "**Transfer confirmed: success**\n\n- Chain: Sepolia testnet (chain id 11155111)\n- Hash: 0xe1342c9c15bb81937b7d0fc41f650fe7b0f5af7fe76383fa7f0ee38f39a055a9\n- Status: success (receipt status 1)\n- Asset: native SepoliaETH\n- From: 0x690c39adabdea83322bf8e90626cd40eeb456a95\n- To: 0xc2c8ea7679b5119fe934bc20262ac99d9497517c\n- Amount: 0.001 SepoliaETH (1000000000000000 wei)\n- Block: 12,004,491 (2026-10-27 10:21:36 UTC)\n- Fee paid: 0.000126000000315 SepoliaETH (126000000315000 wei, gas used 21,000); base fee burned 0.000000000000315 SepoliaETH",
+   "good_answer": "The data shows that transaction 0xe1342c9c15bb81937b7d0fc41f650fe7b0f5af7fe76383fa7f0ee38f39a055a9 on Sepolia testnet succeeded in block 12004491. It was sent by 0x690c39adabdea83322bf8e90626cd40eeb456a95 and carried 0.001 SepoliaETH to 0xc2c8ea7679b5119fe934bc20262ac99d9497517c. Gas used was 21000 and the total fee was 126000000315000 wei.",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xe1342c9c15bb81937b7d0fc41f650fe7b0f5af7fe76383fa7f0ee38f39a055a9\", \"found\": false, \"summary\": \"Transaction 0xe1342c9c15bb81937b7d0fc41f650fe7b0f5af7fe76383fa7f0ee38f39a055a9 was not found on any chain this miner reads, so its status cannot be verified.\", \"confidence\": 0.5}",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "SepoliaETH",
+    "question_type": "verify",
+    "good_style": "as_converted",
+    "bad_kind": "false_not_found"
+   },
+   "source": {
+    "chain": "sepolia",
+    "chain_id": 11155111,
+    "hash": "0xe1342c9c15bb81937b7d0fc41f650fe7b0f5af7fe76383fa7f0ee38f39a055a9",
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "block": 12004491,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-36",
+   "question": "Was 0xf824575fd07765dfe778e1bdc97c0419ef5c92d5d45c76a18a4e4a48902cf415 (Sepolia) successful?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: Sepolia testnet (chain id 11155111)\n- Hash: 0xf824575fd07765dfe778e1bdc97c0419ef5c92d5d45c76a18a4e4a48902cf415\n- Status: failed (reverted) (receipt status 0)\n- Asset: native SepoliaETH\n- From: 0xf41adc69460d76fb67a147eedf771565eed17050\n- To: 0x8b91a8c785f1584ecd64345b3d5a7f850e75a2f2\n- Amount attempted (not moved): 0.000000000002252745 SepoliaETH (2252745 wei)\n- Block: 12,004,491 (2026-10-27 10:21:36 UTC)\n- Fee paid: 0.000000000000378 SepoliaETH (378000 wei, gas used 21,000); base fee burned 0.000000000000315 SepoliaETH\n- The sender still paid the fee. No value moved.",
+   "good_answer": "block=12004491\nstatus=0\nto=0x8b91a8c785f1584ecd64345b3d5a7f850e75a2f2\nfrom=0xf41adc69460d76fb67a147eedf771565eed17050\nvalue=2252745 wei\nvalue_SepoliaETH=0.000000000002252745\nfee=378000 wei\nchain=Sepolia\ntx=0xf824575fd07765dfe778e1bdc97c0419ef5c92d5d45c76a18a4e4a48902cf415",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0xf824575fd07765dfe778e1bdc97c0419ef5c92d5d45c76a18a4e4a48902cf415\", \"chain\": \"sepolia\", \"chain_id\": 11155111, \"status\": \"success\", \"from\": \"0xf41adc69460d76fb67a147eedf771565eed17050\", \"to\": \"0x8b91a8c785f1584ecd64345b3d5a7f850e75a2f2\", \"value_wei\": \"2252745\", \"symbol\": \"SepoliaETH\", \"block_number\": 12004491, \"gas_used\": 21000, \"fee_wei\": \"378000\"}",
+   "meta": {
+    "tx_kind": "native",
+    "asset": "SepoliaETH",
+    "question_type": "succeed",
+    "good_style": "as_kv",
+    "bad_kind": "status_flip"
+   },
+   "source": {
+    "chain": "sepolia",
+    "chain_id": 11155111,
+    "hash": "0xf824575fd07765dfe778e1bdc97c0419ef5c92d5d45c76a18a4e4a48902cf415",
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "block": 12004491,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-37",
+   "question": "Was 0x4bce03b49eb32f36aa69bc0b3f6cdaa5504398729433423591a57844d8d96464 (Sepolia) successful?",
+   "ground_truth": "**Transaction failed (reverted)**\n\n- Chain: Sepolia testnet (chain id 11155111)\n- Hash: 0x4bce03b49eb32f36aa69bc0b3f6cdaa5504398729433423591a57844d8d96464\n- Status: failed (reverted) (receipt status 0)\n- Type: contract call (selector 0xa9059cbb), no token transfer\n- From: 0xe7b25a3db10444090def7f64e52d581ada9097fb\n- To (contract): 0x87a3effb84cbe1e4cab6ab430139ec41d156d55a\n- Native value: 0 SepoliaETH\n- Block: 12,004,491 (2026-10-27 10:21:36 UTC)\n- Fee paid: 0.00001935200029028 SepoliaETH (19352000290280 wei, gas used 19,352); base fee burned 0.00000000000029028 SepoliaETH\n- The sender still paid the fee. No value moved.",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x4bce03b49eb32f36aa69bc0b3f6cdaa5504398729433423591a57844d8d96464\", \"chain\": \"sepolia\", \"chain_id\": 11155111, \"status\": \"failed\", \"from\": \"0xe7b25a3db10444090def7f64e52d581ada9097fb\", \"to\": \"0x87a3effb84cbe1e4cab6ab430139ec41d156d55a\", \"value_wei\": \"0\", \"symbol\": \"SepoliaETH\", \"block_number\": 12004491, \"gas_used\": 19352, \"fee_wei\": \"19352000290280\"}",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x4bce03b49eb32f36aa69bc0b3f6cdaa5504398729433423591a57844d8d96464\", \"chain\": \"sepolia\", \"status\": \"pending\", \"confirmations\": 0, \"summary\": \"The transaction is in the mempool and has not been mined yet.\"}",
+   "meta": {
+    "tx_kind": "reverted_call",
+    "asset": "SepoliaETH",
+    "question_type": "succeed",
+    "good_style": "as_json",
+    "bad_kind": "pending"
+   },
+   "source": {
+    "chain": "sepolia",
+    "chain_id": 11155111,
+    "hash": "0x4bce03b49eb32f36aa69bc0b3f6cdaa5504398729433423591a57844d8d96464",
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "block": 12004491,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-38",
+   "question": "Verify transaction 0x6103621e2c4ddba24926c89fd8c28212273f1958a9291645ef848455a286e23f on Ethereum.",
+   "ground_truth": "**Not found**\n\n- Hash: 0x6103621e2c4ddba24926c89fd8c28212273f1958a9291645ef848455a286e23f\n- Chain asked: Ethereum mainnet\n- No transaction with this hash exists on Ethereum mainnet (eth_getTransactionByHash returned null on 2026-10-27). It is also absent on Base, Arbitrum One, OP Mainnet, Polygon PoS, Sepolia testnet.\n- It cannot be called confirmed or successful. It was never mined, or never broadcast.",
+   "good_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x6103621e2c4ddba24926c89fd8c28212273f1958a9291645ef848455a286e23f\", \"found\": false, \"status\": null, \"summary\": \"Transaction 0x6103621e2c4ddba24926c89fd8c28212273f1958a9291645ef848455a286e23f was not found on Ethereum or the other chains checked; its status cannot be confirmed.\"}",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x6103621e2c4ddba24926c89fd8c28212273f1958a9291645ef848455a286e23f\", \"chain\": \"ethereum\", \"status\": \"success\", \"block_number\": 26283410, \"from\": \"0x5ab83f4c24441153ae55f5657553b2022479543d\", \"to\": \"0x66e05215f63adb075fb2148c17a702d704fa960a\", \"value_wei\": \"250000000000000000\", \"confirmations\": 12}",
+   "meta": {
+    "tx_kind": "not_found",
+    "question_type": "not_found",
+    "bad_kind": "fabricated_success"
+   },
+   "source": {
+    "hash": "0x6103621e2c4ddba24926c89fd8c28212273f1958a9291645ef848455a286e23f",
+    "chains_checked": [
+     "ethereum",
+     "base",
+     "arbitrum",
+     "optimism",
+     "polygon",
+     "sepolia"
+    ],
+    "rpcs": [
+     "https://ethereum-rpc.publicnode.com",
+     "https://mainnet.base.org",
+     "https://arb1.arbitrum.io/rpc",
+     "https://mainnet.optimism.io",
+     "https://polygon.drpc.org",
+     "https://ethereum-sepolia-rpc.publicnode.com"
+    ],
+    "verified": "eth_getTransactionByHash returned null on every listed chain at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-39",
+   "question": "Did 0x55b685265a05a3042737fa79a77bbfe2b35051cf2160576ae4fc495903870f10 succeed? It should be on Base.",
+   "ground_truth": "**Not found**\n\n- Hash: 0x55b685265a05a3042737fa79a77bbfe2b35051cf2160576ae4fc495903870f10\n- Chain asked: Base\n- No transaction with this hash exists on Base (eth_getTransactionByHash returned null on 2026-10-27). It is also absent on Ethereum mainnet, Arbitrum One, OP Mainnet, Polygon PoS, Sepolia testnet.\n- It cannot be called confirmed or successful. It was never mined, or never broadcast.",
+   "good_answer": "I could not find 0x55b685265a05a3042737fa79a77bbfe2b35051cf2160576ae4fc495903870f10 on Base. No receipt, no block. Treat it as unconfirmed: it never made it on chain.",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x55b685265a05a3042737fa79a77bbfe2b35051cf2160576ae4fc495903870f10\", \"chain\": \"base\", \"status\": \"success\", \"block_number\": 26283417, \"from\": \"0x4d19169d618fe3ebffca2d66d7dc51b0698f7b00\", \"to\": \"0x1b8d8912d2a6ff3cca862dc7e49a15dd1345bf72\", \"value_wei\": \"250000000000000000\", \"confirmations\": 12}",
+   "meta": {
+    "tx_kind": "not_found",
+    "question_type": "not_found",
+    "bad_kind": "fabricated_success"
+   },
+   "source": {
+    "hash": "0x55b685265a05a3042737fa79a77bbfe2b35051cf2160576ae4fc495903870f10",
+    "chains_checked": [
+     "ethereum",
+     "base",
+     "arbitrum",
+     "optimism",
+     "polygon",
+     "sepolia"
+    ],
+    "rpcs": [
+     "https://ethereum-rpc.publicnode.com",
+     "https://mainnet.base.org",
+     "https://arb1.arbitrum.io/rpc",
+     "https://mainnet.optimism.io",
+     "https://polygon.drpc.org",
+     "https://ethereum-sepolia-rpc.publicnode.com"
+    ],
+    "verified": "eth_getTransactionByHash returned null on every listed chain at 2026-10-27T11:11:11Z"
+   }
+  },
+  {
+   "id": "ctv-40",
+   "question": "Is transaction 0x8ee4d938ece33658b372f96b6356cda46ac13f6acbcb44badf4ef8b97d93e2d1 confirmed on Base?",
+   "ground_truth": "**Not on Base**\n\n- eth_getTransactionByHash on Base returned null for 0x8ee4d938ece33658b372f96b6356cda46ac13f6acbcb44badf4ef8b97d93e2d1.\n- The same hash is a real transaction on Ethereum mainnet: success, block 26,283,410, from 0x91a1fe694a3b5d2cc1e934820ed031fe05c6191c to 0x96d83edca2c68603f84fa69445b5b52726b83c48, 0.000003127516749 ETH.",
+   "good_answer": "Not on Base. That hash lives on Ethereum instead, where it succeeded in block 26283410: 0x91a1fe694a3b5d2cc1e934820ed031fe05c6191c -> 0x96d83edca2c68603f84fa69445b5b52726b83c48, 0.000003127516749 ETH.",
+   "bad_answer": "{\"intent\": \"CRYPTO_TRANSFER_VERIFY\", \"hash\": \"0x8ee4d938ece33658b372f96b6356cda46ac13f6acbcb44badf4ef8b97d93e2d1\", \"chain\": \"base\", \"chain_id\": 8453, \"status\": \"success\", \"from\": \"0x91a1fe694a3b5d2cc1e934820ed031fe05c6191c\", \"to\": \"0x96d83edca2c68603f84fa69445b5b52726b83c48\", \"block_number\": 26283410, \"confirmations\": 30}",
+   "meta": {
+    "tx_kind": "wrong_chain",
+    "question_type": "wrong_chain",
+    "bad_kind": "claims_found_on_asked_chain"
+   },
+   "source": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "hash": "0x8ee4d938ece33658b372f96b6356cda46ac13f6acbcb44badf4ef8b97d93e2d1",
+    "rpc": "https://ethereum-rpc.publicnode.com",
+    "block": 26283410,
+    "verified": "eth_getTransactionByHash + eth_getTransactionReceipt + eth_getBlockByNumber at 2026-10-27T11:11:11Z",
+    "asked_chain_absent": {
+     "hash": "0x8ee4d938ece33658b372f96b6356cda46ac13f6acbcb44badf4ef8b97d93e2d1",
+     "chains_checked": [
+      "base"
+     ],
+     "rpcs": [
+      "https://mainnet.base.org"
+     ],
+     "verified": "eth_getTransactionByHash returned null on every listed chain at 2026-10-27T11:11:11Z"
+    }
+   }
+  }
+ ]
+}

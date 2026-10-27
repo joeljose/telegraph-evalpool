@@ -1,0 +1,1116 @@
+{
+ "fetched": "2026-10-27 between 10:28 and 11:10 UTC",
+ "note": "Read-only GETs straight to the miner base_url + endpoint path listed in /api/miners. Hashes are real txs read from public RPC the same morning.",
+ "probes": [
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?hash=0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "status": "success",
+    "from": "0xd29cf274e4a99930fc6f7dfd32e984850efef886",
+    "to": "0x6928f3e126dbac9923d52300fdef714b280b305c",
+    "value_wei": "117992815385842740",
+    "symbol": "ETH",
+    "block_number": 26283410,
+    "confirmations": 40,
+    "gas_used": 21000,
+    "gas_burned_wei": "1668765042000",
+    "fee_wei": "106668765042000",
+    "timestamp": "2026-10-27T10:20:59.000Z",
+    "summary": "Ethereum transaction 0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6 is confirmed and succeeded: sent from 0xd29cf274e4a99930fc6f7dfd32e984850efef886 to 0x6928f3e126dbac9923d52300fdef714b280b305c, mined in block 26283410 with 40 confirmations. It burned 0.000001668765042 ETH (1668765042000 wei) in base fees, part of a total fee of 0.000106668765042 ETH.",
+    "confidence": 0.98,
+    "source": "transaction receipt and block over public RPC",
+    "readings": "hash 0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6, chain Ethereum, chain id 1, status success, from 0xd29cf274e4a99930fc6f7dfd32e984850efef886, to 0x6928f3e126dbac9923d52300fdef714b280b305c, block 26283410, confirmations 40, gas used 21000, effective gas price 5.0795 gwei, base fee burned 0.000001668765042 ETH, total fee 0.000106668765042 ETH, timestamp 2026-10-27T10:20:59.000Z, read 2026-10-27T10:29:05.669Z.",
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "as_of": "2026-10-27T10:29:05.669Z"
+   }
+  },
+  {
+   "url": "https://referenceforge.0xsaroj001.workers.dev/verify-transfer?hash=0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6&chain=ethereum",
+   "body": {
+    "status": "error",
+    "mode": "refusal",
+    "fallback": false,
+    "error": {
+     "code": "UNSUPPORTED_PARAMETER",
+     "message": "Unknown parameters are refused; RPC URLs and free-form questions are not accepted"
+    },
+    "verified_answer": false
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/tx?hash=0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6&chain=ethereum",
+   "body": {
+    "hash": "0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+    "chain": "ethereum",
+    "from": "0xd29cf274e4a99930fc6f7dfd32e984850efef886",
+    "to": "0x6928f3e126dbac9923d52300fdef714b280b305c",
+    "contract_name": null,
+    "is_contract_call": false,
+    "self_transfer": false,
+    "status": "ok",
+    "value_eth": 0.11799281538584273,
+    "value_eth_exact": "0.11799281538584274",
+    "block_number": 26283410,
+    "selector": null,
+    "method": null,
+    "source": "rpc",
+    "answer": "The recipient was 0x6928f3e126dbac9923d52300fdef714b280b305c, and the transaction carried 0.11799281538584274 ETH in native value. It was sent from 0xd29cf274e4a99930fc6f7dfd32e984850efef886 in block 26283410 with status ok.",
+    "signal": "The recipient was 0x6928f3e126dbac9923d52300fdef714b280b305c, and the transaction carried 0.11799281538584274 ETH in native value. It was sent from 0xd29cf274e4a99930fc6f7dfd32e984850efef886 in block 26283410 with status ok."
+   }
+  },
+  {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/query?hash=0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+   "http_status": 404,
+   "body": {
+    "non_json_body_first_200_chars": "<!DOCTYPE html><html lang=\"en\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"/><link rel=\"stylesheet\" href=\"/_next/stati"
+   }
+  },
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "status": "success",
+    "from": "0x7bb381b989b2f6e2f4ef8618091daa25802f8f04",
+    "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "value_wei": "0",
+    "symbol": "ETH",
+    "block_number": 26283410,
+    "confirmations": 41,
+    "gas_used": 45172,
+    "gas_burned_wei": "3589593070344",
+    "fee_wei": "93933593070344",
+    "timestamp": "2026-10-27T10:20:59.000Z",
+    "summary": "Ethereum transaction 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d is confirmed and succeeded: sent from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 to 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, mined in block 26283410 with 41 confirmations. It burned 0.000003589593070344 ETH (3589593070344 wei) in base fees, part of a total fee of 0.000093933593070344 ETH.",
+    "confidence": 0.98,
+    "source": "transaction receipt and block over public RPC",
+    "readings": "hash 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d, chain Ethereum, chain id 1, status success, from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04, to 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48, block 26283410, confirmations 41, gas used 45172, effective gas price 2.0795 gwei, base fee burned 0.000003589593070344 ETH, total fee 0.000093933593070344 ETH, timestamp 2026-10-27T10:20:59.000Z, read 2026-10-27T10:29:23.692Z.",
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "as_of": "2026-10-27T10:29:23.692Z"
+   }
+  },
+  {
+   "url": "https://referenceforge.0xsaroj001.workers.dev/verify-transfer?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d&chain=ethereum",
+   "body": {
+    "status": "error",
+    "mode": "refusal",
+    "fallback": false,
+    "error": {
+     "code": "UNSUPPORTED_PARAMETER",
+     "message": "Unknown parameters are refused; RPC URLs and free-form questions are not accepted"
+    },
+    "verified_answer": false
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/tx?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d&chain=ethereum",
+   "body": {
+    "hash": "0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+    "chain": "ethereum",
+    "from": "0x7bb381b989b2f6e2f4ef8618091daa25802f8f04",
+    "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "contract_name": "the USDC token contract",
+    "is_contract_call": true,
+    "self_transfer": false,
+    "status": "ok",
+    "value_eth": 0.0,
+    "value_eth_exact": "0",
+    "block_number": 26283410,
+    "selector": "0xa9059cbb",
+    "method": "transfer",
+    "source": "rpc",
+    "answer": "The recipient was 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 (the USDC token contract), and the transaction carried 0 ETH in native value (the call invoked its transfer method). It was sent from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 in block 26283410 with status ok.",
+    "signal": "The recipient was 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 (the USDC token contract), and the transaction carried 0 ETH in native value (the call invoked its transfer method). It was sent from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 in block 26283410 with status ok."
+   }
+  },
+  {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/query?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+   "http_status": 404,
+   "body": {
+    "non_json_body_first_200_chars": "<!DOCTYPE html><html lang=\"en\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"/><link rel=\"stylesheet\" href=\"/_next/stati"
+   }
+  },
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+    "chain": "base",
+    "chain_id": 8453,
+    "status": "failed",
+    "from": "0xd3029c53e48b4c4a9875933d55dc5855108c8edb",
+    "to": "0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163",
+    "value_wei": "0",
+    "symbol": "ETH",
+    "block_number": 53153719,
+    "confirmations": 93,
+    "gas_used": 51573,
+    "gas_burned_wei": "257865000000",
+    "fee_wei": "361011000000",
+    "timestamp": "2026-10-27T10:26:25.000Z",
+    "summary": "Base transaction 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07 is confirmed and failed: sent from 0xd3029c53e48b4c4a9875933d55dc5855108c8edb to 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163, mined in block 53153719 with 93 confirmations. It burned 0.000000257865 ETH (257865000000 wei) in base fees, part of a total fee of 0.000000361011 ETH.",
+    "confidence": 0.98,
+    "source": "transaction receipt and block over public RPC",
+    "readings": "hash 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07, chain Base, chain id 8453, status failed, from 0xd3029c53e48b4c4a9875933d55dc5855108c8edb, to 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163, block 53153719, confirmations 93, gas used 51573, effective gas price 0.007 gwei, base fee burned 0.000000257865 ETH, total fee 0.000000361011 ETH, timestamp 2026-10-27T10:26:25.000Z, read 2026-10-27T10:29:33.162Z.",
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "as_of": "2026-10-27T10:29:33.162Z"
+   }
+  },
+  {
+   "url": "https://referenceforge.0xsaroj001.workers.dev/verify-transfer?hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07&chain=base",
+   "body": {
+    "status": "error",
+    "mode": "refusal",
+    "fallback": false,
+    "error": {
+     "code": "UNSUPPORTED_PARAMETER",
+     "message": "Unknown parameters are refused; RPC URLs and free-form questions are not accepted"
+    },
+    "verified_answer": false
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/tx?hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07&chain=base",
+   "body": {
+    "hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+    "chain": "base",
+    "from": "0xd3029c53e48b4c4a9875933d55dc5855108c8edb",
+    "to": "0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163",
+    "contract_name": null,
+    "is_contract_call": true,
+    "self_transfer": false,
+    "status": "failed",
+    "value_eth": 0.0,
+    "value_eth_exact": "0",
+    "block_number": 53153719,
+    "selector": "0x3b937b6b",
+    "method": null,
+    "source": "rpc",
+    "answer": "The recipient was 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163, and the transaction carried 0 ETH in native value (the call invoked function selector 0x3b937b6b). It was sent from 0xd3029c53e48b4c4a9875933d55dc5855108c8edb in block 53153719 with status failed.",
+    "signal": "The recipient was 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163, and the transaction carried 0 ETH in native value (the call invoked function selector 0x3b937b6b). It was sent from 0xd3029c53e48b4c4a9875933d55dc5855108c8edb in block 53153719 with status failed."
+   }
+  },
+  {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/query?hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+   "http_status": 404,
+   "body": {
+    "non_json_body_first_200_chars": "<!DOCTYPE html><html lang=\"en\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"/><link rel=\"stylesheet\" href=\"/_next/stati"
+   }
+  },
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+    "found": false,
+    "summary": "Transaction 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 was not found on any chain this miner reads (ethereum, base, arbitrum, optimism, polygon, base-sepolia, sepolia), so its status cannot be verified.",
+    "supported": true,
+    "confidence": 0.5,
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "as_of": "2026-10-27T10:29:42.862Z"
+   }
+  },
+  {
+   "url": "https://referenceforge.0xsaroj001.workers.dev/verify-transfer?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335&chain=polygon",
+   "body": {
+    "status": "error",
+    "mode": "refusal",
+    "fallback": false,
+    "error": {
+     "code": "UNSUPPORTED_PARAMETER",
+     "message": "Unknown parameters are refused; RPC URLs and free-form questions are not accepted"
+    },
+    "verified_answer": false
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/tx?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335&chain=polygon",
+   "body": {
+    "hash": "0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+    "chain": "ethereum",
+    "found": false,
+    "source": "rpc",
+    "signal": "No transaction with hash 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 was found on Ethereum; it does not exist on-chain and cannot be confirmed successful."
+   }
+  },
+  {
+   "url": "https://omni-chat.13.237.89.59.sslip.io/query?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+   "http_status": 404,
+   "body": {
+    "non_json_body_first_200_chars": "<!DOCTYPE html><html lang=\"en\" dir=\"ltr\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"/><link rel=\"stylesheet\" href=\"/_next/stati"
+   }
+  },
+  {
+   "url": "https://referenceforge.0xsaroj001.workers.dev/verify-transfer?tx_hash=0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5&chain=base&asset=erc20&token=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "body": {
+    "status": "ok",
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "network": "base",
+    "chain_id": "8453",
+    "observed_at": "2026-10-27T10:30:39.088Z",
+    "verification": {
+     "method": "two_operator_exact_agreement",
+     "sources": [
+      {
+       "operator": "Alchemy account RPC",
+       "batches": [
+        {
+         "methods": [
+          "eth_chainId",
+          "eth_getBlockByNumber",
+          "eth_getTransactionByHash"
+         ],
+         "attempts": 1,
+         "response_sha256": "74c88995a2f0368f7f262db85ddba19723c75c5c3c33a3a77156ec9e2f47b337",
+         "duration_ms": 239
+        },
+        {
+         "methods": [
+          "eth_getTransactionReceipt"
+         ],
+         "attempts": 1,
+         "response_sha256": "992d59f15281c344e0fbedf6b86d6166679eb3f74165491723596823a3a035da",
+         "duration_ms": 162
+        },
+        {
+         "methods": [
+          "eth_getBlockByNumber",
+          "eth_getBlockByNumber"
+         ],
+         "attempts": 1,
+         "response_sha256": "ea6c003e68d988a6aa39a3c96d0055eaa1658a7b67d1134e481fe1813c396738",
+         "duration_ms": 193
+        }
+       ]
+      },
+      {
+       "operator": "Allnodes PublicNode",
+       "batches": [
+        {
+         "methods": [
+          "eth_chainId",
+          "eth_getBlockByNumber",
+          "eth_getTransactionByHash",
+          "eth_getTransactionReceipt"
+         ],
+         "attempts": 1,
+         "response_sha256": "b20a1edbdb44dd7096e18abf4789d92494103420a1d9d1917ccf2822f9a6c089",
+         "duration_ms": 516
+        },
+        {
+         "methods": [
+          "eth_getBlockByNumber",
+          "eth_getBlockByNumber"
+         ],
+         "attempts": 1,
+         "response_sha256": "ea6c003e68d988a6aa39a3c96d0055eaa1658a7b67d1134e481fe1813c396738",
+         "duration_ms": 132
+        }
+       ]
+      }
+     ],
+     "rpc_cost": {
+      "http_requests": 5,
+      "rpc_methods": 12,
+      "rate_limit_retries": 0
+     },
+     "cryptographic_state_proof": false
+    },
+    "limitations": [
+     "Two RPC operators can still share an upstream or common fault; agreement is not a Merkle inclusion proof.",
+     "Only Base/Base Sepolia EVM scope is implemented.",
+     "ERC-20 verification attests receipt events from the requested contract, not token legitimacy, balance deltas, NFT transfers or economic finality."
+    ],
+    "tx_hash": "0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+    "state": "mined_success",
+    "verified_answer": true,
+    "fulfillment": "answered",
+    "transaction": {
+     "hash": "0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+     "from": "0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "value_wei": "0",
+     "nonce": "3180359",
+     "gas_limit": "45439",
+     "input": "0xa9059cbb000000000000000000000000f5dc1a4005d369124c42f7b0eb66e56da84922470000000000000000000000000000000000000000000000000000000000181f95",
+     "type": "2",
+     "block_hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "block_number": "53153719",
+     "transaction_index": "193"
+    },
+    "receipt": {
+     "tx_hash": "0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+     "from": "0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95",
+     "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "block_hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "block_number": "53153719",
+     "transaction_index": "193",
+     "status": "1",
+     "gas_used": "45059",
+     "effective_gas_price": "6000000",
+     "l1_fee_wei": "752034395",
+     "operator_fee_scalar": null,
+     "operator_fee_constant": null,
+     "logs": [
+      {
+       "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x0000000000000000000000001d7f97d26ae2c01f9b01fc252b73cf0db3397e95",
+        "0x000000000000000000000000f5dc1a4005d369124c42f7b0eb66e56da8492247"
+       ],
+       "data": "0x0000000000000000000000000000000000000000000000000000000000181f95",
+       "log_index": "647"
+      }
+     ]
+    },
+    "block": {
+     "number": "53153719",
+     "hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "timestamp": "1793096785",
+     "parent_hash": "0xeb7482528da67d64505dede1fbc87500edf1f5a6265f776c9b9580f1abd99fe4",
+     "base_fee_per_gas": "5000000"
+    },
+    "confirmations_l2": "127",
+    "confirmation_scope": "L2 block inclusion only; not Ethereum L1 finality or bridge settlement",
+    "fees": {
+     "gas_used": "45059",
+     "effective_gas_price_wei": "6000000",
+     "execution_fee_wei": "270354000000",
+     "base_fee_component_wei": "225295000000",
+     "priority_fee_component_wei": "45059000000",
+     "l1_data_fee_wei": "752034395",
+     "known_fee_subtotal_wei": "271106034395",
+     "operator_fee_scalar": null,
+     "operator_fee_constant_wei": null,
+     "total_fee_wei": null,
+     "l2_base_fee_disposition": "fee_vault_not_burned",
+     "scope": "Execution fee and provider-reported L1/operator parameters. Complete total and Ethereum L1 burn allocation are not asserted on Base."
+    },
+    "evidence_url": "https://basescan.org/tx/0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+    "asset": "erc20",
+    "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "expectation": {
+     "chain": "base",
+     "tx_hash": "0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+     "asset": "erc20",
+     "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+     "min_confirmations": "1"
+    },
+    "transfers": [
+     {
+      "from": "0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95",
+      "to": "0xf5dc1a4005d369124c42f7b0eb66e56da8492247",
+      "amount_raw": "1580949",
+      "unit": "token_base_units",
+      "log_index": "647",
+      "evidence": "erc20_transfer_event"
+     }
+    ],
+    "claim_verified": true,
+    "score_value": "1",
+    "summary": "Requested transfer is supported by two RPC sources at the same canonical inclusion block.",
+    "duration_ms": 709
+   }
+  },
+  {
+   "url": "https://referenceforge.0xsaroj001.workers.dev/tx?tx_hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07&chain=base",
+   "body": {
+    "status": "ok",
+    "intent": "ONCHAIN_TX_LOOKUP",
+    "network": "base",
+    "chain_id": "8453",
+    "observed_at": "2026-10-27T10:30:31.445Z",
+    "verification": {
+     "method": "two_operator_exact_agreement",
+     "sources": [
+      {
+       "operator": "Alchemy account RPC",
+       "batches": [
+        {
+         "methods": [
+          "eth_chainId",
+          "eth_getBlockByNumber",
+          "eth_getTransactionByHash"
+         ],
+         "attempts": 1,
+         "response_sha256": "352ac71f2f2f6516a2b235a1c42c32514fa597ea4890bd466fccc8ae59daf1eb",
+         "duration_ms": 335
+        },
+        {
+         "methods": [
+          "eth_getTransactionReceipt"
+         ],
+         "attempts": 1,
+         "response_sha256": "fe65e9e78d086b32cf5a8caa9b7c14331790a57a66dfb852722e0a8411f14088",
+         "duration_ms": 173
+        },
+        {
+         "methods": [
+          "eth_getBlockByNumber",
+          "eth_getBlockByNumber"
+         ],
+         "attempts": 1,
+         "response_sha256": "e8f00c51a93637700ec0351c302491d0b667be13efc88f7a89ef98ce83b61312",
+         "duration_ms": 95
+        }
+       ]
+      },
+      {
+       "operator": "Allnodes PublicNode",
+       "batches": [
+        {
+         "methods": [
+          "eth_chainId",
+          "eth_getBlockByNumber",
+          "eth_getTransactionByHash",
+          "eth_getTransactionReceipt"
+         ],
+         "attempts": 1,
+         "response_sha256": "11db7d8bb8a1cdc82b85b895fcb193aa6f5819de2b29160c65cddb9fc790bba1",
+         "duration_ms": 428
+        },
+        {
+         "methods": [
+          "eth_getBlockByNumber",
+          "eth_getBlockByNumber"
+         ],
+         "attempts": 1,
+         "response_sha256": "e8f00c51a93637700ec0351c302491d0b667be13efc88f7a89ef98ce83b61312",
+         "duration_ms": 294
+        }
+       ]
+      }
+     ],
+     "rpc_cost": {
+      "http_requests": 5,
+      "rpc_methods": 12,
+      "rate_limit_retries": 0
+     },
+     "cryptographic_state_proof": false
+    },
+    "limitations": [
+     "Two RPC operators can still share an upstream or common fault; agreement is not a Merkle inclusion proof.",
+     "Only Base/Base Sepolia EVM scope is implemented."
+    ],
+    "tx_hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+    "state": "reverted",
+    "verified_answer": true,
+    "fulfillment": "answered",
+    "transaction": {
+     "hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+     "from": "0xd3029c53e48b4c4a9875933d55dc5855108c8edb",
+     "to": "0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163",
+     "value_wei": "0",
+     "nonce": "37396",
+     "gas_limit": "196000",
+     "input": "0x3b937b6b0000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f59288000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000075e45ea63a74e400000000000000000000000000000000000000000000000087d61ade2bffb000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000032b0fb7",
+     "type": "2",
+     "block_hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "block_number": "53153719",
+     "transaction_index": "45"
+    },
+    "receipt": {
+     "tx_hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+     "from": "0xd3029c53e48b4c4a9875933d55dc5855108c8edb",
+     "to": "0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163",
+     "block_hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "block_number": "53153719",
+     "transaction_index": "45",
+     "status": "0",
+     "gas_used": "51573",
+     "effective_gas_price": "7000000",
+     "l1_fee_wei": "1309050480",
+     "operator_fee_scalar": null,
+     "operator_fee_constant": null,
+     "logs": []
+    },
+    "block": {
+     "number": "53153719",
+     "hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "timestamp": "1793096785",
+     "parent_hash": "0xeb7482528da67d64505dede1fbc87500edf1f5a6265f776c9b9580f1abd99fe4",
+     "base_fee_per_gas": "5000000"
+    },
+    "confirmations_l2": "123",
+    "confirmation_scope": "L2 block inclusion only; not Ethereum L1 finality or bridge settlement",
+    "fees": {
+     "gas_used": "51573",
+     "effective_gas_price_wei": "7000000",
+     "execution_fee_wei": "361011000000",
+     "base_fee_component_wei": "257865000000",
+     "priority_fee_component_wei": "103146000000",
+     "l1_data_fee_wei": "1309050480",
+     "known_fee_subtotal_wei": "362320050480",
+     "operator_fee_scalar": null,
+     "operator_fee_constant_wei": null,
+     "total_fee_wei": null,
+     "l2_base_fee_disposition": "fee_vault_not_burned",
+     "scope": "Execution fee and provider-reported L1/operator parameters. Complete total and Ethereum L1 burn allocation are not asserted on Base."
+    },
+    "evidence_url": "https://basescan.org/tx/0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+    "metric": "transaction",
+    "score_value": "0",
+    "value": {
+     "hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+     "from": "0xd3029c53e48b4c4a9875933d55dc5855108c8edb",
+     "to": "0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163",
+     "value_wei": "0",
+     "nonce": "37396",
+     "gas_limit": "196000",
+     "input": "0x3b937b6b0000000000000000000000005be75e3b0aff5d1a042a5363ae36acb1d6d755ea000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda0291300000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000000000001000000000000000000000000b0b24b89db0dafbe43c5b40226b63a179f59288000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000075e45ea63a74e400000000000000000000000000000000000000000000000087d61ade2bffb000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000032b0fb7",
+     "type": "2",
+     "block_hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "block_number": "53153719",
+     "transaction_index": "45"
+    },
+    "unit": "execution_status",
+    "summary": "Transaction 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07 is reverted; status = 0. Gas used: 51573. L2 confirmations: 123.",
+    "field": "status",
+    "duration_ms": 802
+   }
+  },
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?hash=0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5&chain=base",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5",
+    "chain": "base",
+    "chain_id": 8453,
+    "status": "success",
+    "from": "0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95",
+    "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "value_wei": "0",
+    "symbol": "ETH",
+    "block_number": 53153719,
+    "confirmations": 124,
+    "gas_used": 45059,
+    "gas_burned_wei": "225295000000",
+    "fee_wei": "270354000000",
+    "timestamp": "2026-10-27T10:26:25.000Z",
+    "summary": "Base transaction 0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5 is confirmed and succeeded: sent from 0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95 to 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913, mined in block 53153719 with 124 confirmations. It burned 0.000000225295 ETH (225295000000 wei) in base fees, part of a total fee of 0.000000270354 ETH.",
+    "confidence": 0.98,
+    "source": "transaction receipt and block over public RPC",
+    "readings": "hash 0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5ce037307e0bb307e5, chain Base, chain id 8453, status success, from 0x1d7f97d26ae2c01f9b01fc252b73cf0db3397e95, to 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913, block 53153719, confirmations 124, gas used 45059, effective gas price 0.006 gwei, base fee burned 0.000000225295 ETH, total fee 0.000000270354 ETH, timestamp 2026-10-27T10:26:25.000Z, read 2026-10-27T10:30:33.634Z.",
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "as_of": "2026-10-27T10:30:33.634Z"
+   }
+  },
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335&chain=polygon",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+    "chain": "polygon",
+    "summary": "Transaction 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 could not be verified: the public nodes this miner reads did not answer.",
+    "supported": true,
+    "confidence": 0.3,
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "detail": "Error: transaction not found",
+    "as_of": "2026-10-27T10:30:48.405Z"
+   }
+  },
+  {
+   "url": "https://telegraph-verify.margyn.workers.dev/transfer?question=Did transaction 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 on Polygon succeed?",
+   "body": {
+    "intent": "CRYPTO_TRANSFER_VERIFY",
+    "hash": "0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+    "found": false,
+    "summary": "Transaction 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 was not found on any chain this miner reads (ethereum, base, arbitrum, optimism, polygon, base-sepolia, sepolia), so its status cannot be verified.",
+    "supported": true,
+    "confidence": 0.5,
+    "attribution": "On-chain values read from public EVM nodes. Currency mid rates from European Central Bank reference rates via Frankfurter. Crypto quotes and order book depth from the Kraken, Bitstamp and Gemini public markets.",
+    "as_of": "2026-10-27T10:30:50.523Z"
+   }
+  },
+  {
+   "url": "https://blockstream.info/query",
+   "http_status": 200,
+   "body": {
+    "non_json_body_first_200_chars": "<!DOCTYPE html><head><meta charset=\"utf-8\"><title>Bitcoin Explorer - Blockstream.info</title><meta property=\"og:title\" content=\"Bitcoin Explorer - Blockstream.info\"><meta name=\"description\" content=\"B"
+   }
+  },
+  {
+   "url": "https://blockchain.info/query",
+   "http_status": 404,
+   "body": {
+    "error": "not-found-or-invalid-arg",
+    "message": "Item not found or argument invalid"
+   }
+  },
+  {
+   "url": "https://api.binance.com/query",
+   "http_status": 403,
+   "body": "(empty)"
+  },
+  {
+   "url": "https://miner-wine.vercel.app/transfer-verify?hash=0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+   "body": {
+    "answer": "Transaction 0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6 on ethereum succeeded in block 26283410.",
+    "hash": "0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+    "chain": "ethereum",
+    "verdict": "confirmed",
+    "confidence": 0.99,
+    "reason": "Transaction 0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6 on ethereum succeeded in block 26283410. It moved 0.11799281538584274 ETH from 0xd29cf274e4a99930fc6f7dfd32e984850efef886 to 0x6928f3e126dbac9923d52300fdef714b280b305c. It has 236 confirmations. It paid a fee of 0.000106668765042 ETH, of which 0.000001668765042 ETH was base fee burned.",
+    "transaction": {
+     "status": "confirmed",
+     "from": "0xd29cf274e4a99930fc6f7dfd32e984850efef886",
+     "to": "0x6928f3e126dbac9923d52300fdef714b280b305c",
+     "value_wei": "117992815385842740",
+     "value": "0.11799281538584274",
+     "symbol": "ETH",
+     "block_number": 26283410,
+     "block_hash": "0xc200de78d4d805ded3e0e87e01f5eff858c73dff9c821fd4b0e3ecdfd66ef47b",
+     "receipt_status": "success",
+     "method": null,
+     "method_selector": null,
+     "contract_created": null,
+     "token_transfers": 0,
+     "gas_used": "21000",
+     "fee_wei": "106668765042000",
+     "confirmations": 236,
+     "base_fee_wei": "1668765042000",
+     "base_fee_burned": true
+    },
+    "checked_at": "2026-10-27T11:08:17.205Z",
+    "receipt": {
+     "id": "df8c66ec-b157-442e-95c0-73b3ded9c814",
+     "deployment": "miner-9ozpb4kgh-wukong4.vercel.app",
+     "answered_at": "2026-10-27T11:08:17.205Z",
+     "upstream": [
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:16.975Z",
+       "ms": 114
+      },
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:17.092Z",
+       "ms": 26
+      },
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:17.133Z",
+       "ms": 29
+      },
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:17.134Z",
+       "ms": 67
+      }
+     ],
+     "from_cache": false
+    }
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/xferverify?hash=0x16736891f68354de63850d439a2cc0895130d93b104cc30b3deb00b05863b3a6",
+   "body": {
+    "signal": "No valid transaction hash was found to verify the transfer.",
+    "answer": "No valid transaction hash was found to verify the transfer."
+   }
+  },
+  {
+   "url": "https://miner-wine.vercel.app/transfer-verify?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+   "body": {
+    "answer": "Transaction 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d on ethereum succeeded in block 26283410.",
+    "hash": "0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+    "chain": "ethereum",
+    "verdict": "confirmed",
+    "confidence": 0.99,
+    "reason": "Transaction 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d on ethereum succeeded in block 26283410. It moved 0 ETH from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 to 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 and called transfer. The receipt contains 1 token Transfer event. It has 236 confirmations. It paid a fee of 0.000093933593070344 ETH, of which 0.000003589593070344 ETH was base fee burned.",
+    "transaction": {
+     "status": "confirmed",
+     "from": "0x7bb381b989b2f6e2f4ef8618091daa25802f8f04",
+     "to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "value_wei": "0",
+     "value": "0",
+     "symbol": "ETH",
+     "block_number": 26283410,
+     "block_hash": "0xc200de78d4d805ded3e0e87e01f5eff858c73dff9c821fd4b0e3ecdfd66ef47b",
+     "receipt_status": "success",
+     "method": "transfer",
+     "method_selector": "0xa9059cbb",
+     "contract_created": null,
+     "token_transfers": 1,
+     "gas_used": "45172",
+     "fee_wei": "93933593070344",
+     "confirmations": 236,
+     "base_fee_wei": "3589593070344",
+     "base_fee_burned": true
+    },
+    "checked_at": "2026-10-27T11:08:21.010Z",
+    "receipt": {
+     "id": "a6009835-f421-4071-b66f-3240171a552e",
+     "deployment": "miner-9ozpb4kgh-wukong4.vercel.app",
+     "answered_at": "2026-10-27T11:08:21.010Z",
+     "upstream": [
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:20.543Z",
+       "ms": 39
+      },
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:20.583Z",
+       "ms": 21
+      },
+      {
+       "url": "https://api.openchain.xyz/signature-database/v1/lookup?function=0xa9059cbb&filter=true",
+       "method": "GET",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:20.606Z",
+       "ms": 403
+      },
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:20.607Z",
+       "ms": 27
+      },
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:20.608Z",
+       "ms": 36
+      }
+     ],
+     "from_cache": false
+    }
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/xferverify?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d",
+   "body": {
+    "signal": "No valid transaction hash was found to verify the transfer.",
+    "answer": "No valid transaction hash was found to verify the transfer."
+   }
+  },
+  {
+   "url": "https://miner-wine.vercel.app/transfer-verify?hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+   "body": {
+    "answer": "Transaction 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07 on base failed and was reverted in block 53153719.",
+    "hash": "0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+    "chain": "base",
+    "verdict": "reverted",
+    "confidence": 0.99,
+    "reason": "Transaction 0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07 on base failed and was reverted in block 53153719. It attempted to move 0 ETH from 0xd3029c53e48b4c4a9875933d55dc5855108c8edb to 0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163 and called contract method selector 0x3b937b6b. It has 1,260 confirmations. It paid a fee of 361,011,000,000 wei, of which 257,865,000,000 wei was base fee paid to the sequencer, not burned. A reverted transaction still consumes its gas; the value transfer did not occur. No chain was named in the request; the transaction was located on base.",
+    "transaction": {
+     "status": "reverted",
+     "from": "0xd3029c53e48b4c4a9875933d55dc5855108c8edb",
+     "to": "0x9a92db35dea2f20e14dcef52f3aeeeb8dc47e163",
+     "value_wei": "0",
+     "value": "0",
+     "symbol": "ETH",
+     "block_number": 53153719,
+     "block_hash": "0x1a2e4d2264844c4ef5a18db4f9c49c13ccf3f932822675563539e3d4aa5f80ca",
+     "receipt_status": "failure",
+     "method": null,
+     "method_selector": "0x3b937b6b",
+     "contract_created": null,
+     "token_transfers": 0,
+     "gas_used": "51573",
+     "fee_wei": "361011000000",
+     "confirmations": 1260,
+     "base_fee_wei": "257865000000",
+     "base_fee_burned": false
+    },
+    "checked_at": "2026-10-27T11:08:25.081Z",
+    "receipt": {
+     "id": "d7155c28-4699-44e3-b0e9-bd4d48537722",
+     "deployment": "miner-9ozpb4kgh-wukong4.vercel.app",
+     "answered_at": "2026-10-27T11:08:25.081Z",
+     "upstream": [
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.229Z",
+       "ms": 21
+      },
+      {
+       "url": "https://eth.drpc.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.250Z",
+       "ms": 148
+      },
+      {
+       "url": "https://eth.merkle.io/",
+       "method": "POST",
+       "status": 429,
+       "started_at": "2026-10-27T11:08:24.399Z",
+       "ms": 36
+      },
+      {
+       "url": "https://mainnet.base.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.435Z",
+       "ms": 45
+      },
+      {
+       "url": "https://arb1.arbitrum.io/rpc",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.436Z",
+       "ms": 50
+      },
+      {
+       "url": "https://mainnet.optimism.io/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.436Z",
+       "ms": 130
+      },
+      {
+       "url": "https://polygon-bor-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 403,
+       "started_at": "2026-10-27T11:08:24.437Z",
+       "ms": 58
+      },
+      {
+       "url": "https://bsc-dataseed.bnbchain.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.437Z",
+       "ms": 27
+      },
+      {
+       "url": "https://api.avax.network/ext/bc/C/rpc",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.438Z",
+       "ms": 54
+      },
+      {
+       "url": "https://mainnet.base.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.566Z",
+       "ms": 19
+      },
+      {
+       "url": "https://mainnet.base.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.586Z",
+       "ms": 26
+      },
+      {
+       "url": "https://api.openchain.xyz/signature-database/v1/lookup?function=0x3b937b6b&filter=true",
+       "method": "GET",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.613Z",
+       "ms": 113
+      },
+      {
+       "url": "https://mainnet.base.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.614Z",
+       "ms": 19
+      },
+      {
+       "url": "https://mainnet.base.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.614Z",
+       "ms": 26
+      },
+      {
+       "url": "https://www.4byte.directory/api/v1/signatures/?hex_signature=REDACTED",
+       "method": "GET",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:24.726Z",
+       "ms": 346
+      }
+     ],
+     "from_cache": false
+    }
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/xferverify?hash=0x410d6cefb81278bfdd240553fb865dddacd127dcb99c4b2bd605670ec0309e07",
+   "body": {
+    "signal": "No valid transaction hash was found to verify the transfer.",
+    "answer": "No valid transaction hash was found to verify the transfer."
+   }
+  },
+  {
+   "url": "https://miner-wine.vercel.app/transfer-verify?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+   "body": {
+    "answer": "Transaction 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 on polygon succeeded in block 96260960.",
+    "hash": "0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+    "chain": "polygon",
+    "verdict": "confirmed",
+    "confidence": 0.99,
+    "reason": "Transaction 0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335 on polygon succeeded in block 96260960. It moved 0 POL from 0x918bda2114c1d7fbe4738c49bbdde25cc3538cec to 0xc2132d05d31c914a87c6611c10748aeb04b58e8f and called transfer. The receipt contains 1 token Transfer event. It has 1,666 confirmations. It paid a fee of 0.03051504386437056 POL, of which 0.01727707828837056 POL was base fee burned. No chain was named in the request; the transaction was located on polygon.",
+    "transaction": {
+     "status": "confirmed",
+     "from": "0x918bda2114c1d7fbe4738c49bbdde25cc3538cec",
+     "to": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+     "value_wei": "0",
+     "value": "0",
+     "symbol": "POL",
+     "block_number": 96260960,
+     "block_hash": "0xdf40f0ce1b4e3d496e5e78f2443981a7fb1e7c52f37f79f6b9ba9129a94c8ea8",
+     "receipt_status": "success",
+     "method": "transfer",
+     "method_selector": "0xa9059cbb",
+     "contract_created": null,
+     "token_transfers": 1,
+     "gas_used": "71984",
+     "fee_wei": "30515043864370560",
+     "confirmations": 1666,
+     "base_fee_wei": "17277078288370560",
+     "base_fee_burned": true
+    },
+    "checked_at": "2026-10-27T11:08:28.126Z",
+    "receipt": {
+     "id": "ec4429a1-ed18-4966-b60e-f957a6ff7a57",
+     "deployment": "miner-9ozpb4kgh-wukong4.vercel.app",
+     "answered_at": "2026-10-27T11:08:28.126Z",
+     "upstream": [
+      {
+       "url": "https://ethereum-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.732Z",
+       "ms": 18
+      },
+      {
+       "url": "https://eth.drpc.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.750Z",
+       "ms": 138
+      },
+      {
+       "url": "https://eth.merkle.io/",
+       "method": "POST",
+       "status": 429,
+       "started_at": "2026-10-27T11:08:27.888Z",
+       "ms": 18
+      },
+      {
+       "url": "https://mainnet.base.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.906Z",
+       "ms": 21
+      },
+      {
+       "url": "https://arb1.arbitrum.io/rpc",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.907Z",
+       "ms": 32
+      },
+      {
+       "url": "https://mainnet.optimism.io/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.907Z",
+       "ms": 114
+      },
+      {
+       "url": "https://polygon-bor-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.907Z",
+       "ms": 31
+      },
+      {
+       "url": "https://bsc-dataseed.bnbchain.org/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.908Z",
+       "ms": 14
+      },
+      {
+       "url": "https://api.avax.network/ext/bc/C/rpc",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:27.908Z",
+       "ms": 22
+      },
+      {
+       "url": "https://polygon-bor-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:28.021Z",
+       "ms": 43
+      },
+      {
+       "url": "https://polygon-bor-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:28.065Z",
+       "ms": 23
+      },
+      {
+       "url": "https://polygon-bor-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:28.089Z",
+       "ms": 33
+      },
+      {
+       "url": "https://polygon-bor-rpc.publicnode.com/",
+       "method": "POST",
+       "status": 200,
+       "started_at": "2026-10-27T11:08:28.089Z",
+       "ms": 36
+      }
+     ],
+     "from_cache": false
+    }
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/xferverify?hash=0xcc8aaf894697f606cd9f3df58975bd59c98721552123686db613be9e98cb3335",
+   "body": {
+    "signal": "No valid transaction hash was found to verify the transfer.",
+    "answer": "No valid transaction hash was found to verify the transfer."
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/xferverify?query=Verify transfer 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d on ethereum",
+   "body": {
+    "signal": "The transfer 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d on Ethereum is CONFIRMED in block 26283410: it moved 0 ETH from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 to 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. The transaction is settled on-chain and verifiable.",
+    "answer": "The transfer 0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d on Ethereum is CONFIRMED in block 26283410: it moved 0 ETH from 0x7bb381b989b2f6e2f4ef8618091daa25802f8f04 to 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48. The transaction is settled on-chain and verifiable.",
+    "confirmed": true,
+    "source": "rpc"
+   }
+  },
+  {
+   "url": "https://hub.shadrakbessanh.me/xferverify?hash=0x46cb3d22f7138b8444db94bedafeed4e6a5b61a09dfc7d1a10e2676f26d42b9d&chain=ethereum",
+   "body": {
+    "signal": "No valid transaction hash was found to verify the transfer.",
+    "answer": "No valid transaction hash was found to verify the transfer."
+   }
+  }
+ ]
+}
