@@ -22,8 +22,8 @@ Updated 2026-10-27. Read this first in a new session.
 | Intent | Missions | Test material | Module | Gate (local) |
 |---|---|---|---|---|
 | CORPORATE_REGISTRY_LOOKUP | 6 | 40 bench, 20 held-out, 35 attacks | `scoring/corp-registry/`, 73 KB | promote on all sets, 35/35 attacks held |
-| CRYPTO_TRANSFER_VERIFY | 5 | 40 bench, 20 held-out, 37 attacks | not started | |
-| WEATHER_FORECAST_VERIFY | 5 | 40 bench, 20 held-out, 20 attacks | not started | |
+| CRYPTO_TRANSFER_VERIFY | 5 | 40 bench, 20 held-out, 37 attacks | paused: crate builds, scorer not written, plan in `scoring/crypto-transfer/STATUS.md` | |
+| WEATHER_FORECAST_VERIFY | 5 | 40 bench, 20 held-out, 20 attacks | paused: crate builds, scorer not written, plan in `scoring/weather-verify/STATUS.md` | |
 
 Material lives in `bench/` (see `bench/README.md`). Traffic notes: `research/*-traffic.md`.
 
@@ -31,7 +31,7 @@ Across all three, the default scorer barely separates right from wrong (margins 
 
 ## Next steps
 
-1. Build modules for CRYPTO_TRANSFER_VERIFY and WEATHER_FORECAST_VERIFY the same way as the registry one.
+1. PAUSED 2026-10-27 at user request. Resume by writing `src/score.rs` in `scoring/crypto-transfer/` and `scoring/weather-verify/`; each STATUS.md has the design and resume commands. The default scorer has not been measured on the weather bench set yet (run it alone, nothing else heavy alongside).
 2. Rank agreement is the open risk for CORPORATE_REGISTRY_LOOKUP (0.80 on our traffic stand-in, 0.38 to 0.56 on fixture pairs). Re-measure on real converted answers if the node exposes them.
 3. From 2026-11-01: register on testnet (only when the user says go), then write the H2 submission with the evidence the rules ask for.
 4. Ask in Discord: how to share confidential test material with judges; prize-payment terms.

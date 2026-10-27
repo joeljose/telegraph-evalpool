@@ -8,3 +8,4 @@ target/
 *.wasm
 !scoring/**/fixtures/*.wasm
 .cache/
+bench/.tmp*/
