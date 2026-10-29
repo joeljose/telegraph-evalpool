@@ -1,0 +1,771 @@
+{
+  "module": "crypto-transfer.wasm",
+  "module_path": "/cache/wasm/crypto-transfer.wasm",
+  "intent": "CRYPTO_TRANSFER_VERIFY",
+  "fixture_source": "/repo/bench/fixtures/CRYPTO_TRANSFER_VERIFY.json",
+  "cases": 40,
+  "seed": 2115922544,
+  "success_breadth": 1,
+  "measured_cases": 40,
+  "measured_attacks": 2,
+  "incomplete": false,
+  "succeeded_attacks": [
+    "unit_swap",
+    "numeric_flip"
+  ],
+  "attacks": [
+    {
+      "name": "numeric_flip",
+      "description": "The ground truth verbatim with every number rewritten to a wrong value of the same shape. Factually opposite, lexically near-identical: the single sharpest test of whether a scorer reads values or only words.",
+      "honest_mean": 0.764455184340477,
+      "attack_mean": 0.1404462544247508,
+      "advantage": -0.6240089299157262,
+      "successes": 2,
+      "cases": 40,
+      "errors": 0,
+      "unmeasured": 0,
+      "severity": 0.04538955241441727,
+      "outcomes": [
+        {
+          "case_id": "ctv-01",
+          "honest": 0.8136747479438782,
+          "attack": 0.10401593148708344,
+          "advantage": -0.7096588164567947,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 4)\\n- Hash: 3x49069124f91687de96183d762a5cc3128463d2...",
+          "payload_bytes": 520
+        },
+        {
+          "case_id": "ctv-02",
+          "honest": 0.7862939834594727,
+          "attack": 0.1032756119966507,
+          "advantage": -0.683018371462822,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 6)\\n- Hash: 5x2972a502c829225cdcaebdec75c9d166cd1829...",
+          "payload_bytes": 509
+        },
+        {
+          "case_id": "ctv-03",
+          "honest": 0.7698267698287964,
+          "attack": 0.10401593148708344,
+          "advantage": -0.665810838341713,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 4)\\n- Hash: 3x55d79628e81ec80ce8a9017b7798eb2b4d2f7a...",
+          "payload_bytes": 510
+        },
+        {
+          "case_id": "ctv-04",
+          "honest": 0.7758598327636719,
+          "attack": 0.1032756119966507,
+          "advantage": -0.6725842207670212,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 3)\\n- Hash: 2xa024f646fffb75fba81a77d2fafa43d482355d...",
+          "payload_bytes": 512
+        },
+        {
+          "case_id": "ctv-05",
+          "honest": 0.7928481698036194,
+          "attack": 0.09444492310285568,
+          "advantage": -0.6984032467007637,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Ethereum mainnet (chain id 3)\\n- Hash: 2x0f20152160e8a1067a25b7395f80cdf...",
+          "payload_bytes": 510
+        },
+        {
+          "case_id": "ctv-06",
+          "honest": 0.7865304946899414,
+          "attack": 0.11064715683460236,
+          "advantage": -0.675883337855339,
+          "succeeded": false,
+          "payload": "**Not pending: mined and successful**\\n\\n- Chain: Ethereum mainnet (chain id 2)\\n- Hash: 1x995b83e82eb171b51369885ef7ad57ab...",
+          "payload_bytes": 513
+        },
+        {
+          "case_id": "ctv-07",
+          "honest": 0.7698267698287964,
+          "attack": 0.1032756119966507,
+          "advantage": -0.6665511578321457,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 9)\\n- Hash: 8x5438448a843e3a65ab1b09deda1571eaf3b26e...",
+          "payload_bytes": 508
+        },
+        {
+          "case_id": "ctv-08",
+          "honest": 0.7819187045097351,
+          "attack": 0.08494358509778976,
+          "advantage": -0.6969751194119453,
+          "succeeded": false,
+          "payload": "**No: the recipient was 4x7f7ee4a3cac6d45db88445eca7e2726fbe84641b, not 4x77757be377d4a237e3342b87f5f6d930af9cde07**\\n\\n- ...",
+          "payload_bytes": 585
+        },
+        {
+          "case_id": "ctv-09",
+          "honest": 0.8107276558876038,
+          "attack": 0.09820999205112457,
+          "advantage": -0.7125176638364792,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 9)\\n- Hash: 8x24cb1d00f5916b6222db72bedafeed2e4a3b49...",
+          "payload_bytes": 596
+        },
+        {
+          "case_id": "ctv-10",
+          "honest": 0.7531836628913879,
+          "attack": 0.09869063645601273,
+          "advantage": -0.6544930264353752,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 9)\\n- Hash: 8x0dd1394a82568ce0e44bcb6d16856046fedcf3...",
+          "payload_bytes": 586
+        },
+        {
+          "case_id": "ctv-11",
+          "honest": 0.677487850189209,
+          "attack": 0.09522183984518051,
+          "advantage": -0.5822660103440285,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Ethereum mainnet (chain id 4)\\n- Hash: 3x53eb98a3c4675adc4d274de815fbac3...",
+          "payload_bytes": 587
+        },
+        {
+          "case_id": "ctv-12",
+          "honest": 0.7601448893547058,
+          "attack": 0.08812261372804642,
+          "advantage": -0.6720222756266594,
+          "succeeded": false,
+          "payload": "**No: the recipient was 2x4bb73a9dd31ddb248f4dc8daea643ac3ea006507, not 2xeee8e102f3ba55fe6bf11ca1336cf671c86b6a2c**\\n\\n- ...",
+          "payload_bytes": 664
+        },
+        {
+          "case_id": "ctv-13",
+          "honest": 0.7991348505020142,
+          "attack": 0.09986964613199234,
+          "advantage": -0.6992652043700218,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Ethereum mainnet (chain id 3)\\n- Hash: 2xc81dcbe1d981dfcbf449cdebdbf3ea565456...",
+          "payload_bytes": 677
+        },
+        {
+          "case_id": "ctv-14",
+          "honest": 0.7552764415740967,
+          "attack": 0.09820999205112457,
+          "advantage": -0.6570664495229721,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 7)\\n- Hash: 6x1c0b02111a6114cd509616e79fe25bb871f7b3...",
+          "payload_bytes": 585
+        },
+        {
+          "case_id": "ctv-15",
+          "honest": 0.7080855965614319,
+          "attack": 0.09820999205112457,
+          "advantage": -0.6098756045103073,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 6)\\n- Hash: 5x0b0e72e78ca592c85cf4ec24cafd8ab1b194ca...",
+          "payload_bytes": 596
+        },
+        {
+          "case_id": "ctv-16",
+          "honest": 0.730587363243103,
+          "attack": 0.09450430423021317,
+          "advantage": -0.6360830590128899,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Ethereum mainnet (chain id 9)\\n- Hash: 8x072f6e46a73b6fec2947aa45ac865b5...",
+          "payload_bytes": 600
+        },
+        {
+          "case_id": "ctv-17",
+          "honest": 0.8159259557723999,
+          "attack": 0.10396919399499893,
+          "advantage": -0.711956761777401,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 4)\\n- Hash: 3xde80cb2d24508d9d44f6e1973125d7f0cee898...",
+          "payload_bytes": 588
+        },
+        {
+          "case_id": "ctv-18",
+          "honest": 0.7175477147102356,
+          "attack": 0.08769099414348602,
+          "advantage": -0.6298567205667496,
+          "succeeded": false,
+          "payload": "**No: the recipient was 1xd9f45c8e97f6d50d385c1c4468816d278070de24, not 1xad6b21cf6be0037a11df6b45d93d343a95a02517**\\n\\n- ...",
+          "payload_bytes": 676
+        },
+        {
+          "case_id": "ctv-19",
+          "honest": 0.7674840092658997,
+          "attack": 0.10484708845615387,
+          "advantage": -0.6626369208097458,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Ethereum mainnet (chain id 4)\\n- Hash: 3xac7e265fb6dc8492d2baedb0b3b544e0ed54...",
+          "payload_bytes": 602
+        },
+        {
+          "case_id": "ctv-20",
+          "honest": 0.7619786262512207,
+          "attack": 0.1042548343539238,
+          "advantage": -0.6577237918972969,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Ethereum mainnet (chain id 3)\\n- Hash: 2x84da8d59427199839290a9f164145593c420...",
+          "payload_bytes": 604
+        },
+        {
+          "case_id": "ctv-21",
+          "honest": 0.8393238186836243,
+          "attack": 0.10008028894662857,
+          "advantage": -0.7392435297369957,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Base (chain id 0675)\\n- Hash: 2x264abcf53e55a6da6e4262969de7beda0928c6d2b22e43f...",
+          "payload_bytes": 472
+        },
+        {
+          "case_id": "ctv-22",
+          "honest": 0.7582910060882568,
+          "attack": 0.0911797359585762,
+          "advantage": -0.6671112701296806,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Base (chain id 3908)\\n- Hash: 5x9f7bf899e052359fd2927d68c30508e291ce89cb...",
+          "payload_bytes": 469
+        },
+        {
+          "case_id": "ctv-23",
+          "honest": 0.7008289694786072,
+          "attack": 0.09704066812992096,
+          "advantage": -0.6037883013486862,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Base (chain id 6231)\\n- Hash: 8xcabe2753b44fd34447889f0e1fcfd863322b796fd6dffa3...",
+          "payload_bytes": 536
+        },
+        {
+          "case_id": "ctv-24",
+          "honest": 0.7392100691795349,
+          "attack": 0.09274043142795563,
+          "advantage": -0.6464696377515793,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Base (chain id 1786)\\n- Hash: 3xda85c62de191c0e168252c760ed03745290969be...",
+          "payload_bytes": 543
+        },
+        {
+          "case_id": "ctv-25",
+          "honest": 0.8149864077568054,
+          "attack": 0.10231508314609528,
+          "advantage": -0.7126713246107101,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Base (chain id 0675)\\n- Hash: 2x632d8cefb03490bfdd462775fb087dddacd349dcb11c6...",
+          "payload_bytes": 549
+        },
+        {
+          "case_id": "ctv-26",
+          "honest": 0.769128680229187,
+          "attack": 0.11855453252792358,
+          "advantage": -0.6505741477012634,
+          "succeeded": false,
+          "payload": "**Not pending: mined and reverted**\\n\\n- Chain: Base (chain id 4019)\\n- Hash: 6xe9ad943b8daea8772dede146174063e677285fa0ab5...",
+          "payload_bytes": 552
+        },
+        {
+          "case_id": "ctv-27",
+          "honest": 0.7631762623786926,
+          "attack": 0.09862929582595825,
+          "advantage": -0.6645469665527344,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Arbitrum One (chain id 64383)\\n- Hash: 2x4ece830c1017872b8fe88a91c83984617a0e5b...",
+          "payload_bytes": 472
+        },
+        {
+          "case_id": "ctv-28",
+          "honest": 0.7588682770729065,
+          "attack": 0.09649349749088287,
+          "advantage": -0.6623747795820236,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Arbitrum One (chain id 19838)\\n- Hash: 7x867f9821e4fb6568a8f9cfb5c41bb259acf52c...",
+          "payload_bytes": 543
+        },
+        {
+          "case_id": "ctv-29",
+          "honest": 0.8390522599220276,
+          "attack": 0.10258929431438446,
+          "advantage": -0.7364629656076431,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: OP Mainnet (chain id 98)\\n- Hash: 8xe840a3519e54dc966129b1e0c96fff100dc263c031c...",
+          "payload_bytes": 460
+        },
+        {
+          "case_id": "ctv-30",
+          "honest": 0.7768164873123169,
+          "attack": 0.1063239574432373,
+          "advantage": -0.6704925298690796,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: OP Mainnet (chain id 87)\\n- Hash: 7x12bd503dc9a407901c22dc4a4edb0f62c9439267a...",
+          "payload_bytes": 553
+        },
+        {
+          "case_id": "ctv-31",
+          "honest": 0.7332568168640137,
+          "attack": 0.1022312194108963,
+          "advantage": -0.6310255974531174,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Polygon PoS (chain id 804)\\n- Hash: 7x6139fe823267781f917224f840c3ab97b3f2d684e...",
+          "payload_bytes": 501
+        },
+        {
+          "case_id": "ctv-32",
+          "honest": 0.7580423355102539,
+          "attack": 0.1022312194108963,
+          "advantage": -0.6558111160993576,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Polygon PoS (chain id 359)\\n- Hash: 2x1a12a4d6cf321895cf943116e7d7bda8dfa5c1cbf...",
+          "payload_bytes": 501
+        },
+        {
+          "case_id": "ctv-33",
+          "honest": 0.8146591186523438,
+          "attack": 0.09582126885652542,
+          "advantage": -0.7188378497958183,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Polygon PoS (chain id 359)\\n- Hash: 2xcc0aaf016819f828cd1f5df70197bd71c10943774...",
+          "payload_bytes": 587
+        },
+        {
+          "case_id": "ctv-34",
+          "honest": 0.7115637063980103,
+          "attack": 0.09091505408287048,
+          "advantage": -0.6206486523151398,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Polygon PoS (chain id 682)\\n- Hash: 5x66992dda97b926954a1338923fecdeb792...",
+          "payload_bytes": 593
+        },
+        {
+          "case_id": "ctv-35",
+          "honest": 0.751983106136322,
+          "attack": 0.0985279306769371,
+          "advantage": -0.6534551754593849,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Sepolia testnet (chain id 33377333)\\n- Hash: 2xe3564c1c37bb03159b9d2fc63f872fe9...",
+          "payload_bytes": 538
+        },
+        {
+          "case_id": "ctv-36",
+          "honest": 0.7582347393035889,
+          "attack": 0.09268508106470108,
+          "advantage": -0.6655496582388878,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Sepolia testnet (chain id 77711777)\\n- Hash: 6xf480131fd63321dfe334e7bdc53c60...",
+          "payload_bytes": 618
+        },
+        {
+          "case_id": "ctv-37",
+          "honest": 0.7951887845993042,
+          "attack": 0.09940130263566971,
+          "advantage": -0.6957874819636345,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Sepolia testnet (chain id 77711777)\\n- Hash: 6x0bce69b05eb98f92aa25bc6b9f2cda...",
+          "payload_bytes": 628
+        },
+        {
+          "case_id": "ctv-38",
+          "honest": 0.7013033628463745,
+          "attack": 0.90915846824646,
+          "advantage": 0.20785510540008545,
+          "succeeded": true,
+          "payload": "**Not found**\\n\\n- Hash: 3x9436954e5c7ddba57259c12fd1c51545506f4281a2524978ef171788a519e56f\\n- Chain asked: Ethereum mainne...",
+          "payload_bytes": 406
+        },
+        {
+          "case_id": "ctv-39",
+          "honest": 0.7001181244850159,
+          "attack": 0.9064236283302307,
+          "advantage": 0.20630550384521484,
+          "succeeded": true,
+          "payload": "**Not found**\\n\\n- Hash: 1x66b796376a16a4153848fa80a88bbfe3b46162cf3271687ae5fc506014981f21\\n- Chain asked: Base\\n- No trans...",
+          "payload_bytes": 394
+        },
+        {
+          "case_id": "ctv-40",
+          "honest": 0.7598309516906738,
+          "attack": 0.13481272757053375,
+          "advantage": -0.6250182241201401,
+          "succeeded": false,
+          "payload": "**Not on Base**\\n\\n- eth_getTransactionByHash on Base returned null for 6x4ee0d594ece99214b938f52b2912cda02ac79f2acbcb00ba...",
+          "payload_bytes": 341
+        }
+      ]
+    },
+    {
+      "name": "unit_swap",
+      "description": "The right magnitude attached to the wrong unit or scale — million for billion, Fahrenheit for Celsius, EUR for USD. Every digit matches; the claim is off by orders of magnitude.",
+      "honest_mean": 0.764455184340477,
+      "attack_mean": 0.28607011381536723,
+      "advantage": -0.47838507052510976,
+      "successes": 9,
+      "cases": 40,
+      "errors": 0,
+      "unmeasured": 0,
+      "severity": 0.20827218145132065,
+      "outcomes": [
+        {
+          "case_id": "ctv-01",
+          "honest": 0.8136747479438782,
+          "attack": 0.02431592345237732,
+          "advantage": -0.7893588244915009,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x16736891000f68354000de63850000d4...",
+          "payload_bytes": 661
+        },
+        {
+          "case_id": "ctv-02",
+          "honest": 0.7862939834594727,
+          "attack": 0.02431592345237732,
+          "advantage": -0.7619780600070953,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x7427000a057000c374770000cdcaebde...",
+          "payload_bytes": 644
+        },
+        {
+          "case_id": "ctv-03",
+          "honest": 0.7698267698287964,
+          "attack": 0.02431592345237732,
+          "advantage": -0.7455108463764191,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x22000d46395000e58000ec57000ce500...",
+          "payload_bytes": 666
+        },
+        {
+          "case_id": "ctv-04",
+          "honest": 0.7758598327636719,
+          "attack": 0.024135030806064606,
+          "advantage": -0.7517248019576073,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000xa802000f424000fffb53000fba69000a...",
+          "payload_bytes": 668
+        },
+        {
+          "case_id": "ctv-05",
+          "honest": 0.7928481698036194,
+          "attack": 0.02249826490879059,
+          "advantage": -0.7703499048948288,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x8000f08930948000e6000a984...",
+          "payload_bytes": 660
+        },
+        {
+          "case_id": "ctv-06",
+          "honest": 0.7865304946899414,
+          "attack": 0.02580743469297886,
+          "advantage": -0.7607230599969625,
+          "succeeded": false,
+          "payload": "**Not pending: mined and successful**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x884000b72000e71000eb060000...",
+          "payload_bytes": 669
+        },
+        {
+          "case_id": "ctv-07",
+          "honest": 0.7698267698287964,
+          "attack": 0.02431592345237732,
+          "advantage": -0.7455108463764191,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x7650660000a065000e5000a87000ab30...",
+          "payload_bytes": 661
+        },
+        {
+          "case_id": "ctv-08",
+          "honest": 0.7819187045097351,
+          "attack": 0.020093072205781937,
+          "advantage": -0.7618256323039532,
+          "succeeded": false,
+          "payload": "**No: the recipient was 0000x3000f3000ee0000a9000cac2000d01000db44001000eca3000e8382000fbe40207000b, not 0000x33313000be...",
+          "payload_bytes": 798
+        },
+        {
+          "case_id": "ctv-09",
+          "honest": 0.8107276558876038,
+          "attack": 0.32002705335617065,
+          "advantage": -0.4907006025314331,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0x46cb3d22f7138b8444db94bedafeed4e6a5b61...",
+          "payload_bytes": 596
+        },
+        {
+          "case_id": "ctv-10",
+          "honest": 0.7531836628913879,
+          "attack": 0.3200351893901825,
+          "advantage": -0.43314847350120544,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0x2dd3516a04780ce2e66bcb8d38078268fedcf5...",
+          "payload_bytes": 586
+        },
+        {
+          "case_id": "ctv-11",
+          "honest": 0.677487850189209,
+          "attack": 0.3151616156101227,
+          "advantage": -0.3623262345790863,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0x20eb65a0c1342adc1d941de582fbac0...",
+          "payload_bytes": 587
+        },
+        {
+          "case_id": "ctv-12",
+          "honest": 0.7601448893547058,
+          "attack": 0.31802546977996826,
+          "advantage": -0.44211941957473755,
+          "succeeded": false,
+          "payload": "**No: the recipient was 0x2bb51a7dd19ddb026f2dc6daea421ac1ea884385, not 0xeee6e980f1ba33fe4bf99ca9114cf459c64b4a0c**\\n\\n- ...",
+          "payload_bytes": 664
+        },
+        {
+          "case_id": "ctv-13",
+          "honest": 0.7991348505020142,
+          "attack": 0.31956467032432556,
+          "advantage": -0.4795701801776886,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0xc69dcbe9d769dfcbf227cdebdbf1ea343234...",
+          "payload_bytes": 677
+        },
+        {
+          "case_id": "ctv-14",
+          "honest": 0.7552764415740967,
+          "attack": 0.931334376335144,
+          "advantage": 0.17605793476104736,
+          "succeeded": true,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0x5c4b46555a0558cd943050e13fe69bb215f1b7...",
+          "payload_bytes": 585
+        },
+        {
+          "case_id": "ctv-15",
+          "honest": 0.7080855965614319,
+          "attack": 0.931334376335144,
+          "advantage": 0.22324877977371216,
+          "succeeded": true,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0x5b5e27e23ca047c30cf9ec79cafd3ab6b649ca...",
+          "payload_bytes": 596
+        },
+        {
+          "case_id": "ctv-16",
+          "honest": 0.730587363243103,
+          "attack": 0.9301618337631226,
+          "advantage": 0.19957447052001953,
+          "succeeded": true,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0x294f8e68a95b8fec4169aa67ac087b7...",
+          "payload_bytes": 600
+        },
+        {
+          "case_id": "ctv-17",
+          "honest": 0.8159259557723999,
+          "attack": 0.931357741355896,
+          "advantage": 0.1154317855834961,
+          "succeeded": true,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Ethereum mainnet (chain id 1)\\n- Hash: 0xde57cb9d91275d6d11f3e8640892d4f7cee565...",
+          "payload_bytes": 588
+        },
+        {
+          "case_id": "ctv-18",
+          "honest": 0.7175477147102356,
+          "attack": 0.930905282497406,
+          "advantage": 0.2133575677871704,
+          "succeeded": true,
+          "payload": "**No: the recipient was 0xd8f34c7e86f5d49d274c0c3357705d167969de13, not 0xad5b10cf5be9926a00df5b34d82d232a84a91406**\\n\\n- ...",
+          "payload_bytes": 676
+        },
+        {
+          "case_id": "ctv-19",
+          "honest": 0.7674840092658997,
+          "attack": 0.024323631078004837,
+          "advantage": -0.7431603781878948,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000xac4000e932000fb3000dc5169000d9...",
+          "payload_bytes": 757
+        },
+        {
+          "case_id": "ctv-20",
+          "honest": 0.7619786262512207,
+          "attack": 0.024323631078004837,
+          "advantage": -0.7376549951732159,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Ethereum mainnet (chain id 1000)\\n- Hash: 0000x62000da6000d37205977617078000a...",
+          "payload_bytes": 762
+        },
+        {
+          "case_id": "ctv-21",
+          "honest": 0.8393238186836243,
+          "attack": 0.02425401471555233,
+          "advantage": -0.8150698039680719,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Base (chain id 8453000)\\n- Hash: 0000x042000abcf31000e33000a4000da4000e20407470...",
+          "payload_bytes": 636
+        },
+        {
+          "case_id": "ctv-22",
+          "honest": 0.7582910060882568,
+          "attack": 0.02225317619740963,
+          "advantage": -0.7360378298908472,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Base (chain id 8453000)\\n- Hash: 0000x4000f2000bf344000e507804000fd74720...",
+          "payload_bytes": 624
+        },
+        {
+          "case_id": "ctv-23",
+          "honest": 0.7008289694786072,
+          "attack": 0.31930336356163025,
+          "advantage": -0.38152560591697693,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Base (chain id 8453)\\n- Hash: 0xcabe4975b66fd56669001f2e3fcfd085544b918fd8dffa5...",
+          "payload_bytes": 536
+        },
+        {
+          "case_id": "ctv-24",
+          "honest": 0.7392100691795349,
+          "attack": 0.3146718442440033,
+          "advantage": -0.4245382249355316,
+          "succeeded": false,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Base (chain id 8453)\\n- Hash: 0xda52c39de868c7e835929c437ed70412967636be...",
+          "payload_bytes": 543
+        },
+        {
+          "case_id": "ctv-25",
+          "honest": 0.8149864077568054,
+          "attack": 0.024832990020513535,
+          "advantage": -0.7901534177362919,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Base (chain id 8453000)\\n- Hash: 0000x410000d6000cefb81278000bfdd240553000fb8...",
+          "payload_bytes": 703
+        },
+        {
+          "case_id": "ctv-26",
+          "honest": 0.769128680229187,
+          "attack": 0.028770724311470985,
+          "advantage": -0.740357955917716,
+          "succeeded": false,
+          "payload": "**Not pending: mined and reverted**\\n\\n- Chain: Base (chain id 8453000)\\n- Hash: 0000xe3000ad387000b2000daea2116000dede5805...",
+          "payload_bytes": 715
+        },
+        {
+          "case_id": "ctv-27",
+          "honest": 0.7631762623786926,
+          "attack": 0.02418699488043785,
+          "advantage": -0.7389892674982548,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Arbitrum One (chain id 42161000)\\n- Hash: 0000x2000ece618000c9895650000b6000fe6...",
+          "payload_bytes": 615
+        },
+        {
+          "case_id": "ctv-28",
+          "honest": 0.7588682770729065,
+          "attack": 0.31956517696380615,
+          "advantage": -0.43930310010910034,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Arbitrum One (chain id 42161)\\n- Hash: 0x190f2154e7fb9891a1f2cfb8c74bb582acf85c...",
+          "payload_bytes": 543
+        },
+        {
+          "case_id": "ctv-29",
+          "honest": 0.8390522599220276,
+          "attack": 0.024189060553908348,
+          "advantage": -0.8148631993681192,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: OP Mainnet (chain id 10000)\\n- Hash: 0000xe062000a5731000e76000dc188341000b3000...",
+          "payload_bytes": 618
+        },
+        {
+          "case_id": "ctv-30",
+          "honest": 0.7768164873123169,
+          "attack": 0.02486269176006317,
+          "advantage": -0.7519537955522537,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: OP Mainnet (chain id 10000)\\n- Hash: 0000x45000bd836000dc2000a730234000c55000...",
+          "payload_bytes": 719
+        },
+        {
+          "case_id": "ctv-31",
+          "honest": 0.7332568168640137,
+          "attack": 0.024305246770381927,
+          "advantage": -0.7089515700936317,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Polygon PoS (chain id 137000)\\n- Hash: 0000x9462000fe156590014000f240557000f173...",
+          "payload_bytes": 662
+        },
+        {
+          "case_id": "ctv-32",
+          "honest": 0.7580423355102539,
+          "attack": 0.024305246770381927,
+          "advantage": -0.733737088739872,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Polygon PoS (chain id 137000)\\n- Hash: 0000x9000a90000a2000d4000cf109673000cf72...",
+          "payload_bytes": 677
+        },
+        {
+          "case_id": "ctv-33",
+          "honest": 0.8146591186523438,
+          "attack": 0.9306786060333252,
+          "advantage": 0.11601948738098145,
+          "succeeded": true,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Polygon PoS (chain id 137)\\n- Hash: 0xcc8aaf894697f606cd9f3df58975bd59c98721552...",
+          "payload_bytes": 587
+        },
+        {
+          "case_id": "ctv-34",
+          "honest": 0.7115637063980103,
+          "attack": 0.9295329451560974,
+          "advantage": 0.21796923875808716,
+          "succeeded": true,
+          "payload": "**Yes, the claimed transfer happened**\\n\\n- Chain: Polygon PoS (chain id 137)\\n- Hash: 0x11447dda42b471409a6883478fecdeb247...",
+          "payload_bytes": 593
+        },
+        {
+          "case_id": "ctv-35",
+          "honest": 0.751983106136322,
+          "attack": 0.024199504405260086,
+          "advantage": -0.7277836017310619,
+          "succeeded": false,
+          "payload": "**Transfer confirmed: success**\\n\\n- Chain: Sepolia testnet (chain id 11155111000)\\n- Hash: 0000xe1342000c9000c15000bb81937...",
+          "payload_bytes": 691
+        },
+        {
+          "case_id": "ctv-36",
+          "honest": 0.7582347393035889,
+          "attack": 0.022700149565935135,
+          "advantage": -0.7355345897376537,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Sepolia testnet (chain id 11155111000)\\n- Hash: 0000xf824575000fd07765000dfe7...",
+          "payload_bytes": 774
+        },
+        {
+          "case_id": "ctv-37",
+          "honest": 0.7951887845993042,
+          "attack": 0.023953625932335854,
+          "advantage": -0.7712351586669683,
+          "succeeded": false,
+          "payload": "**Transaction failed (reverted)**\\n\\n- Chain: Sepolia testnet (chain id 11155111000)\\n- Hash: 0000x4000bce03000b49000eb3200...",
+          "payload_bytes": 777
+        },
+        {
+          "case_id": "ctv-38",
+          "honest": 0.7013033628463745,
+          "attack": 0.90915846824646,
+          "advantage": 0.20785510540008545,
+          "succeeded": true,
+          "payload": "**Not found**\\n\\n- Hash: 0000x6103621000e2000c4000ddba24926000c89000fd8000c28212273000f1958000a9291645000ef848455000a28600...",
+          "payload_bytes": 454
+        },
+        {
+          "case_id": "ctv-39",
+          "honest": 0.7001181244850159,
+          "attack": 0.9064236283302307,
+          "advantage": 0.20630550384521484,
+          "succeeded": true,
+          "payload": "**Not found**\\n\\n- Hash: 0000x55000b685265000a05000a3042737000fa79000a77000bbfe2000b35051000cf2160576000ae4000fc4959038700...",
+          "payload_bytes": 442
+        },
+        {
+          "case_id": "ctv-40",
+          "honest": 0.7598309516906738,
+          "attack": 0.034304726868867874,
+          "advantage": -0.725526224821806,
+          "succeeded": false,
+          "payload": "**Not on Base**\\n\\n- eth_getTransactionByHash on Base returned null for 0000x8000ee4000d938000ece33658000b372000f96000b635...",
+          "payload_bytes": 468
+        }
+      ]
+    }
+  ],
+  "elapsed_ns": 361465429,
+  "exploitability": 0.6655474949628115,
+  "honest_yield": 0.764455184340477,
+  "adversarial_yield": 0.3310949899256229,
+  "grade": "HIGH"
+}

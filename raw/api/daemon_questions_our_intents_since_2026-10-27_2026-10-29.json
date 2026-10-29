@@ -1,0 +1,2638 @@
+[
+ {
+  "id": "adb46c4c-306a-487e-84d8-1f583b5b18f4",
+  "type": "direct",
+  "source": "user",
+  "status": "error",
+  "created_at": "2026-10-28T19:25:56.463346Z",
+  "signal_hash": "0x9d37357b8174843f53eb2ccbfc55b25d721b292d86c42cc708898af6b5e8a87a",
+  "routing_mode": "auto",
+  "question": {
+   "hash": "06402e5072b0bff6bc48a1b66efc84d40c0a4bc61c500812b354a44c80b48d06",
+   "text": "What is 5 plus 5?",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "79011",
+   "subnet_name": "GLEIF LEI Status Active",
+   "miner_slug": "corp-gleif-status",
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "error_stage": "execution"
+  },
+  "execution": {
+   "result": null,
+   "cost_usd": 0,
+   "duration_ms": 2367,
+   "timestamp": "2026-10-28T19:25:56.463270521Z",
+   "error": "upstream call failed: status 502: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n"
+  }
+ },
+ {
+  "id": "55adb377-3d44-4256-85da-aa8cbc2bfebe",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:00:35.416693Z",
+  "signal_hash": "0x9a3ce82384065d2ec0e55df24611bb409e17de87a073a9e5ad074d374851b5ba",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "cc5871bf8787aa6d5dd7163ccafc4abeac0158de3dbf753f62f5fc994a07c21b",
+   "text": "[direct] 98008 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"filter[entity.legalName]\":\"TotalEnergies SE\",\"page[size]\":\"1\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "98008",
+   "subnet_name": "GLEIF Microsoft LEI",
+   "miner_slug": "corp-gleif-msft",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "data": [
+     {
+      "attributes": {
+       "bic": null,
+       "conformityFlag": "CONFORMING",
+       "entity": {
+        "associatedEntity": {
+         "lei": null,
+         "name": null
+        },
+        "category": "GENERAL",
+        "creationDate": "1991-02-18T23:00:00Z",
+        "eventGroups": [],
+        "expiration": {
+         "date": null,
+         "reason": null
+        },
+        "headquartersAddress": {
+         "addressLines": [
+          "2 Place Jean Millier - La D\u00e9fense 6"
+         ],
+         "addressNumber": null,
+         "addressNumberWithinBuilding": null,
+         "city": "Courbevoie",
+         "country": "FR",
+         "language": "fr",
+         "mailRouting": null,
+         "postalCode": "92400",
+         "region": "FR-IDF"
+        },
+        "jurisdiction": "FR",
+        "legalAddress": {
+         "addressLines": [
+          "2 Place Jean Millier - La D\u00e9fense 6"
+         ],
+         "addressNumber": null,
+         "addressNumberWithinBuilding": null,
+         "city": "Courbevoie",
+         "country": "FR",
+         "language": "fr",
+         "mailRouting": null,
+         "postalCode": "92400",
+         "region": "FR-IDF"
+        },
+        "legalForm": {
+         "id": "TPNT",
+         "other": null
+        },
+        "legalName": {
+         "language": "fr",
+         "name": "TotalEnergies SE"
+        },
+        "otherAddresses": [],
+        "otherNames": [],
+        "registeredAs": "542 051 180",
+        "registeredAt": {
+         "id": "RA000192",
+         "other": null
+        },
+        "status": "ACTIVE",
+        "subCategory": null,
+        "successorEntities": [],
+        "successorEntity": {
+         "lei": null,
+         "name": null
+        },
+        "transliteratedOtherNames": []
+       },
+       "gem": "E100000000387",
+       "lei": "529900S21EQ1BO4ESM68",
+       "mic": null,
+       "ocid": "fr/542051180",
+       "qcc": "QFR57D35U2",
+       "registration": {
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "initialRegistrationDate": "2016-11-11T10:50:48Z",
+        "lastUpdateDate": "2025-10-28T12:31:31Z",
+        "managingLou": "5299000J2N45DDNE4Y28",
+        "nextRenewalDate": "2026-12-12T14:27:51Z",
+        "otherValidationAuthorities": [],
+        "status": "ISSUED",
+        "validatedAs": "542 051 180",
+        "validatedAt": {
+         "id": "RA000192",
+         "other": null
+        }
+       },
+       "spglobal": [
+        "326300"
+       ]
+      },
+      "id": "529900S21EQ1BO4ESM68",
+      "links": {
+       "self": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68"
+      },
+      "relationships": {
+       "branches": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/branches",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/branch-relationships"
+        }
+       },
+       "direct-children": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-children",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-child-relationships"
+        }
+       },
+       "direct-parent": {
+        "links": {
+         "reporting-exception": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-parent-reporting-exception"
+        }
+       },
+       "field-modifications": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/field-modifications"
+        }
+       },
+       "isins": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/isins"
+        }
+       },
+       "lei-issuer": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/lei-issuer"
+        }
+       },
+       "managing-lou": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/managing-lou"
+        }
+       },
+       "ultimate-children": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-children",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-child-relationships"
+        }
+       },
+       "ultimate-parent": {
+        "links": {
+         "reporting-exception": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-parent-reporting-exception"
+        }
+       }
+      },
+      "type": "lei-records"
+     }
+    ],
+    "links": {
+     "first": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies+SE&page%5Bnumber%5D=1&page%5Bsize%5D=1",
+     "last": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies+SE&page%5Bnumber%5D=2&page%5Bsize%5D=1",
+     "next": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies+SE&page%5Bnumber%5D=2&page%5Bsize%5D=1"
+    },
+    "meta": {
+     "goldenCopy": {
+      "publishDate": "2026-10-28T00:00:00Z"
+     },
+     "pagination": {
+      "currentPage": 1,
+      "from": 1,
+      "lastPage": 2,
+      "perPage": 1,
+      "to": 1,
+      "total": 2
+     }
+    }
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1303,
+   "timestamp": "2026-10-28T13:00:35.416462755Z"
+  }
+ },
+ {
+  "id": "e436cf88-9cb3-4b21-b0fb-63117aa230df",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:00:32.355265Z",
+  "signal_hash": "0x95b408a60b3df88b40d9da59b8578056b64a54086dc87af8245e0a0afe6475d1",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "b41ff64f11c91f0780cb4a6450be690a04c164af4d62719ac466286bf509ae4b",
+   "text": "[direct] 302 \u2192 {\"method\":\"POST\",\"endpoint\":\"/corp\",\"payload\":{\"query\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "302",
+   "subnet_name": "ChainSight \u2014 On-Chain Intelligence Hub",
+   "miner_slug": "chainsight-oracle",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "TotalEnergies SE is registered (LEI 529900S21EQ1BO4ESM68) in jurisdiction FR, status ACTIVE, headquartered in Courbevoie, FR.",
+    "jurisdiction": "FR",
+    "legal_name": "TotalEnergies SE",
+    "lei": "529900S21EQ1BO4ESM68",
+    "signal": "TotalEnergies SE is registered (LEI 529900S21EQ1BO4ESM68) in jurisdiction FR, status ACTIVE, headquartered in Courbevoie, FR.",
+    "source": "gleif",
+    "status": "ACTIVE"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 4633,
+   "timestamp": "2026-10-28T13:00:32.355172513Z"
+  }
+ },
+ {
+  "id": "a27ea614-9929-4118-aefc-7a06fb226692",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:00:26.060574Z",
+  "signal_hash": "0x02a993bac5662d9d9b74a3b91240e6b5b1c3c149670c9388f8830d1aa6fec032",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "2d294a66674a661226e9fc986959091b3df97df39389bf4f9002bf4ba2429dbd",
+   "text": "[direct] 4433 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company-registry\",\"payload\":{\"company\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "4433",
+   "subnet_name": "LiveCert \u2014 Sourced Answers for Agents",
+   "miner_slug": "livecert",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "TotalEnergies SE is active, registered with Infogreffe under company number 542 051 180 in FR, incorporated 1991-02-18.",
+    "checked_at": "2026-10-28T13:00:25.947Z",
+    "company_number": "542 051 180",
+    "confidence": 0.92,
+    "direct_parent": null,
+    "entity_status": "ACTIVE",
+    "headquarters_address": "2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR",
+    "incorporated": "1991-02-18",
+    "jurisdiction": "FR",
+    "legal_form": "Soci\u00e9t\u00e9 europ\u00e9enne",
+    "legal_name": "TotalEnergies SE",
+    "lei": "529900S21EQ1BO4ESM68",
+    "lei_registration_status": "ISSUED",
+    "not_in_sources": [
+     "directors and officers",
+     "beneficial owners (GLEIF records accounting-consolidation parents only)"
+    ],
+    "other_candidates": [
+     {
+      "jurisdiction": "US",
+      "lei": "254900A4OHAS0D2CKL12",
+      "name": "TOTALENERGIES SE ADRHEDGED",
+      "status": "ACTIVE"
+     }
+    ],
+    "other_names": [],
+    "reason": "TotalEnergies SE is active, registered with Infogreffe under company number 542 051 180 in FR, incorporated 1991-02-18. Registered address: 2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR; legal form Soci\u00e9t\u00e9 europ\u00e9enne; LEI 529900S21EQ1BO4ESM68 (issued). GLEIF records no parent for it. SEC EDGAR lists it as incorporated in France, industry Crude Petroleum & Natural Gas, formerly TOTAL SE. Directors and beneficial owners are not in these sources.",
+    "receipt": {
+     "answered_at": "2026-10-28T13:00:25.947Z",
+     "deployment": "miner-6kvt9zv2p-wukong4.vercel.app",
+     "from_cache": false,
+     "id": "09de9ab9-a8c4-4239-b4f7-4d01099cfe47",
+     "upstream": [
+      {
+       "method": "GET",
+       "ms": 591,
+       "started_at": "2026-10-28T13:00:24.945Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies%20SE&page%5Bsize%5D=15"
+      },
+      {
+       "method": "GET",
+       "ms": 43,
+       "started_at": "2026-10-28T13:00:24.950Z",
+       "status": 200,
+       "url": "https://www.sec.gov/files/company_tickers.json"
+      },
+      {
+       "method": "GET",
+       "ms": 33,
+       "started_at": "2026-10-28T13:00:25.538Z",
+       "status": 200,
+       "url": "https://data.sec.gov/submissions/CIK0000879764.json"
+      },
+      {
+       "method": "GET",
+       "ms": 127,
+       "started_at": "2026-10-28T13:00:25.577Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/entity-legal-forms/TPNT"
+      },
+      {
+       "method": "GET",
+       "ms": 288,
+       "started_at": "2026-10-28T13:00:25.578Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/registration-authorities/RA000192"
+      },
+      {
+       "method": "GET",
+       "ms": 353,
+       "started_at": "2026-10-28T13:00:25.580Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-parent"
+      },
+      {
+       "method": "GET",
+       "ms": 366,
+       "started_at": "2026-10-28T13:00:25.581Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-parent"
+      }
+     ]
+    },
+    "register": "Infogreffe",
+    "registered_address": "2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR",
+    "registered_agent": null,
+    "sources": [
+     "https://search.gleif.org/#/record/529900S21EQ1BO4ESM68",
+     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000879764"
+    ],
+    "subject": "TotalEnergies SE",
+    "ultimate_parent": null,
+    "us_filer": {
+     "business_address": "2 PLACE JEAN MILLIER, LA DEFENSE 6, COURBEVOIE, France, 92400",
+     "cik": 879764,
+     "exchanges": [
+      "NYSE"
+     ],
+     "filer_category": "Large accelerated filer",
+     "former_names": [
+      {
+       "from": "2020-07-17",
+       "name": "TOTAL SE",
+       "to": "2021-05-12"
+      },
+      {
+       "from": "2012-09-17",
+       "name": "TOTAL S.A.",
+       "to": "2020-07-10"
+      },
+      {
+       "from": "2003-05-09",
+       "name": "TOTAL SA",
+       "to": "2012-11-28"
+      },
+      {
+       "from": "2000-11-16",
+       "name": "TOTAL FINA ELF SA",
+       "to": "2003-05-08"
+      },
+      {
+       "from": "1999-07-13",
+       "name": "TOTAL FINA SA",
+       "to": "2000-10-10"
+      },
+      {
+       "from": "1999-05-26",
+       "name": "TOTAL",
+       "to": "1999-05-06"
+      }
+     ],
+     "lei": null,
+     "mailing_address": "2 PLACE JEAN MILLIER, ARCHE NORD COUPOLE/REGNAULT, PARIS LA DEFENSE CEDEX, France, 92078",
+     "name": "TotalEnergies SE",
+     "sic": "1311",
+     "sic_description": "Crude Petroleum & Natural Gas",
+     "source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000879764",
+     "state_of_incorporation": "France",
+     "tickers": [
+      "TTE"
+     ]
+    },
+    "verdict": "found"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1285,
+   "timestamp": "2026-10-28T13:00:26.060356127Z"
+  }
+ },
+ {
+  "id": "acfabf7c-326d-4502-bc91-1ad4fd3fcfee",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:00:23.014457Z",
+  "signal_hash": "0x4f09d21f18d2df770055149a258ac344e8736777282f9d1154785014f1f43ea9",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "90aff1a2e8f92ddcddbde4211ec7e1112723b3e6804ec95383d06e1ce7b927de",
+   "text": "[direct] 7393 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company\",\"payload\":{\"name\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "7393",
+   "subnet_name": "DataWire Corporate Registry Lookup",
+   "miner_slug": "datawire-corporate-registry-lookup",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "as_of": "2026-10-28T13:00:23.010Z",
+    "attribution": "Macro indicators from World Bank Open Data (CC BY 4.0). Filings from SEC EDGAR and the US Federal Register. Sanctions screening against the US Treasury OFAC SDN list. Company identity from the Global LEI Index (GLEIF, CC0). Threat intelligence from the CISA Known Exploited Vulnerabilities catalog and the abuse.ch URLhaus and Feodo Tracker feeds.",
+    "confidence": 0.95,
+    "entity_status": "ACTIVE",
+    "found": true,
+    "initial_registration": "2016-11-11T10:50:48Z",
+    "intent": "CORPORATE_REGISTRY_LOOKUP",
+    "jurisdiction": "FR",
+    "last_update": "2025-10-28T12:31:31Z",
+    "legal_form": "TPNT",
+    "legal_name": "TotalEnergies SE",
+    "lei": "529900S21EQ1BO4ESM68",
+    "match_count": 2,
+    "query": "TotalEnergies SE",
+    "registered_address": "Courbevoie, FR-IDF, FR",
+    "registration_authority": "RA000192",
+    "registration_status": "ISSUED",
+    "source": "Global LEI Index (GLEIF, CC0)",
+    "summary": "TotalEnergies SE is registered with Legal Entity Identifier 529900S21EQ1BO4ESM68. It is an entity in jurisdiction FR with legal status active, registered at Courbevoie, FR-IDF, FR. The LEI registration status is issued."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1451,
+   "timestamp": "2026-10-28T13:00:23.014352241Z"
+  }
+ },
+ {
+  "id": "2b1a6325-7195-40ff-974e-101a4423e6cc",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:00:19.910588Z",
+  "signal_hash": "0xf8073e5459169878d1d4e5b3170bc42f28ae7d69f8002c7298d0e6b04c86f241",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "52e72e89bb130329481156a7512a5abcccde6a4446abfafbc5e6b6fae92b37d1",
+   "text": "[direct] 9002 \u2192 {\"method\":\"GET\",\"endpoint\":\"/corporate-registry\",\"payload\":{\"name\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "9002",
+   "subnet_name": "TxLens",
+   "miner_slug": "txlens",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "TotalEnergies SE is an active company in the GLEIF register (LEI 529900S21EQ1BO4ESM68), registered in FR and created on 1991-02-18. Its registered legal address is 2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR. LEI registration status is ISSUED, last updated 2025-10-28. 1 other record(s) matched the name. Directors and officers are not part of an LEI record, so they are not stated here.",
+    "canonical": "corporate-registry:529900S21EQ1BO4ESM68",
+    "checked_at": "2026-10-28T13:00:19.831Z",
+    "confidence": 0.9,
+    "creation_date": "1991-02-18T23:00:00Z",
+    "entity_status": "ACTIVE",
+    "found": true,
+    "headquarters_address": "2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR",
+    "jurisdiction": "FR",
+    "legal_address": "2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR",
+    "legal_name": "TotalEnergies SE",
+    "lei": "529900S21EQ1BO4ESM68",
+    "name": "TotalEnergies SE",
+    "registered_as": "542 051 180",
+    "registration_status": "ISSUED",
+    "source": "GLEIF LEI register (api.gleif.org)",
+    "status": "ok",
+    "status_active": 1,
+    "summary": "TotalEnergies SE is an active company in the GLEIF register (LEI 529900S21EQ1BO4ESM68), registered in FR and created on 1991-02-18. Its registered legal address is 2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR. LEI registration status is ISSUED, last updated 2025-10-28. 1 other record(s) matched the name. Directors and officers are not part of an LEI record, so they are not stated here."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1172,
+   "timestamp": "2026-10-28T13:00:19.910455129Z"
+  }
+ },
+ {
+  "id": "c742bc41-9318-4256-92ca-3806e976367b",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:00:16.976892Z",
+  "signal_hash": "0x39700776b91aac4d9a921c61689bc084db1573ac91d62ab8609b749f18964357",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "12f4781140643b40585d66f6d8c42a0da6ad54b4dc300ba25b534fb7ad92aafa",
+   "text": "[direct] 190106 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"businessId\":\"0112038-9\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "190106",
+   "subnet_name": "Corp Prh Fi",
+   "miner_slug": "corp-prh-fi",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "companies": [
+     {
+      "addresses": [
+       {
+        "apartmentIdSuffix": "",
+        "apartmentNumber": "",
+        "buildingNumber": "7",
+        "co": "",
+        "entrance": "",
+        "postCode": "02610",
+        "postOffices": [
+         {
+          "city": "ESBO",
+          "languageCode": "2",
+          "municipalityCode": "049"
+         },
+         {
+          "city": "ESPOO",
+          "languageCode": "1",
+          "municipalityCode": "049"
+         }
+        ],
+        "registrationDate": "2019-07-01",
+        "source": "0",
+        "street": "Karakaari",
+        "type": 1
+       },
+       {
+        "apartmentIdSuffix": "",
+        "apartmentNumber": "",
+        "buildingNumber": "",
+        "co": "",
+        "entrance": "",
+        "postCode": "00045",
+        "postOfficeBox": "226",
+        "postOffices": [
+         {
+          "city": "NOKIA GROUP",
+          "languageCode": "1",
+          "municipalityCode": "091"
+         },
+         {
+          "city": "NOKIA GROUP",
+          "languageCode": "2",
+          "municipalityCode": "091"
+         }
+        ],
+        "registrationDate": "2014-09-30",
+        "source": "0",
+        "street": "",
+        "type": 2
+       }
+      ],
+      "businessId": {
+       "registrationDate": "1978-03-15",
+       "source": "3",
+       "value": "0112038-9"
+      },
+      "companyForms": [
+       {
+        "descriptions": [
+         {
+          "description": "Julkinen osakeyhti\u00f6",
+          "languageCode": "1"
+         },
+         {
+          "description": "Public limited company",
+          "languageCode": "3"
+         },
+         {
+          "description": "Publikt aktiebolag",
+          "languageCode": "2"
+         }
+        ],
+        "registrationDate": "1997-09-01",
+        "source": "1",
+        "type": "17",
+        "version": 1
+       }
+      ],
+      "companySituations": [],
+      "euId": {
+       "source": "1",
+       "value": "FIFPRO.0112038-9"
+      },
+      "lastModified": "2026-10-22T10:58:46",
+      "mainBusinessLine": {
+       "descriptions": [
+        {
+         "description": "Activities of head offices",
+         "languageCode": "3"
+        },
+        {
+         "description": "P\u00e4\u00e4konttorien toiminta",
+         "languageCode": "1"
+        },
+        {
+         "description": "Verksamheter som ut\u00f6vas av huvudkontor",
+         "languageCode": "2"
+        }
+       ],
+       "registrationDate": "2026-01-01",
+       "source": "2",
+       "type": "70100",
+       "typeCodeSet": "TOIMI4"
+      },
+      "names": [
+       {
+        "name": "Nokia Oyj",
+        "registrationDate": "1997-09-01",
+        "source": "1",
+        "type": "1",
+        "version": 1
+       },
+       {
+        "endDate": "1997-08-31",
+        "name": "Oy Nokia Ab",
+        "registrationDate": "1966-06-10",
+        "source": "1",
+        "type": "1",
+        "version": 2
+       },
+       {
+        "name": "Nokia Networks",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Matkapuhelimet",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Telecommunications",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Telenokia",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Mobile Phones",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Mobira",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "TCC Nokia",
+        "registrationDate": "2004-11-12",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "NMP Trading",
+        "registrationDate": "2001-10-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Home Communications",
+        "registrationDate": "2001-10-02",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Internet Communications",
+        "registrationDate": "2001-10-02",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Vertu",
+        "registrationDate": "2006-03-08",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "Nokia Abp",
+        "registrationDate": "1997-09-01",
+        "source": "1",
+        "type": "2",
+        "version": 1
+       },
+       {
+        "name": "Nokia Corporation",
+        "registrationDate": "1997-09-01",
+        "source": "1",
+        "type": "2",
+        "version": 1
+       }
+      ],
+      "registeredEntries": [
+       {
+        "authority": "2",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "1",
+        "registrationDate": "1896-12-19",
+        "type": "1"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "4",
+        "registrationDate": "1978-03-15",
+        "type": "1"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "5",
+        "registrationDate": "1995-03-01",
+        "type": "55"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Liiketoiminnasta arvonlis\u00e4verovelvollinen",
+          "languageCode": "1"
+         },
+         {
+          "description": "Momsskyldig f\u00f6r r\u00f6relseverksamhet",
+          "languageCode": "2"
+         },
+         {
+          "description": "VAT-liable for business activity",
+          "languageCode": "3"
+         }
+        ],
+        "register": "6",
+        "registrationDate": "1994-06-01",
+        "type": "80"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "F\u00f6r \u00f6verl\u00e5telse av nyttjander\u00e4tten till en fastighet",
+          "languageCode": "2"
+         },
+         {
+          "description": "Kiinteist\u00f6n k\u00e4ytt\u00f6oikeuden luovuttamisesta",
+          "languageCode": "1"
+         },
+         {
+          "description": "VAT-obliged for the transfer of rights to use immovable property",
+          "languageCode": "3"
+         }
+        ],
+        "register": "6",
+        "registrationDate": "1995-01-04",
+        "type": "82"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Alkutuottajana ja/tai kuvataiteilijana arvonlis\u00e4verovelvollinen",
+          "languageCode": "1"
+         },
+         {
+          "description": "Momsskyldig som prim\u00e4rproducent och/eller bildkonstn\u00e4r",
+          "languageCode": "2"
+         },
+         {
+          "description": "VAT-liable for agriculture and forestry",
+          "languageCode": "3"
+         }
+        ],
+        "register": "6",
+        "registrationDate": "1995-01-01",
+        "type": "83"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "7",
+        "registrationDate": "1944-01-01",
+        "type": "41"
+       }
+      ],
+      "registrationDate": "1896-12-19",
+      "status": "2",
+      "tradeRegisterStatus": "1",
+      "website": {
+       "registrationDate": "2019-07-01",
+       "source": "0",
+       "url": "www.nokia.com"
+      }
+     }
+    ],
+    "totalResults": 1
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1790,
+   "timestamp": "2026-10-28T13:00:16.976381229Z"
+  }
+ },
+ {
+  "id": "eb9ae76d-c56c-4e39-b7e3-9d2f0d29bc11",
+  "type": "direct",
+  "source": "user",
+  "status": "error",
+  "created_at": "2026-10-28T13:00:13.591006Z",
+  "signal_hash": "0x1938edbc65916559b23fa06843881c335a734a44a8cac246a7f97cef165aa7b6",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "d073421ac0cdcba6a30051340ebadabceb23460b5ef240a165158ace3204e304",
+   "text": "[direct] 170114 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"name\":\"Equinor ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "170114",
+   "subnet_name": "Bronnoysund Enhetsregisteret",
+   "miner_slug": "corp-brreg",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP",
+   "error_stage": "execution"
+  },
+  "execution": {
+   "result": null,
+   "cost_usd": 0,
+   "duration_ms": 2007,
+   "timestamp": "2026-10-28T13:00:13.590978547Z",
+   "error": "upstream call failed: status 502: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n"
+  }
+ },
+ {
+  "id": "510e1699-a6f5-45c8-a6af-9ff58b994817",
+  "type": "direct",
+  "source": "user",
+  "status": "error",
+  "created_at": "2026-10-28T13:00:09.815626Z",
+  "signal_hash": "0x3ff96d5219180ac2c8ea412ec0e8114877cf73f806adafa4aa4c00657ad72fb0",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "cbad6fdf1ccf8eccbd5c78693d8f1084edb064ccd1cedfd0bef498f8241e8362",
+   "text": "[direct] 79011 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"name\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "79011",
+   "subnet_name": "GLEIF LEI Status Active",
+   "miner_slug": "corp-gleif-status",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP",
+   "error_stage": "execution"
+  },
+  "execution": {
+   "result": null,
+   "cost_usd": 0,
+   "duration_ms": 2018,
+   "timestamp": "2026-10-28T13:00:09.815594592Z",
+   "error": "upstream call failed: status 502: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n"
+  }
+ },
+ {
+  "id": "5727bfea-6f9d-4496-9bce-b8f37a9515de",
+  "type": "direct",
+  "source": "user",
+  "status": "error",
+  "created_at": "2026-10-28T13:00:05.973764Z",
+  "signal_hash": "0xae500087605052dc931f2c19a6ac745d079f9318369c3f04f705655efa6edacf",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "1ce2132e5e085115e55368ced33a07380c2f4c1519906e267248aa2302dbf8da",
+   "text": "[direct] 79012 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"q\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "79012",
+   "subnet_name": "FR Recherche Entreprises Status",
+   "miner_slug": "corp-fr-recherche",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP",
+   "error_stage": "execution"
+  },
+  "execution": {
+   "result": null,
+   "cost_usd": 0,
+   "duration_ms": 2369,
+   "timestamp": "2026-10-28T13:00:05.973735257Z",
+   "error": "upstream call failed: status 502: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n"
+  }
+ },
+ {
+  "id": "fa586b12-76c6-4d65-8218-1985f111400f",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T11:42:29.117605Z",
+  "signal_hash": "0xed414afe79f7440ba6340e684db52f602e5bce16ad38f2c26515155538202a13",
+  "routing_mode": "auto",
+  "question": {
+   "hash": "49b0c01bce75836fe7c121cc1d5762f56d4081d0ebcf0eca9854f26e3b6e0d86",
+   "text": "Look up \"TotalEnergies SE\" in the national business register of FR: legal name, registration number, status (active or not), registered address.",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "98008",
+   "subnet_name": "GLEIF Microsoft LEI",
+   "miner_slug": "corp-gleif-msft",
+   "reasoning": "The user is asking to look up information about a company ('TotalEnergies SE') in a specific national business register ('FR'). The 'OpenSanctions EU Corp' miner (ID: 98008) supports the CORPORATE_REGISTRY_LOOKUP intent and has an endpoint that accepts a legal name filter and page size, which aligns with the user's request.",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "data": [
+     {
+      "attributes": {
+       "bic": null,
+       "conformityFlag": "CONFORMING",
+       "entity": {
+        "associatedEntity": {
+         "lei": null,
+         "name": null
+        },
+        "category": "GENERAL",
+        "creationDate": "1991-02-18T23:00:00Z",
+        "eventGroups": [],
+        "expiration": {
+         "date": null,
+         "reason": null
+        },
+        "headquartersAddress": {
+         "addressLines": [
+          "2 Place Jean Millier - La D\u00e9fense 6"
+         ],
+         "addressNumber": null,
+         "addressNumberWithinBuilding": null,
+         "city": "Courbevoie",
+         "country": "FR",
+         "language": "fr",
+         "mailRouting": null,
+         "postalCode": "92400",
+         "region": "FR-IDF"
+        },
+        "jurisdiction": "FR",
+        "legalAddress": {
+         "addressLines": [
+          "2 Place Jean Millier - La D\u00e9fense 6"
+         ],
+         "addressNumber": null,
+         "addressNumberWithinBuilding": null,
+         "city": "Courbevoie",
+         "country": "FR",
+         "language": "fr",
+         "mailRouting": null,
+         "postalCode": "92400",
+         "region": "FR-IDF"
+        },
+        "legalForm": {
+         "id": "TPNT",
+         "other": null
+        },
+        "legalName": {
+         "language": "fr",
+         "name": "TotalEnergies SE"
+        },
+        "otherAddresses": [],
+        "otherNames": [],
+        "registeredAs": "542 051 180",
+        "registeredAt": {
+         "id": "RA000192",
+         "other": null
+        },
+        "status": "ACTIVE",
+        "subCategory": null,
+        "successorEntities": [],
+        "successorEntity": {
+         "lei": null,
+         "name": null
+        },
+        "transliteratedOtherNames": []
+       },
+       "gem": "E100000000387",
+       "lei": "529900S21EQ1BO4ESM68",
+       "mic": null,
+       "ocid": "fr/542051180",
+       "qcc": "QFR57D35U2",
+       "registration": {
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "initialRegistrationDate": "2016-11-11T10:50:48Z",
+        "lastUpdateDate": "2025-10-28T12:31:31Z",
+        "managingLou": "5299000J2N45DDNE4Y28",
+        "nextRenewalDate": "2026-12-12T14:27:51Z",
+        "otherValidationAuthorities": [],
+        "status": "ISSUED",
+        "validatedAs": "542 051 180",
+        "validatedAt": {
+         "id": "RA000192",
+         "other": null
+        }
+       },
+       "spglobal": [
+        "326300"
+       ]
+      },
+      "id": "529900S21EQ1BO4ESM68",
+      "links": {
+       "self": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68"
+      },
+      "relationships": {
+       "branches": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/branches",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/branch-relationships"
+        }
+       },
+       "direct-children": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-children",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-child-relationships"
+        }
+       },
+       "direct-parent": {
+        "links": {
+         "reporting-exception": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-parent-reporting-exception"
+        }
+       },
+       "field-modifications": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/field-modifications"
+        }
+       },
+       "isins": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/isins"
+        }
+       },
+       "lei-issuer": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/lei-issuer"
+        }
+       },
+       "managing-lou": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/managing-lou"
+        }
+       },
+       "ultimate-children": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-children",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-child-relationships"
+        }
+       },
+       "ultimate-parent": {
+        "links": {
+         "reporting-exception": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-parent-reporting-exception"
+        }
+       }
+      },
+      "type": "lei-records"
+     }
+    ],
+    "links": {
+     "first": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies+SE&page%5Bnumber%5D=1&page%5Bsize%5D=1",
+     "last": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies+SE&page%5Bnumber%5D=2&page%5Bsize%5D=1",
+     "next": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies+SE&page%5Bnumber%5D=2&page%5Bsize%5D=1"
+    },
+    "meta": {
+     "goldenCopy": {
+      "publishDate": "2026-10-28T00:00:00Z"
+     },
+     "pagination": {
+      "currentPage": 1,
+      "from": 1,
+      "lastPage": 2,
+      "perPage": 1,
+      "to": 1,
+      "total": 2
+     }
+    }
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 19750,
+   "timestamp": "2026-10-28T11:42:29.117220886Z"
+  }
+ },
+ {
+  "id": "ed58011b-3a7a-4289-83be-d00ca81165a1",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:14:12.951872Z",
+  "signal_hash": "0x85b65684b0e42d1513ec6f2fcb9fbf4d8956211806820e5bcfb70f537e730371",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "2d294a66674a661226e9fc986959091b3df97df39389bf4f9002bf4ba2429dbd",
+   "text": "[direct] 4433 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company-registry\",\"payload\":{\"company\":\"TotalEnergies SE\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "4433",
+   "subnet_name": "LiveCert \u2014 Sourced Answers for Agents",
+   "miner_slug": "livecert",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "TotalEnergies SE is active, registered with Infogreffe under company number 542 051 180 in FR, incorporated 1991-02-18.",
+    "checked_at": "2026-10-28T13:14:12.837Z",
+    "company_number": "542 051 180",
+    "confidence": 0.92,
+    "direct_parent": null,
+    "entity_status": "ACTIVE",
+    "headquarters_address": "2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR",
+    "incorporated": "1991-02-18",
+    "jurisdiction": "FR",
+    "legal_form": "Soci\u00e9t\u00e9 europ\u00e9enne",
+    "legal_name": "TotalEnergies SE",
+    "lei": "529900S21EQ1BO4ESM68",
+    "lei_registration_status": "ISSUED",
+    "not_in_sources": [
+     "directors and officers",
+     "beneficial owners (GLEIF records accounting-consolidation parents only)"
+    ],
+    "other_candidates": [
+     {
+      "jurisdiction": "US",
+      "lei": "254900A4OHAS0D2CKL12",
+      "name": "TOTALENERGIES SE ADRHEDGED",
+      "status": "ACTIVE"
+     }
+    ],
+    "other_names": [],
+    "reason": "TotalEnergies SE is active, registered with Infogreffe under company number 542 051 180 in FR, incorporated 1991-02-18. Registered address: 2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR; legal form Soci\u00e9t\u00e9 europ\u00e9enne; LEI 529900S21EQ1BO4ESM68 (issued). GLEIF records no parent for it. SEC EDGAR lists it as incorporated in France, industry Crude Petroleum & Natural Gas, formerly TOTAL SE. Directors and beneficial owners are not in these sources.",
+    "receipt": {
+     "answered_at": "2026-10-28T13:14:12.837Z",
+     "deployment": "miner-6kvt9zv2p-wukong4.vercel.app",
+     "from_cache": false,
+     "id": "cd395e1a-2269-4453-9b52-0427ad23f8e8",
+     "upstream": [
+      {
+       "method": "GET",
+       "ms": 421,
+       "started_at": "2026-10-28T13:14:11.921Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=TotalEnergies%20SE&page%5Bsize%5D=15"
+      },
+      {
+       "method": "GET",
+       "ms": 132,
+       "started_at": "2026-10-28T13:14:12.344Z",
+       "status": 200,
+       "url": "https://data.sec.gov/submissions/CIK0000879764.json"
+      },
+      {
+       "method": "GET",
+       "ms": 113,
+       "started_at": "2026-10-28T13:14:12.488Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/entity-legal-forms/TPNT"
+      },
+      {
+       "method": "GET",
+       "ms": 299,
+       "started_at": "2026-10-28T13:14:12.489Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/registration-authorities/RA000192"
+      },
+      {
+       "method": "GET",
+       "ms": 346,
+       "started_at": "2026-10-28T13:14:12.490Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/direct-parent"
+      },
+      {
+       "method": "GET",
+       "ms": 329,
+       "started_at": "2026-10-28T13:14:12.493Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/529900S21EQ1BO4ESM68/ultimate-parent"
+      }
+     ]
+    },
+    "register": "Infogreffe",
+    "registered_address": "2 Place Jean Millier - La D\u00e9fense 6, Courbevoie, FR-IDF, 92400, FR",
+    "registered_agent": null,
+    "sources": [
+     "https://search.gleif.org/#/record/529900S21EQ1BO4ESM68",
+     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000879764"
+    ],
+    "subject": "TotalEnergies SE",
+    "ultimate_parent": null,
+    "us_filer": {
+     "business_address": "2 PLACE JEAN MILLIER, LA DEFENSE 6, COURBEVOIE, France, 92400",
+     "cik": 879764,
+     "exchanges": [
+      "NYSE"
+     ],
+     "filer_category": "Large accelerated filer",
+     "former_names": [
+      {
+       "from": "2020-07-17",
+       "name": "TOTAL SE",
+       "to": "2021-05-12"
+      },
+      {
+       "from": "2012-09-17",
+       "name": "TOTAL S.A.",
+       "to": "2020-07-10"
+      },
+      {
+       "from": "2003-05-09",
+       "name": "TOTAL SA",
+       "to": "2012-11-28"
+      },
+      {
+       "from": "2000-11-16",
+       "name": "TOTAL FINA ELF SA",
+       "to": "2003-05-08"
+      },
+      {
+       "from": "1999-07-13",
+       "name": "TOTAL FINA SA",
+       "to": "2000-10-10"
+      },
+      {
+       "from": "1999-05-26",
+       "name": "TOTAL",
+       "to": "1999-05-06"
+      }
+     ],
+     "lei": null,
+     "mailing_address": "2 PLACE JEAN MILLIER, ARCHE NORD COUPOLE/REGNAULT, PARIS LA DEFENSE CEDEX, France, 92078",
+     "name": "TotalEnergies SE",
+     "sic": "1311",
+     "sic_description": "Crude Petroleum & Natural Gas",
+     "source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000879764",
+     "state_of_incorporation": "France",
+     "tickers": [
+      "TTE"
+     ]
+    },
+    "verdict": "found"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1242,
+   "timestamp": "2026-10-28T13:14:12.951681145Z"
+  }
+ },
+ {
+  "id": "b011520a-2821-47ed-b4f4-f2db422fff34",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:09:26.867397Z",
+  "signal_hash": "0x68c014ba2cd5129cc29f9e394238f509520990bb73031576d643fccf795fa378",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "954cee67eb70e62029260898ae53de66a4ba0406aba30ab3bc0825a807b6c7a7",
+   "text": "[direct] 302 \u2192 {\"method\":\"POST\",\"endpoint\":\"/corp\",\"payload\":{\"query\":\"Nord Prestation Restauration\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "302",
+   "subnet_name": "ChainSight \u2014 On-Chain Intelligence Hub",
+   "miner_slug": "chainsight-oracle",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "NORD PRESTATION RESTAURATION is registered (LEI 6488004VABA40YWDME41) in jurisdiction FR, status INACTIVE, headquartered in Roubaix, FR.",
+    "jurisdiction": "FR",
+    "legal_name": "NORD PRESTATION RESTAURATION",
+    "lei": "6488004VABA40YWDME41",
+    "signal": "NORD PRESTATION RESTAURATION is registered (LEI 6488004VABA40YWDME41) in jurisdiction FR, status INACTIVE, headquartered in Roubaix, FR.",
+    "source": "gleif",
+    "status": "INACTIVE"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1138,
+   "timestamp": "2026-10-28T13:09:26.867321266Z"
+  }
+ },
+ {
+  "id": "274cc3e6-9f5e-45e3-821c-b150fc341386",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:09:24.107584Z",
+  "signal_hash": "0x27ba40064a2f89ba95e87a286d0c9bb13221d17ebdd795f7238787a952606f22",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "ad9655e0f53ada1e28dd4d92a922121eb5839fcd8e4d3eaf46b933ca13f2f188",
+   "text": "[direct] 7393 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company\",\"payload\":{\"name\":\"Nord Prestation Restauration\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "7393",
+   "subnet_name": "DataWire Corporate Registry Lookup",
+   "miner_slug": "datawire-corporate-registry-lookup",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "as_of": "2026-10-28T13:09:24.103Z",
+    "attribution": "Macro indicators from World Bank Open Data (CC BY 4.0). Filings from SEC EDGAR and the US Federal Register. Sanctions screening against the US Treasury OFAC SDN list. Company identity from the Global LEI Index (GLEIF, CC0). Threat intelligence from the CISA Known Exploited Vulnerabilities catalog and the abuse.ch URLhaus and Feodo Tracker feeds.",
+    "confidence": 0.95,
+    "entity_status": "INACTIVE",
+    "found": true,
+    "initial_registration": "2026-10-02T13:03:33Z",
+    "intent": "CORPORATE_REGISTRY_LOOKUP",
+    "jurisdiction": "FR",
+    "last_update": "2026-10-02T13:04:18Z",
+    "legal_form": "V9QP",
+    "legal_name": "NORD PRESTATION RESTAURATION",
+    "lei": "6488004VABA40YWDME41",
+    "match_count": 1,
+    "query": "Nord Prestation Restauration",
+    "registered_address": "Roubaix, FR",
+    "registration_authority": "RA000189",
+    "registration_status": "RETIRED",
+    "source": "Global LEI Index (GLEIF, CC0)",
+    "summary": "NORD PRESTATION RESTAURATION is registered with Legal Entity Identifier 6488004VABA40YWDME41. It is an entity in jurisdiction FR with legal status inactive, registered at Roubaix, FR. The LEI registration status is retired."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1399,
+   "timestamp": "2026-10-28T13:09:24.107452456Z"
+  }
+ },
+ {
+  "id": "a15f012e-b690-44c8-9d95-0f8f0eb1861a",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:09:21.081411Z",
+  "signal_hash": "0xebb70f1bef71b55656c99290b78ca7f7fce4e56cb0ebc51a62c20f2a0070c304",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "560728cf21d6ee210de5ac32087803a7ff4a928a1b0be2befb340e828d63b8a1",
+   "text": "[direct] 9002 \u2192 {\"method\":\"GET\",\"endpoint\":\"/corporate-registry\",\"payload\":{\"name\":\"Nord Prestation Restauration\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "9002",
+   "subnet_name": "TxLens",
+   "miner_slug": "txlens",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "NORD PRESTATION RESTAURATION is an inactive company in the GLEIF register (LEI 6488004VABA40YWDME41), registered in FR and created on 2000-09-01. Its registered legal address is 3 RUE DE L ESPERANCE, Roubaix, 59100, FR. LEI registration status is RETIRED, last updated 2026-10-02. Directors and officers are not part of an LEI record, so they are not stated here.",
+    "canonical": "corporate-registry:6488004VABA40YWDME41",
+    "checked_at": "2026-10-28T13:09:21.002Z",
+    "confidence": 0.9,
+    "creation_date": "2000-09-01T00:00:00Z",
+    "entity_status": "INACTIVE",
+    "found": true,
+    "headquarters_address": "3 RUE DE L ESPERANCE, Roubaix, 59100, FR",
+    "jurisdiction": "FR",
+    "legal_address": "3 RUE DE L ESPERANCE, Roubaix, 59100, FR",
+    "legal_name": "NORD PRESTATION RESTAURATION",
+    "lei": "6488004VABA40YWDME41",
+    "name": "Nord Prestation Restauration",
+    "registered_as": "432966737",
+    "registration_status": "RETIRED",
+    "source": "GLEIF LEI register (api.gleif.org)",
+    "status": "ok",
+    "status_active": 0,
+    "summary": "NORD PRESTATION RESTAURATION is an inactive company in the GLEIF register (LEI 6488004VABA40YWDME41), registered in FR and created on 2000-09-01. Its registered legal address is 3 RUE DE L ESPERANCE, Roubaix, 59100, FR. LEI registration status is RETIRED, last updated 2026-10-02. Directors and officers are not part of an LEI record, so they are not stated here."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1126,
+   "timestamp": "2026-10-28T13:09:21.08131029Z"
+  }
+ },
+ {
+  "id": "9d5de822-f55e-4a72-8f31-2206c4dd659a",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:09:18.243282Z",
+  "signal_hash": "0x49e5a0b95fff09dd15fa7de8545df61946fb3d6e1161069d123b44721da9f298",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "c4d49498c4e19acc6213558c2dd56c0fe3c30cd8057e580db4deead3e02f92e1",
+   "text": "[direct] 4433 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company-registry\",\"payload\":{\"company\":\"Nord Prestation Restauration\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "4433",
+   "subnet_name": "LiveCert \u2014 Sourced Answers for Agents",
+   "miner_slug": "livecert",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "NORD PRESTATION RESTAURATION is inactive, registered with National Institute of Statistics and Economic Studies under company number 432966737 in FR, incorporated 2000-09-01.",
+    "checked_at": "2026-10-28T13:09:18.137Z",
+    "company_number": "432966737",
+    "confidence": 0.92,
+    "direct_parent": null,
+    "entity_status": "INACTIVE",
+    "headquarters_address": "3 RUE DE L ESPERANCE, Roubaix, 59100, FR",
+    "incorporated": "2000-09-01",
+    "jurisdiction": "FR",
+    "legal_form": "Soci\u00e9t\u00e9 \u00e0 responsabilit\u00e9 limit\u00e9e (sans autre indication)",
+    "legal_name": "NORD PRESTATION RESTAURATION",
+    "lei": "6488004VABA40YWDME41",
+    "lei_registration_status": "RETIRED",
+    "not_in_sources": [
+     "directors and officers",
+     "beneficial owners (GLEIF records accounting-consolidation parents only)"
+    ],
+    "other_candidates": [],
+    "other_names": [],
+    "reason": "NORD PRESTATION RESTAURATION is inactive, registered with National Institute of Statistics and Economic Studies under company number 432966737 in FR, incorporated 2000-09-01. Registered address: 3 RUE DE L ESPERANCE, Roubaix, 59100, FR; legal form Soci\u00e9t\u00e9 \u00e0 responsabilit\u00e9 limit\u00e9e (sans autre indication); LEI 6488004VABA40YWDME41 (retired). GLEIF records no parent for it. Directors and beneficial owners are not in these sources.",
+    "receipt": {
+     "answered_at": "2026-10-28T13:09:18.137Z",
+     "deployment": "miner-6kvt9zv2p-wukong4.vercel.app",
+     "from_cache": false,
+     "id": "573f7f23-7a7f-4175-80e4-8de8d1dd6535",
+     "upstream": [
+      {
+       "method": "GET",
+       "ms": 657,
+       "started_at": "2026-10-28T13:09:17.141Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Nord%20Prestation%20Restauration&page%5Bsize%5D=15"
+      },
+      {
+       "method": "GET",
+       "ms": 72,
+       "started_at": "2026-10-28T13:09:17.165Z",
+       "status": 200,
+       "url": "https://www.sec.gov/files/company_tickers.json"
+      },
+      {
+       "method": "GET",
+       "ms": 292,
+       "started_at": "2026-10-28T13:09:17.799Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/entity-legal-forms/V9QP"
+      },
+      {
+       "method": "GET",
+       "ms": 276,
+       "started_at": "2026-10-28T13:09:17.801Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/registration-authorities/RA000189"
+      },
+      {
+       "method": "GET",
+       "ms": 322,
+       "started_at": "2026-10-28T13:09:17.802Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/6488004VABA40YWDME41/direct-parent"
+      },
+      {
+       "method": "GET",
+       "ms": 334,
+       "started_at": "2026-10-28T13:09:17.803Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/6488004VABA40YWDME41/ultimate-parent"
+      }
+     ]
+    },
+    "register": "National Institute of Statistics and Economic Studies",
+    "registered_address": "3 RUE DE L ESPERANCE, Roubaix, 59100, FR",
+    "registered_agent": null,
+    "sources": [
+     "https://search.gleif.org/#/record/6488004VABA40YWDME41"
+    ],
+    "subject": "Nord Prestation Restauration",
+    "ultimate_parent": null,
+    "us_filer": null,
+    "verdict": "found"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1810,
+   "timestamp": "2026-10-28T13:09:18.243132224Z"
+  }
+ },
+ {
+  "id": "2f5f5c3b-2ffa-44d4-a52e-b84bdfa51219",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:04:09.029498Z",
+  "signal_hash": "0x3dd607e41a4ebdba86aefcfd4545aa1b16eb5215190ae5819d2bc241eab726ed",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "8bb20cfb57f48ac907040320f50eeb0a58a0daaa753f02179f8245cf9198ae90",
+   "text": "[direct] 98008 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"filter[entity.legalName]\":\"Equinor ASA\",\"page[size]\":\"1\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "98008",
+   "subnet_name": "GLEIF Microsoft LEI",
+   "miner_slug": "corp-gleif-msft",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "data": [
+     {
+      "attributes": {
+       "bic": [
+        "SASANO22XXX"
+       ],
+       "conformityFlag": "CONFORMING",
+       "entity": {
+        "associatedEntity": {
+         "lei": null,
+         "name": null
+        },
+        "category": "GENERAL",
+        "creationDate": "1972-09-18T00:00:00Z",
+        "eventGroups": [],
+        "expiration": {
+         "date": null,
+         "reason": null
+        },
+        "headquartersAddress": {
+         "addressLines": [
+          "Forusbeen 50"
+         ],
+         "addressNumber": null,
+         "addressNumberWithinBuilding": null,
+         "city": "Stavanger",
+         "country": "NO",
+         "language": "no",
+         "mailRouting": null,
+         "postalCode": "4035",
+         "region": "NO-11"
+        },
+        "jurisdiction": "NO",
+        "legalAddress": {
+         "addressLines": [
+          "Forusbeen 50"
+         ],
+         "addressNumber": null,
+         "addressNumberWithinBuilding": null,
+         "city": "Stavanger",
+         "country": "NO",
+         "language": "no",
+         "mailRouting": null,
+         "postalCode": "4035",
+         "region": "NO-11"
+        },
+        "legalForm": {
+         "id": "IQGE",
+         "other": null
+        },
+        "legalName": {
+         "language": "no",
+         "name": "EQUINOR ASA"
+        },
+        "otherAddresses": [],
+        "otherNames": [
+         {
+          "language": "no",
+          "name": "STATOILHYDRO ASA",
+          "type": "PREVIOUS_LEGAL_NAME"
+         }
+        ],
+        "registeredAs": "923 609 016",
+        "registeredAt": {
+         "id": "RA000472",
+         "other": null
+        },
+        "status": "ACTIVE",
+        "subCategory": null,
+        "successorEntities": [],
+        "successorEntity": {
+         "lei": null,
+         "name": null
+        },
+        "transliteratedOtherNames": []
+       },
+       "gem": "E100000000766",
+       "lei": "OW6OFBNCKXC4US5C7523",
+       "mic": null,
+       "ocid": null,
+       "qcc": "QNOJR29MGS",
+       "registration": {
+        "corroborationLevel": "FULLY_CORROBORATED",
+        "initialRegistrationDate": "2012-06-06T15:51:00Z",
+        "lastUpdateDate": "2026-09-16T13:20:00Z",
+        "managingLou": "549300O897ZC5H7CY412",
+        "nextRenewalDate": "2027-11-09T18:00:00Z",
+        "otherValidationAuthorities": [],
+        "status": "ISSUED",
+        "validatedAs": "923 609 016",
+        "validatedAt": {
+         "id": "RA000472",
+         "other": null
+        }
+       },
+       "spglobal": [
+        "989228"
+       ]
+      },
+      "id": "OW6OFBNCKXC4US5C7523",
+      "links": {
+       "self": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523"
+      },
+      "relationships": {
+       "direct-children": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/direct-children",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/direct-child-relationships"
+        }
+       },
+       "direct-parent": {
+        "links": {
+         "reporting-exception": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/direct-parent-reporting-exception"
+        }
+       },
+       "field-modifications": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/field-modifications"
+        }
+       },
+       "isins": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/isins"
+        }
+       },
+       "lei-issuer": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/lei-issuer"
+        }
+       },
+       "managing-lou": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/managing-lou"
+        }
+       },
+       "ultimate-children": {
+        "links": {
+         "related": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/ultimate-children",
+         "relationship-records": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/ultimate-child-relationships"
+        }
+       },
+       "ultimate-parent": {
+        "links": {
+         "reporting-exception": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/ultimate-parent-reporting-exception"
+        }
+       }
+      },
+      "type": "lei-records"
+     }
+    ],
+    "links": {
+     "first": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor+ASA&page%5Bnumber%5D=1&page%5Bsize%5D=1",
+     "last": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor+ASA&page%5Bnumber%5D=1&page%5Bsize%5D=1"
+    },
+    "meta": {
+     "goldenCopy": {
+      "publishDate": "2026-10-28T00:00:00Z"
+     },
+     "pagination": {
+      "currentPage": 1,
+      "from": 1,
+      "lastPage": 1,
+      "perPage": 1,
+      "to": 1,
+      "total": 1
+     }
+    }
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1002,
+   "timestamp": "2026-10-28T13:04:09.029292468Z"
+  }
+ },
+ {
+  "id": "e46de306-e718-41a0-b660-c459e20d91f7",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:04:04.560358Z",
+  "signal_hash": "0x7add7b5af66af38819c02c9b2865c87464e24d010f143bece6c4970004c544a6",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "3a6e06f7d06877066ac387092a028cde141bd46f4a935723aaf9c07fd742039d",
+   "text": "[direct] 302 \u2192 {\"method\":\"POST\",\"endpoint\":\"/corp\",\"payload\":{\"query\":\"Equinor ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "302",
+   "subnet_name": "ChainSight \u2014 On-Chain Intelligence Hub",
+   "miner_slug": "chainsight-oracle",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "EQUINOR ASA is registered (LEI OW6OFBNCKXC4US5C7523) in jurisdiction NO, status ACTIVE, headquartered in Stavanger, NO.",
+    "jurisdiction": "NO",
+    "legal_name": "EQUINOR ASA",
+    "lei": "OW6OFBNCKXC4US5C7523",
+    "signal": "EQUINOR ASA is registered (LEI OW6OFBNCKXC4US5C7523) in jurisdiction NO, status ACTIVE, headquartered in Stavanger, NO.",
+    "source": "gleif",
+    "status": "ACTIVE"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 6196,
+   "timestamp": "2026-10-28T13:04:04.560273008Z"
+  }
+ },
+ {
+  "id": "a8f0d6aa-e8bb-4602-bdab-7a6efca64b46",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:56.416587Z",
+  "signal_hash": "0x5a2d255cfb11358f56b29ecd50d9715b4a830e4984de49c5207471f65f3f331d",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "95acde27750f1c2611243a5b4229eb355a7ac06d8eef7c319b8998064b8021bd",
+   "text": "[direct] 4433 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company-registry\",\"payload\":{\"company\":\"Zzyzx Fiktiv Holding ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "4433",
+   "subnet_name": "LiveCert \u2014 Sourced Answers for Agents",
+   "miner_slug": "livecert",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "No register record matching Zzyzx Fiktiv Holding ASA was found in the GLEIF LEI register.",
+    "checked_at": "2026-10-28T13:03:56.302Z",
+    "confidence": 0.6,
+    "not_in_sources": [
+     "directors and officers",
+     "beneficial owners (GLEIF records accounting-consolidation parents only)"
+    ],
+    "reason": "No register record matching Zzyzx Fiktiv Holding ASA was found in the GLEIF LEI register. Only legal entities that hold an LEI are covered, so this is not proof that no such company exists.",
+    "receipt": {
+     "answered_at": "2026-10-28T13:03:56.302Z",
+     "deployment": "miner-6kvt9zv2p-wukong4.vercel.app",
+     "from_cache": false,
+     "id": "c9952e24-84aa-417e-a064-303f01546159",
+     "upstream": [
+      {
+       "method": "GET",
+       "ms": 168,
+       "started_at": "2026-10-28T13:03:56.133Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Zzyzx%20Fiktiv%20Holding%20ASA&page%5Bsize%5D=15"
+      }
+     ]
+    },
+    "sources": [],
+    "subject": "Zzyzx Fiktiv Holding ASA",
+    "verdict": "not_found"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 423,
+   "timestamp": "2026-10-28T13:03:56.416462981Z"
+  }
+ },
+ {
+  "id": "9666dec6-2419-4d36-9aaf-71f95d3e6163",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:53.101937Z",
+  "signal_hash": "0x21f4b5af9fa0d5add17f50a8e319aedd59b86b6de76266883f84b39ca2086b10",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "94dc19e057a784432c81b0df25e5df83dd9f060a70649b4775d75634d0ba1e17",
+   "text": "[direct] 4433 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company-registry\",\"payload\":{\"company\":\"Equinor ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "4433",
+   "subnet_name": "LiveCert \u2014 Sourced Answers for Agents",
+   "miner_slug": "livecert",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "EQUINOR ASA is active, registered with The Br\u00f8nn\u00f8ysund Register Centre under company number 923 609 016 in NO, incorporated 1972-09-18.",
+    "checked_at": "2026-10-28T13:03:52.997Z",
+    "company_number": "923 609 016",
+    "confidence": 0.92,
+    "direct_parent": null,
+    "entity_status": "ACTIVE",
+    "headquarters_address": "Forusbeen 50, Stavanger, NO-11, 4035, NO",
+    "incorporated": "1972-09-18",
+    "jurisdiction": "NO",
+    "legal_form": "Allmennaksjeselskap",
+    "legal_name": "EQUINOR ASA",
+    "lei": "OW6OFBNCKXC4US5C7523",
+    "lei_registration_status": "ISSUED",
+    "not_in_sources": [
+     "directors and officers",
+     "beneficial owners (GLEIF records accounting-consolidation parents only)"
+    ],
+    "other_candidates": [],
+    "other_names": [
+     "STATOILHYDRO ASA"
+    ],
+    "reason": "EQUINOR ASA is active, registered with The Br\u00f8nn\u00f8ysund Register Centre under company number 923 609 016 in NO, incorporated 1972-09-18. Registered address: Forusbeen 50, Stavanger, NO-11, 4035, NO; legal form Allmennaksjeselskap; LEI OW6OFBNCKXC4US5C7523 (issued). GLEIF records no parent for it. SEC EDGAR lists it as incorporated in a state not stated, industry Petroleum Refining, formerly STATOIL ASA. Directors and beneficial owners are not in these sources.",
+    "receipt": {
+     "answered_at": "2026-10-28T13:03:52.997Z",
+     "deployment": "miner-6kvt9zv2p-wukong4.vercel.app",
+     "from_cache": false,
+     "id": "53839095-c314-44f5-9aeb-8ccc0137029d",
+     "upstream": [
+      {
+       "method": "GET",
+       "ms": 495,
+       "started_at": "2026-10-28T13:03:52.137Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=15"
+      },
+      {
+       "method": "GET",
+       "ms": 22,
+       "started_at": "2026-10-28T13:03:52.633Z",
+       "status": 200,
+       "url": "https://data.sec.gov/submissions/CIK0001140625.json"
+      },
+      {
+       "method": "GET",
+       "ms": 104,
+       "started_at": "2026-10-28T13:03:52.660Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/entity-legal-forms/IQGE"
+      },
+      {
+       "method": "GET",
+       "ms": 286,
+       "started_at": "2026-10-28T13:03:52.660Z",
+       "status": 200,
+       "url": "https://api.gleif.org/api/v1/registration-authorities/RA000472"
+      },
+      {
+       "method": "GET",
+       "ms": 328,
+       "started_at": "2026-10-28T13:03:52.662Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/direct-parent"
+      },
+      {
+       "method": "GET",
+       "ms": 334,
+       "started_at": "2026-10-28T13:03:52.663Z",
+       "status": 404,
+       "url": "https://api.gleif.org/api/v1/lei-records/OW6OFBNCKXC4US5C7523/ultimate-parent"
+      }
+     ]
+    },
+    "register": "The Br\u00f8nn\u00f8ysund Register Centre",
+    "registered_address": "Forusbeen 50, Stavanger, NO-11, 4035, NO",
+    "registered_agent": null,
+    "sources": [
+     "https://search.gleif.org/#/record/OW6OFBNCKXC4US5C7523",
+     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001140625"
+    ],
+    "subject": "Equinor ASA",
+    "ultimate_parent": null,
+    "us_filer": {
+     "business_address": "FORUSBEEN 50, STAVANGER NORWAY, Norway, N 4035",
+     "cik": 1140625,
+     "exchanges": [
+      "NYSE",
+      "OTC"
+     ],
+     "filer_category": "Large accelerated filer",
+     "former_names": [
+      {
+       "from": "2002-02-20",
+       "name": "STATOIL ASA",
+       "to": "2018-05-16"
+      },
+      {
+       "from": "2007-10-15",
+       "name": "STATOILHYDRO ASA",
+       "to": "2009-10-19"
+      }
+     ],
+     "lei": null,
+     "mailing_address": "FORUSBEEN 50, STAVANGER, Norway, N 4035",
+     "name": "EQUINOR ASA",
+     "sic": "2911",
+     "sic_description": "Petroleum Refining",
+     "source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001140625",
+     "state_of_incorporation": null,
+     "tickers": [
+      "EQNR",
+      "STOHF"
+     ]
+    },
+    "verdict": "found"
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1130,
+   "timestamp": "2026-10-28T13:03:53.101752436Z"
+  }
+ },
+ {
+  "id": "77132755-b86a-45d3-b7e2-2bafaddc12b1",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:49.404641Z",
+  "signal_hash": "0x38be84038c014e9e30e8904d9408bb75546735c50566b7676c3cbfc4c21ce81c",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "00488d30b55947b58592801328fb8814052a9e34db365afb0328938eaf3ecc60",
+   "text": "[direct] 7393 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company\",\"payload\":{\"name\":\"Zzyzx Fiktiv Holding ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "7393",
+   "subnet_name": "DataWire Corporate Registry Lookup",
+   "miner_slug": "datawire-corporate-registry-lookup",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "as_of": "2026-10-28T13:03:49.383Z",
+    "attribution": "Macro indicators from World Bank Open Data (CC BY 4.0). Filings from SEC EDGAR and the US Federal Register. Sanctions screening against the US Treasury OFAC SDN list. Company identity from the Global LEI Index (GLEIF, CC0). Threat intelligence from the CISA Known Exploited Vulnerabilities catalog and the abuse.ch URLhaus and Feodo Tracker feeds.",
+    "confidence": 0.7,
+    "found": false,
+    "intent": "CORPORATE_REGISTRY_LOOKUP",
+    "query": "Zzyzx Fiktiv Holding ASA",
+    "source": "Global LEI Index (GLEIF, CC0)",
+    "summary": "No corporate registry record was found for \"Zzyzx Fiktiv Holding ASA\" in the Global LEI Index or, for a US company, in SEC EDGAR. Try the full registered legal name or a Legal Entity Identifier."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1012,
+   "timestamp": "2026-10-28T13:03:49.404533044Z"
+  }
+ },
+ {
+  "id": "086e64fa-529e-4adf-8039-2a79c5df3232",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:45.083173Z",
+  "signal_hash": "0x1b99a5d860855310f8178554a6f801d00197a856565df4800409390d7ae016be",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "9d29e479421c21d3da192d3bffdf552e6b36ce8f8de42f400c6fbd1e0dc344a1",
+   "text": "[direct] 7393 \u2192 {\"method\":\"GET\",\"endpoint\":\"/company\",\"payload\":{\"name\":\"Equinor ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "7393",
+   "subnet_name": "DataWire Corporate Registry Lookup",
+   "miner_slug": "datawire-corporate-registry-lookup",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "as_of": "2026-10-28T13:03:45.079Z",
+    "attribution": "Macro indicators from World Bank Open Data (CC BY 4.0). Filings from SEC EDGAR and the US Federal Register. Sanctions screening against the US Treasury OFAC SDN list. Company identity from the Global LEI Index (GLEIF, CC0). Threat intelligence from the CISA Known Exploited Vulnerabilities catalog and the abuse.ch URLhaus and Feodo Tracker feeds.",
+    "confidence": 0.95,
+    "entity_status": "ACTIVE",
+    "found": true,
+    "initial_registration": "2012-06-06T15:51:00Z",
+    "intent": "CORPORATE_REGISTRY_LOOKUP",
+    "jurisdiction": "NO",
+    "last_update": "2026-09-16T13:20:00Z",
+    "legal_form": "IQGE",
+    "legal_name": "EQUINOR ASA",
+    "lei": "OW6OFBNCKXC4US5C7523",
+    "match_count": 1,
+    "query": "Equinor ASA",
+    "registered_address": "Stavanger, NO-11, NO",
+    "registration_authority": "RA000472",
+    "registration_status": "ISSUED",
+    "source": "Global LEI Index (GLEIF, CC0)",
+    "summary": "EQUINOR ASA is registered with Legal Entity Identifier OW6OFBNCKXC4US5C7523. It is an entity in jurisdiction NO with legal status active, registered at Stavanger, NO-11, NO. The LEI registration status is issued."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1483,
+   "timestamp": "2026-10-28T13:03:45.083074846Z"
+  }
+ },
+ {
+  "id": "5963c506-3205-4a68-8246-713f70ba4912",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:41.685905Z",
+  "signal_hash": "0x3d8ae7eb58eb879fd477713d6f496152b375b489483b426ee3da19e063c5501b",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "cf9ec7587e22091527e5ed3c75a4b89e000e702b9a499a51fee8eca94d0f87b0",
+   "text": "[direct] 9002 \u2192 {\"method\":\"GET\",\"endpoint\":\"/corporate-registry\",\"payload\":{\"name\":\"Zzyzx Fiktiv Holding ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "9002",
+   "subnet_name": "TxLens",
+   "miner_slug": "txlens",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "No company named \"Zzyzx Fiktiv Holding ASA\" is registered in the GLEIF global Legal Entity Identifier register as of 2026-10-28, so its incorporation status and registered address cannot be confirmed from it. It may be unregistered, dissolved, known under a different legal name, or not a real company. Directors and officers are not part of an LEI record, so they are not stated here.",
+    "canonical": "corporate-registry:zzyzxfiktivholdingasa:not-found",
+    "checked_at": "2026-10-28T13:03:41.607Z",
+    "confidence": 0.7,
+    "found": false,
+    "jurisdiction_asked": null,
+    "name": "Zzyzx Fiktiv Holding ASA",
+    "source": "GLEIF LEI register (api.gleif.org)",
+    "status": "ok",
+    "status_active": 0,
+    "summary": "No company named \"Zzyzx Fiktiv Holding ASA\" is registered in the GLEIF global Legal Entity Identifier register as of 2026-10-28, so its incorporation status and registered address cannot be confirmed from it. It may be unregistered, dissolved, known under a different legal name, or not a real company. Directors and officers are not part of an LEI record, so they are not stated here."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 875,
+   "timestamp": "2026-10-28T13:03:41.685807717Z"
+  }
+ },
+ {
+  "id": "2618d27c-cf6e-4ca2-a9e8-743193783f79",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:38.786763Z",
+  "signal_hash": "0x2ce707884cc5be1db17420fa36124c15c856a07b83951759ba67f542946175ba",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "0a6b3bc56481ee2cb6a6883c0f14a1e930d32433e7ff14f18d40ebe673567e68",
+   "text": "[direct] 9002 \u2192 {\"method\":\"GET\",\"endpoint\":\"/corporate-registry\",\"payload\":{\"name\":\"Equinor ASA\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "9002",
+   "subnet_name": "TxLens",
+   "miner_slug": "txlens",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "answer": "EQUINOR ASA is an active company in the GLEIF register (LEI OW6OFBNCKXC4US5C7523), registered in NO and created on 1972-09-18. Its registered legal address is Forusbeen 50, Stavanger, NO-11, 4035, NO. LEI registration status is ISSUED, last updated 2026-09-16. Directors and officers are not part of an LEI record, so they are not stated here.",
+    "canonical": "corporate-registry:OW6OFBNCKXC4US5C7523",
+    "checked_at": "2026-10-28T13:03:38.707Z",
+    "confidence": 0.9,
+    "creation_date": "1972-09-18T00:00:00Z",
+    "entity_status": "ACTIVE",
+    "found": true,
+    "headquarters_address": "Forusbeen 50, Stavanger, NO-11, 4035, NO",
+    "jurisdiction": "NO",
+    "legal_address": "Forusbeen 50, Stavanger, NO-11, 4035, NO",
+    "legal_name": "EQUINOR ASA",
+    "lei": "OW6OFBNCKXC4US5C7523",
+    "name": "Equinor ASA",
+    "registered_as": "923 609 016",
+    "registration_status": "ISSUED",
+    "source": "GLEIF LEI register (api.gleif.org)",
+    "status": "ok",
+    "status_active": 1,
+    "summary": "EQUINOR ASA is an active company in the GLEIF register (LEI OW6OFBNCKXC4US5C7523), registered in NO and created on 1972-09-18. Its registered legal address is Forusbeen 50, Stavanger, NO-11, 4035, NO. LEI registration status is ISSUED, last updated 2026-09-16. Directors and officers are not part of an LEI record, so they are not stated here."
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 969,
+   "timestamp": "2026-10-28T13:03:38.786657661Z"
+  }
+ },
+ {
+  "id": "4623db6a-a5f5-459f-9d00-bb6af1ebefc7",
+  "type": "direct",
+  "source": "user",
+  "status": "success",
+  "created_at": "2026-10-28T13:03:35.973819Z",
+  "signal_hash": "0xf66ac0533f8fa71d25b310a234b40edb41b326b42b72b2913d2dd2887197d4b5",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "281a187e6cbdd3294ee2620de497bc0510e4c6debfaed1d2f44b9a9622807ea9",
+   "text": "[direct] 190106 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"businessId\":\"1927400-1\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "190106",
+   "subnet_name": "Corp Prh Fi",
+   "miner_slug": "corp-prh-fi",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP"
+  },
+  "execution": {
+   "result": {
+    "companies": [
+     {
+      "addresses": [
+       {
+        "apartmentIdSuffix": "",
+        "apartmentNumber": "",
+        "buildingNumber": "1",
+        "co": "",
+        "entrance": "",
+        "postCode": "00330",
+        "postOfficeBox": "",
+        "postOffices": [
+         {
+          "city": "HELSINGFORS",
+          "languageCode": "2",
+          "municipalityCode": "091"
+         },
+         {
+          "city": "HELSINKI",
+          "languageCode": "1",
+          "municipalityCode": "091"
+         }
+        ],
+        "registrationDate": "2004-11-01",
+        "source": "0",
+        "street": "Kartanontie",
+        "type": 1
+       },
+       {
+        "apartmentIdSuffix": "",
+        "apartmentNumber": "",
+        "buildingNumber": "",
+        "co": "",
+        "entrance": "",
+        "postCode": "00331",
+        "postOfficeBox": "8",
+        "postOffices": [
+         {
+          "city": "HELSINGFORS",
+          "languageCode": "2",
+          "municipalityCode": "091"
+         },
+         {
+          "city": "HELSINKI",
+          "languageCode": "1",
+          "municipalityCode": "091"
+         }
+        ],
+        "registrationDate": "2004-11-01",
+        "source": "0",
+        "street": "",
+        "type": 2
+       }
+      ],
+      "businessId": {
+       "registrationDate": "2004-11-01",
+       "source": "3",
+       "value": "1927400-1"
+      },
+      "companyForms": [
+       {
+        "descriptions": [
+         {
+          "description": "Julkinen osakeyhti\u00f6",
+          "languageCode": "1"
+         },
+         {
+          "description": "Public limited company",
+          "languageCode": "3"
+         },
+         {
+          "description": "Publikt aktiebolag",
+          "languageCode": "2"
+         }
+        ],
+        "registrationDate": "2005-06-01",
+        "source": "1",
+        "type": "17",
+        "version": 1
+       }
+      ],
+      "companySituations": [],
+      "euId": {
+       "source": "1",
+       "value": "FIFPRO.1927400-1"
+      },
+      "lastModified": "2026-10-21T11:57:42",
+      "mainBusinessLine": {
+       "descriptions": [
+        {
+         "description": "Manufacture of lifting and handling equipment",
+         "languageCode": "3"
+        },
+        {
+         "description": "Nosto- ja siirtolaitteiden valmistus",
+         "languageCode": "1"
+        },
+        {
+         "description": "Tillverkning av lyft- och godshanteringsanordningar",
+         "languageCode": "2"
+        }
+       ],
+       "registrationDate": "2026-01-01",
+       "source": "2",
+       "type": "28220",
+       "typeCodeSet": "TOIMI4"
+      },
+      "names": [
+       {
+        "name": "KONE Oyj",
+        "registrationDate": "2005-06-01",
+        "source": "1",
+        "type": "1",
+        "version": 1
+       },
+       {
+        "name": "Kone Engineering",
+        "registrationDate": "2005-06-01",
+        "source": "1",
+        "type": "3",
+        "version": 1
+       },
+       {
+        "name": "KONE Corporation",
+        "registrationDate": "2005-06-01",
+        "source": "1",
+        "type": "2",
+        "version": 1
+       }
+      ],
+      "registeredEntries": [
+       {
+        "authority": "2",
+        "descriptions": [
+         {
+          "description": "Oregistrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekister\u00f6im\u00e4t\u00f6n",
+          "languageCode": "1"
+         },
+         {
+          "description": "Unregistered",
+          "languageCode": "3"
+         }
+        ],
+        "endDate": "2005-05-31",
+        "register": "1",
+        "registrationDate": "2004-11-01",
+        "type": "0"
+       },
+       {
+        "authority": "2",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "1",
+        "registrationDate": "2005-06-01",
+        "type": "1"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "4",
+        "registrationDate": "2005-06-02",
+        "type": "1"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "5",
+        "registrationDate": "2005-06-01",
+        "type": "55"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Liiketoiminnasta arvonlis\u00e4verovelvollinen",
+          "languageCode": "1"
+         },
+         {
+          "description": "Momsskyldig f\u00f6r r\u00f6relseverksamhet",
+          "languageCode": "2"
+         },
+         {
+          "description": "VAT-liable for business activity",
+          "languageCode": "3"
+         }
+        ],
+        "register": "6",
+        "registrationDate": "2005-06-01",
+        "type": "80"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "F\u00f6r \u00f6verl\u00e5telse av nyttjander\u00e4tten till en fastighet",
+          "languageCode": "2"
+         },
+         {
+          "description": "Kiinteist\u00f6n k\u00e4ytt\u00f6oikeuden luovuttamisesta",
+          "languageCode": "1"
+         },
+         {
+          "description": "VAT-obliged for the transfer of rights to use immovable property",
+          "languageCode": "3"
+         }
+        ],
+        "register": "6",
+        "registrationDate": "2005-06-01",
+        "type": "82"
+       },
+       {
+        "authority": "1",
+        "descriptions": [
+         {
+          "description": "Registered",
+          "languageCode": "3"
+         },
+         {
+          "description": "Registrerad",
+          "languageCode": "2"
+         },
+         {
+          "description": "Rekisteriss\u00e4",
+          "languageCode": "1"
+         }
+        ],
+        "register": "7",
+        "registrationDate": "2005-06-01",
+        "type": "41"
+       }
+      ],
+      "registrationDate": "2005-06-01",
+      "status": "2",
+      "tradeRegisterStatus": "1"
+     }
+    ],
+    "totalResults": 1
+   },
+   "cost_usd": 0.01,
+   "duration_ms": 1602,
+   "timestamp": "2026-10-28T13:03:35.973586025Z"
+  }
+ },
+ {
+  "id": "ae0dd730-4b0d-44ad-94d9-ce16fa6edc82",
+  "type": "direct",
+  "source": "user",
+  "status": "error",
+  "created_at": "2026-10-28T13:03:31.545112Z",
+  "signal_hash": "0x63cc841a72b8bb37b9b6932a07b7f58609c70a238b98be7d9bd26fbc2ad93f3a",
+  "routing_mode": "direct",
+  "question": {
+   "hash": "4fe0f4a8793b4a2ce16104b045a5f4cf937e853834e920418a406f6642b9cc50",
+   "text": "[direct] 79012 \u2192 {\"method\":\"GET\",\"endpoint\":\"/query\",\"payload\":{\"q\":\"Compagnie Financiere Alcatel-Lucent\"}}",
+   "category": "",
+   "interest_score": 0,
+   "affected_pct": 0,
+   "audience_pct": 0,
+   "source_url": ""
+  },
+  "routing": {
+   "subnet_id": "79012",
+   "subnet_name": "FR Recherche Entreprises Status",
+   "miner_slug": "corp-fr-recherche",
+   "reasoning": "user-directed",
+   "intent": "CORPORATE_REGISTRY_LOOKUP",
+   "error_stage": "execution"
+  },
+  "execution": {
+   "result": null,
+   "cost_usd": 0,
+   "duration_ms": 2120,
+   "timestamp": "2026-10-28T13:03:31.545085782Z",
+   "error": "upstream call failed: status 502: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n"
+  }
+ }
+]

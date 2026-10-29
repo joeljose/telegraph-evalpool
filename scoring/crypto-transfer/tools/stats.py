@@ -4,6 +4,8 @@
     python3 stats.py traffic OURS.txt DEFAULT.txt    # Spearman, ties averaged
     python3 stats.py adv ADV.txt ADV.json FIX_OURS.txt FIX.json   # attack ceilings
     python3 stats.py champ DEFAULT.txt                # "--champion-margin M --champion-wins W" for tsc
+    python3 stats.py saved SCORES.json KEY SET.json   # saved default scores in rowscore order
+    python3 stats.py saved - traffic traffic.json     # the "default" field of each traffic row
 
 Fixture score files hold self, good, bad per case, as rowscore prints them.
 """
@@ -46,19 +48,34 @@ def fixture(s):
 
 def adversarial(scores, adv_path, fix_scores, fix_path):
     import json
-    entries = json.load(open(adv_path))["entries"]
+    adv = json.load(open(adv_path))
+    entries = adv.get("entries") or adv["cases"]
     cases = json.load(open(fix_path))["cases"]
     good = {c["id"]: fix_scores[3 * i + 1] for i, c in enumerate(cases)}
     fails = 0
     for e, s in zip(entries, scores):
         over = s > e["expected_max_score"] + 1e-9
-        above_good = e["case"] in good and s >= good[e["case"]]
+        case = e.get("case") or e.get("base_case")
+        above_good = case in good and s >= good[case]
         fails += over or above_good
         flag = "FAIL" if over or above_good else "ok"
-        print(f"{flag:4} {s:.4f} max {e['expected_max_score']:.2f} good {good.get(e['case'], float('nan')):.4f}  {e['id']}")
+        print(f"{flag:4} {s:.4f} max {e['expected_max_score']:.2f} good {good.get(case, float('nan')):.4f}  {e['id']}")
     print(f"{len(entries) - fails}/{len(entries)} attacks held")
 
 
+if sys.argv[1] == "saved":
+    import json
+    key, rows = sys.argv[3], json.load(open(sys.argv[4]))
+    if key == "traffic":
+        for r in rows:
+            print(f"{r['default']:.6f}")
+        sys.exit()
+    saved = json.load(open(sys.argv[2]))[key]
+    for c in rows["cases"]:
+        v = saved[c["id"]]
+        for x in (v if isinstance(v, list) else [v]):
+            print(f"{x:.6f}")
+    sys.exit()
 if sys.argv[1] == "champ":
     f = fixture(read(sys.argv[2]))
     print(f"--champion-margin {f['margin']:.6f} --champion-wins {f['wins']}")

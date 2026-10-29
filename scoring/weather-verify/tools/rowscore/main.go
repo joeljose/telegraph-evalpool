@@ -1,7 +1,7 @@
 // rowscore scores JSON rows with one wasm module and prints one score per line.
 // Rows are objects with question, ground_truth and answer (traffic.json form),
 // a tsc fixture file, in which case each case gives three rows (self, good, bad),
-// or an adversarial file with an entries list.
+// or an adversarial file (an entries list, or cases that carry one answer each).
 // One instance is reused for every row. Empty strings are passed as (0, 0),
 // the way the official tester does.
 //
@@ -38,6 +38,7 @@ func load(path string) []row {
 			GroundTruth string `json:"ground_truth"`
 			GoodAnswer  string `json:"good_answer"`
 			BadAnswer   string `json:"bad_answer"`
+			Answer      string `json:"answer"`
 		} `json:"cases"`
 	}
 	check(json.Unmarshal(raw, &set))
@@ -45,6 +46,11 @@ func load(path string) []row {
 		return set.Entries
 	}
 	for _, c := range set.Cases {
+		// Adversarial sets: one answer per case, scored as one row.
+		if c.Answer != "" {
+			rows = append(rows, row{c.Question, c.GroundTruth, c.Answer})
+			continue
+		}
 		rows = append(rows, row{c.Question, c.GroundTruth, c.GroundTruth},
 			row{c.Question, c.GroundTruth, c.GoodAnswer}, row{c.Question, c.GroundTruth, c.BadAnswer})
 	}
