@@ -9,3 +9,4 @@ target/
 !scoring/**/fixtures/*.wasm
 .cache/
 bench/.tmp*/
+__pycache__/

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Hand Check</title>
+<style>
+:root { --bg:#f7f7f5; --panel:#fff; --text:#1d1d1b; --muted:#6b6b66; --line:#e2e2dc; --accent:#2f5fd0;
+  --pass:#1f7a3a; --fail:#b3261e; --passbg:#e6f4ea; --failbg:#fce8e6; --mark:#fff4c2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --panel:#1f1f1d; --text:#ececea; --muted:#9a9a94;
+  --line:#33332f; --accent:#7ea2ff; --pass:#6fcf8a; --fail:#ff8a80; --passbg:#1c3324; --failbg:#3a1f1d; --mark:#4a4220; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui, sans-serif; display:flex; height:100vh; }
+aside { width:250px; border-right:1px solid var(--line); display:flex; flex-direction:column; background:var(--panel); }
+aside header { padding:12px; border-bottom:1px solid var(--line); }
+aside select { width:100%; padding:6px; margin-top:6px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; }
+#list { overflow:auto; flex:1; }
+#list div { padding:6px 12px; cursor:pointer; font-size:13px; display:flex; justify-content:space-between; border-bottom:1px solid var(--line); }
+#list div.on { background:var(--mark); }
+.pass { color:var(--pass); } .fail { color:var(--fail); }
+main { flex:1; overflow:auto; padding:20px 28px 60px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; white-space:pre-wrap; }
+.label { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:4px; white-space:normal; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.grid .card { margin:0; }
+.card.right { border-color:var(--pass); background:var(--passbg); } .card.wrong { border-color:var(--fail); background:var(--failbg); }
+button { font:inherit; padding:7px 14px; border-radius:7px; border:1px solid var(--line); background:var(--panel); color:var(--text); cursor:pointer; }
+button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+button.p { border-color:var(--pass); color:var(--pass); } button.f { border-color:var(--fail); color:var(--fail); }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+label.chk { display:block; margin:4px 0; }
+textarea { width:100%; min-height:60px; font:inherit; padding:8px; border-radius:7px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+.muted { color:var(--muted); font-size:13px; } a { color:var(--accent); }
+kbd { font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 4px; color:var(--muted); }
+@media (max-width:760px) { body { flex-direction:column; height:auto; } aside { width:auto; max-height:40vh; } .grid { grid-template-columns:1fr; } main { padding:16px; } }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <strong>Hand check</strong> <span id="progress" class="muted"></span>
+    <select id="filter">
+      <option value="sample">Sample (20 with answer key)</option>
+      <option value="todo">Not checked yet</option>
+      <option value="fail">Failed</option>
+      <option value="all">All 120</option>
+    </select>
+  </header>
+  <div id="list"></div>
+</aside>
+<main id="main"></main>
+<script>
+const CHECKS = [
+  "I decided the answer from the question alone, before seeing which is right",
+  "The right answer is really right (dates, sums, counts redone)",
+  "The wrong answer is wrong for one clear reason, and that reason decides the question",
+  "The question has one fair answer; nothing missing, no reasonable case for the other side",
+  "Quoted clause matches the source text (or there is no source link)",
+];
+let rows = [], verdicts = {}, view = [], cur = null, state = {};
+
+const short = f => f.startsWith("CONTRACT") ? "Contract" : "Task";
+const isSample = r => (r.line - 1) % 6 === 0;
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// Stable A/B order per row, so the right answer is not always on the left.
+const flip = r => [...r.key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 2 === 1;
+
+async function load() {
+  const d = await (await fetch("/api/rows")).json();
+  rows = d.rows; verdicts = d.verdicts;
+  try { document.getElementById("filter").value = localStorage.getItem("filter") || "sample"; } catch {}
+  renderList(); open(view[0]?.key);
+}
+
+function renderList() {
+  const f = document.getElementById("filter").value;
+  try { localStorage.setItem("filter", f); } catch {}
+  view = rows.filter(r => f === "all" || (f === "sample" && isSample(r)) ||
+    (f === "todo" && !verdicts[r.key]) || (f === "fail" && verdicts[r.key]?.status === "fail"));
+  const done = Object.keys(verdicts).length, passed = Object.values(verdicts).filter(v => v.status === "pass").length;
+  document.getElementById("progress").textContent = `${done}/120 checked, ${passed} pass`;
+  document.getElementById("list").innerHTML = view.map(r => {
+    const v = verdicts[r.key]?.status;
+    return `<div data-k="${r.key}" class="${r.key === cur ? "on" : ""}"><span>${short(r.file)} line ${r.line}${isSample(r) ? " *" : ""}</span>` +
+      `<span class="${v || ""}">${v === "pass" ? "pass" : v === "fail" ? "fail" : ""}</span></div>`;
+  }).join("");
+}
+
+function open(key) {
+  if (!key) { document.getElementById("main").innerHTML = "<p class='muted'>Nothing in this list.</p>"; return; }
+  cur = key;
+  const v = verdicts[key];
+  state = { pick: v ? "done" : null, checks: v?.checks || CHECKS.map(() => false), note: v?.note || "" };
+  render(); renderList();
+}
+
+function render() {
+  const r = rows.find(x => x.key === cur);
+  const [a, b] = flip(r) ? [["rejected", r.rejected], ["chosen", r.chosen]] : [["chosen", r.chosen], ["rejected", r.rejected]];
+  const shown = state.pick !== null;
+  let h = `<div class="muted">${r.file} line ${r.line}${r.source_url ? ` · source: <a href="${r.source_url}" target="_blank" rel="noopener">${esc(r.source_url)}</a>` : " · no source link"}</div>`;
+  h += `<div class="card"><div class="label">Question</div>${esc(r.prompt)}</div>`;
+  if (!shown) {
+    h += `<p class="muted">Read the question and decide your answer. Then open the two answers.</p>
+      <div class="row"><button class="primary" onclick="reveal()">Show answers <kbd>space</kbd></button></div>`;
+  } else {
+    const cls = k => state.pick === "hidden" ? "" : (k === "chosen" ? "right" : "wrong");
+    const tag = k => state.pick === "hidden" ? "" : (k === "chosen" ? " · marked right" : " · marked wrong");
+    h += `<div class="grid"><div class="card ${cls(a[0])}"><div class="label">Answer A${tag(a[0])}</div>${esc(a[1])}</div>
+      <div class="card ${cls(b[0])}"><div class="label">Answer B${tag(b[0])}</div>${esc(b[1])}</div></div>`;
+    if (state.pick === "hidden") {
+      h += `<div class="row">Which is right? <button onclick="guess('A')">A <kbd>a</kbd></button><button onclick="guess('B')">B <kbd>b</kbd></button>
+        <button onclick="guess(null)">Just show me</button></div>`;
+    } else {
+      if (state.guess) h += `<p class="${state.guess === (a[0] === "chosen" ? "A" : "B") ? "pass" : "fail"}">You picked ${state.guess}: ${
+        state.guess === (a[0] === "chosen" ? "A" : "B") ? "matches the marked right answer." : "does not match. Look closely; this may be a bad example."}</p>`;
+      if (r.note) h += `<div class="card"><div class="label">Answer key (REVIEW.md)</div>${esc(r.note)}</div>`;
+      h += `<div class="card" style="white-space:normal"><div class="label">Checklist</div>` +
+        CHECKS.map((c, i) => `<label class="chk"><input type="checkbox" ${state.checks[i] ? "checked" : ""} onchange="state.checks[${i}]=this.checked"> ${c}</label>`).join("") +
+        `<div class="label" style="margin-top:10px">Note (what is wrong, if anything)</div><textarea id="note" oninput="state.note=this.value">${esc(state.note)}</textarea>
+        <div class="row"><button class="p" onclick="save('pass')">Pass <kbd>p</kbd></button><button class="f" onclick="save('fail')">Fail <kbd>f</kbd></button>
+        <button onclick="save(null)">Clear</button><button onclick="step(1)">Next <kbd>n</kbd></button>
+        <span class="muted">${verdicts[cur] ? "saved: " + verdicts[cur].status : ""}</span></div></div>`;
+    }
+  }
+  document.getElementById("main").innerHTML = h;
+}
+
+function reveal() { if (state.pick === null) { state.pick = "hidden"; render(); } }
+function guess(g) { state.guess = g; state.pick = "done"; render(); }
+
+async function save(status) {
+  if (status === "pass" && !state.checks.every(Boolean)) { if (!confirmInline()) return; }
+  const body = { key: cur, status, checks: state.checks, note: state.note };
+  await fetch("/api/verdict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (status) verdicts[cur] = { status, checks: state.checks, note: state.note }; else delete verdicts[cur];
+  if (status) step(1); else { render(); renderList(); }
+}
+// Pass needs all five boxes ticked; show the reason in place instead of a browser dialog.
+function confirmInline() {
+  const m = document.querySelector("main .row span.muted");
+  if (m) m.textContent = "Tick all five boxes to pass, or mark Fail with a note.";
+  return false;
+}
+
+function step(d) {
+  const i = view.findIndex(r => r.key === cur);
+  if (i < 0) return open(view[0]?.key);
+  const next = view[i + d] || view[i];
+  open(next.key);
+  document.querySelector(`#list div[data-k="${next.key}"]`)?.scrollIntoView({ block: "nearest" });
+}
+
+document.getElementById("list").onclick = e => { const k = e.target.closest("div[data-k]")?.dataset.k; if (k) open(k); };
+document.getElementById("filter").onchange = () => { renderList(); open(view[0]?.key); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  const k = e.key.toLowerCase();
+  if (k === " ") { e.preventDefault(); reveal(); }
+  else if (state.pick === "hidden" && (k === "a" || k === "b")) guess(k.toUpperCase());
+  else if (state.pick === "done" && k === "p") save("pass");
+  else if (state.pick === "done" && k === "f") save("fail");
+  else if (k === "n" || k === "arrowdown") step(1);
+  else if (k === "arrowup") step(-1);
+});
+load();
+</script>
+</body>
+</html>
