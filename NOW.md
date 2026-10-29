@@ -1,6 +1,6 @@
 # Now
 
-Updated 2026-10-27. Read this first in a new session.
+Updated 2026-10-29. Read this first in a new session.
 
 ## Where we are
 
@@ -17,26 +17,27 @@ Updated 2026-10-27. Read this first in a new session.
 4. Live answers are not clean JSON. The node rewrites each miner answer into a short paragraph with a hosted model before scoring, about 47% of those were empty in a late August sample, and ground truths are long Markdown. Test on real rows, not only on tidy fixtures.
 5. Season II rules are out (2026-10-22, `research/h2-rules.md`). Evaluators share $2,000: 4 delivery awards of $300, excellence $500 and $300. Score out of 100, need 70 and at least 28/40 on measurement validity. Delivery awards go first to entries that enable the most commercial missions. Evidence must come from 2026-11-01 onward, so build now and register from November 1.
 
-## Status by intent (2026-10-27)
+## The V2 reset changes everything below (2026-10-27)
 
-| Intent | Missions | Test material | Module | Gate (local) |
-|---|---|---|---|---|
-| CORPORATE_REGISTRY_LOOKUP | 6 | 40 bench, 20 held-out, 35 attacks | `scoring/corp-registry/`, 73 KB | promote on all sets, 35/35 attacks held |
-| CRYPTO_TRANSFER_VERIFY | 5 | 40 bench, 20 held-out, 37 attacks | paused: crate builds, scorer not written, plan in `scoring/crypto-transfer/STATUS.md` | |
-| WEATHER_FORECAST_VERIFY | 5 | 40 bench, 20 held-out, 20 attacks | paused: crate builds, scorer not written, plan in `scoring/weather-verify/STATUS.md` | |
+Telegraph moved to Ethereum Sepolia and renamed every intent (`research/reset-2026-10.md`). Our `rank_answer` modules are now refused. Judgment intents take a ModernBERT reward-model adapter instead. The 0.60 Spearman check, the default scorer and the old champions are gone.
 
-Material lives in `bench/` (see `bench/README.md`). Traffic notes: `research/*-traffic.md`.
+Direction since 2026-10-29 (`notes/DECISIONS.md`): lead with evaluation material, meaning signed rows of question, better answer and worse answer uploaded to the pool. 70% of an intent's Evaluator emission goes to material. A pool is used only once 5 different contributors have material in it.
 
-Across all three, the default scorer barely separates right from wrong (margins 0.03 to 0.04) and most attacks beat it. Real traffic is thin: CRYPTO_TRANSFER_VERIFY has never been scored, WEATHER_FORECAST_VERIFY had 2 misrouted questions in two weeks.
+## Work in progress
+
+| Item | Where | State |
+|---|---|---|
+| Convert our bench sets to pool rows for CORPORATE_REGISTRY_LOOKUP_GENERAL, CRYPTO_TRANSFER_VERIFY_GENERAL, WEATHER_FORECAST_VERIFY_GENERAL, with a local rule checker | `evalpool/` | running |
+| New material for two intents whose pools are already live | `evalpool/live/` | running |
+| Old `rank_answer` modules | `scoring/` | retired, kept for their logic |
 
 ## Next steps
 
-1. PAUSED 2026-10-27 at user request. Resume by writing `src/score.rs` in `scoring/crypto-transfer/` and `scoring/weather-verify/`; each STATUS.md has the design and resume commands. The default scorer has not been measured on the weather bench set yet (run it alone, nothing else heavy alongside).
-2. Rank agreement is the open risk for CORPORATE_REGISTRY_LOOKUP (0.80 on our traffic stand-in, 0.38 to 0.56 on fixture pairs). Re-measure on real converted answers if the node exposes them.
-3. From 2026-11-01: register on testnet (only when the user says go), then write the H2 submission with the evidence the rules ask for.
-4. Ask in Discord: how to share confidential test material with judges; prize-payment terms.
+1. Review the material (quality sample in `evalpool/live/REVIEW.md`) and choose the provenance label honestly.
+2. The user creates a fresh testnet-only key (Foundry in Docker), kept in an untracked `.env`.
+3. From 2026-11-01, upload, only when the user says go. Then look up each row's state.
+4. Ask in Discord: will Telegraph seed our three intents; can material count before 5 contributors join; does the mission list move to the new names.
 
 ## Open questions
 
-- Whether Season II changes the gate (thresholds, fixture source, rank agreement).
 - Whether we need KYC or a specific wallet to receive prizes.
