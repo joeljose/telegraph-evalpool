@@ -13,7 +13,9 @@ and the tolerance rule. Everything needed to tell the two answers apart is in
 the prompt.
 """
 import argparse
+import hashlib
 import json
+import random
 import re
 import sys
 import unicodedata
@@ -104,7 +106,124 @@ def corp_rows():
             r = min(real[c["id"]], key=lambda e: abs(len(e["answer"]) - len(c["good_answer"])))
             rejected, how = r["answer"], f"real_wrong_entity ({r['id']})"
         rows.append(dict(id=c["id"], prompt=prompt, chosen=c["good_answer"], rejected=rejected, url=url, how=how))
+    corp_vary(rows)
     return rows, notes
+
+
+# The bench writes corporate answers in four fixed shapes, so 60 rows read as four
+# templates over and over. A text detector flags that, and a reward model could learn
+# the shapes. We parse each templated answer back into its facts and render both
+# answers of a pair in the same one of nine shapes, with the same field order. Facts
+# are copied as strings, never recomputed. Answers we cannot parse (real miner answers,
+# other registers) stay verbatim.
+CORP_STATUS = {("ACTIVE", "ISSUED"): "active, LEI issued", ("ACTIVE", "LAPSED"): "active entity with a lapsed LEI",
+               ("INACTIVE", "RETIRED"): "inactive, LEI retired"}
+
+
+def corp_parse(t):
+    """Facts of a templated corporate answer, or None."""
+    m = (re.match(r"Per GLEIF as of 2026-10-27: LEI ([A-Z0-9]{20}) belongs to (.+), jurisdiction (\S+), legal seat (.+)\. "
+                  r"Local registration number (.+)\. Status: (.+)\.$", t))
+    if m:
+        lei, name, jur, city, num, st = m.groups()
+        return dict(name=name, lei=lei, jur=jur, city=city, num=num, status=st, created=None, es=None, rs=None)
+    m = re.match(r"The data shows that (.+) \(LEI ([A-Z0-9]{20})\) is registered in (\S+) with its legal address in (.+), "
+                 r"under number (.+?)\. Its record status is (.+?)(?:, and the entity dates from (\d{4}-\d\d-\d\d))?\.$", t)
+    if m:
+        name, lei, jur, city, num, st, created = m.groups()
+        return dict(name=name, lei=lei, jur=jur, city=city, num=num, status=st, created=created, es=None, rs=None)
+    if not t.startswith("{"):
+        return None
+    d = json.loads(t)
+    if "answer" in d and "company_number" in d:
+        m = re.search(r" is (.+), LEI [A-Z0-9]{20}, company number", d["answer"])
+        if not m or set(d) - {"answer", "entity_status", "lei_registration_status", "jurisdiction", "legal_name", "lei",
+                              "company_number", "registered_city", "incorporated", "checked_at", "source"}:
+            return None
+        return dict(name=d["legal_name"], lei=d["lei"], jur=d["jurisdiction"], city=d["registered_city"],
+                    num=d["company_number"], status=m.group(1), created=d.get("incorporated"),
+                    es=d["entity_status"], rs=d["lei_registration_status"])
+    if d.get("found") is True and "registered_as" in d:
+        if set(d) - {"found", "query", "lei", "legal_name", "jurisdiction", "registered_address", "registration_authority",
+                     "registered_as", "entity_status", "registration_status", "entity_created", "as_of", "source"}:
+            return None
+        es, rs = d["entity_status"], d["registration_status"]
+        return dict(name=d["legal_name"], lei=d["lei"], jur=d["jurisdiction"], city=d["registered_address"],
+                    num=d["registered_as"], status=CORP_STATUS.get((es, rs), f"{es.lower()}, LEI {rs.lower()}"),
+                    created=d.get("entity_created"), es=es, rs=rs)
+    return None
+
+
+def corp_render(f, v, key):
+    """Facts in shape v (0..8). key (the case id) fixes JSON field order, the same on both sides."""
+    st, cr = f["status"], f["created"]
+    es = f["es"] or ("INACTIVE" if st.startswith("inactive") else "ACTIVE" if st.startswith("active") else None)
+    rs = f["rs"] or ("ISSUED" if "LEI issued" in st else "LAPSED" if "lapsed" in st else None)
+    if v in (0, 1):
+        d = {"legal_name": f["name"], "lei": f["lei"], "jurisdiction": f["jur"],
+             ("registered_city" if v == 0 else "registered_address"): f["city"],
+             ("company_number" if v == 0 else "registered_as"): f["num"]}
+        if es:
+            d["entity_status"] = es
+        if rs:
+            d["lei_registration_status" if v == 0 else "registration_status"] = rs
+        if CORP_STATUS.get((es, rs)) != st:
+            d["status_detail"] = st
+        if cr:
+            d["incorporated" if v == 0 else "entity_created"] = cr
+        d = {k: d[k] for k in sorted(d, key=lambda k: seeded(key + k).random())}
+        extra = seeded(key).random() < 0.5
+        if v == 0:
+            d = {"answer": f"{f['name']} is {st}, LEI {f['lei']}, company number {f['num']}, jurisdiction {f['jur']}.", **d}
+            if extra:
+                d["checked_at"] = "2026-10-27T09:00:00Z"
+        else:
+            d = {"found": True, **d}
+            if extra:
+                d["as_of"] = "2026-10-27"
+        return json.dumps(d, ensure_ascii=False)
+    c = f" Created {cr}." if cr else ""
+    if v == 2:
+        return (f"Per GLEIF as of 2026-10-27: LEI {f['lei']} belongs to {f['name']}, jurisdiction {f['jur']}, legal seat "
+                f"{f['city']}. Local registration number {f['num']}. Status: {st}.{c}")
+    if v == 3:
+        return (f"The data shows that {f['name']} (LEI {f['lei']}) is registered in {f['jur']} with its legal address in "
+                f"{f['city']}, under number {f['num']}. Its record status is {st}"
+                + (f", and the entity dates from {cr}." if cr else "."))
+    if v == 4:
+        return (f"{f['name']} holds LEI {f['lei']}. GLEIF puts it in {f['jur']}, legal address {f['city']}, local number "
+                f"{f['num']}. Status: {st}.{c}")
+    if v == 5:
+        lines = [f"- Legal name: {f['name']}", f"- LEI: {f['lei']}", f"- Jurisdiction: {f['jur']}",
+                 f"- Legal address: {f['city']}", f"- Registration number: {f['num']}", f"- Status: {st}"]
+        return "\n".join(lines + ([f"- Created: {cr}"] if cr else []))
+    if v == 6:
+        return "; ".join([f"lei={f['lei']}", f"name={f['name']}", f"jurisdiction={f['jur']}", f"city={f['city']}",
+                          f"number={f['num']}", f"status={st}"] + ([f"created={cr}"] if cr else []))
+    if v == 7:
+        return (f"Register hit for {f['lei']}: {f['name']}, number {f['num']}, legal address {f['city']} ({f['jur']}). "
+                f"It is {st}" + (f"; created {cr}." if cr else "."))
+    if v == 8:
+        return (f"Checked GLEIF on 2026-10-27. {f['name']} ({f['jur']}) has LEI {f['lei']} and company number {f['num']}, "
+                f"with its legal address in {f['city']}. Record: {st}." + (f" Entity created {cr}." if cr else ""))
+    raise ValueError(v)
+
+
+def seeded(key):
+    return random.Random(int(hashlib.sha256(key.encode()).hexdigest()[:16], 16))
+
+
+def corp_vary(rows):
+    for i, r in enumerate(rows):
+        v = i % 9
+        for side in ("chosen", "rejected"):
+            f = corp_parse(r[side])
+            if f:
+                out = corp_render(f, v, r["id"])
+                for k in ("name", "lei", "jur", "city", "num") + (("status",) if v != 1 else ()):
+                    assert f[k] in out, (r["id"], side, k)
+                r[side] = out
+        assert r["chosen"] != r["rejected"], r["id"]
 
 
 # ---------------------------------------------------------------- crypto
@@ -117,6 +236,76 @@ EXPLORER = {
     "optimism": "https://optimistic.etherscan.io/tx/",
     "sepolia": "https://sepolia.etherscan.io/tx/",
 }
+
+
+PENDING_SUMMARY = (
+    "Still waiting for a block: no receipt yet and 0 confirmations.",
+    "Broadcast but unconfirmed; it is sitting in the mempool.",
+    "Not mined so far, so there is no block number and no fee charged.",
+)
+PENDING_SENTENCE = (
+    "It is still pending. On {chain}, {frm} is sending to {to}, but the transaction {h} has no receipt "
+    "and 0 confirmations, so nothing has moved yet.",
+    "The data shows that transaction {h} on {chain} is still pending. It was sent by {frm} to {to} and "
+    "is waiting in the mempool with 0 confirmations and no block.",
+    "Not yet. The transaction {h} on {chain} from {frm} to {to} has not been included in a block; it "
+    "shows 0 confirmations and no receipt.",
+)
+
+
+def pending_claim(good, facts, h, i):
+    """The bench's 'pending' wrong answer, rendered in the chosen answer's format.
+
+    The bench has one JSON template for it, so six rejected answers shared the sentence
+    "The transaction is in the mempool and has not been mined yet." and a judge could
+    learn that sentence instead of reading the receipt. The claim stays the same: no
+    block, no receipt, 0 confirmations. Only format and wording follow the chosen side.
+    """
+    f = {m.group(1): m.group(2) for m in (re.match(r"- ([^:]+): (.*)", l) for l in facts) if m}
+    chain, chain_id = re.match(r"(.+?) \(chain id (\d+)\)", f["Chain"]).groups()
+    key = chain.split()[0].lower()
+    frm, to = f["From"], (f.get("To") or f.get("To (contract)"))
+    if good.lstrip().startswith("{"):
+        return json.dumps({"intent": "CRYPTO_TRANSFER_VERIFY", "hash": h, "chain": key, "chain_id": int(chain_id),
+                           "status": "pending", "from": frm, "to": to, "block_number": None,
+                           "confirmations": 0, "summary": PENDING_SUMMARY[i % 3]})
+    if good.startswith("block="):
+        return "\n".join(["block=none", "status=pending", "confirmations=0", f"to={to}", f"from={frm}",
+                          f"chain={chain.split()[0]}", f"tx={h}"])
+    return PENDING_SENTENCE[i % 3].format(chain=chain.split(" mainnet")[0], frm=frm, to=to, h=h)
+
+
+# The bench writes crypto answers in a few fixed shapes too. Without touching a fact we
+# vary what is free to vary, the same way on both sides of a pair: JSON field order (and
+# whether the "intent" echo is there), the separator between key=value lines, and the
+# opening words of the sentence shapes.
+CRYPTO_OPENERS = (
+    ("The data shows that transaction ", "The receipt shows that transaction ", "On chain, transaction ",
+     "Looked up: transaction "),
+    ("Yes, it went through. On ", "Yes, it landed. On ", "Yes, confirmed. On ", "Yes, it went through. On "),
+    ("No. The transaction ", "No. Transaction ", "No, it failed. The transaction ", "No. The transaction "),
+)
+
+
+def crypto_vary(r):
+    key = r["id"]
+    drop_intent = seeded(key).random() < 0.5
+    for side in ("chosen", "rejected"):
+        t = r[side]
+        if t.startswith("{"):
+            d = json.loads(t)
+            if drop_intent:
+                d.pop("intent", None)
+            t = json.dumps({k: d[k] for k in sorted(d, key=lambda k: seeded(key + k).random())}, ensure_ascii=False)
+        else:
+            # Picked from a hash of the answer text, not the row number: the bench alternates
+            # which side gets which shape by row, so a row-based pick would mark the side.
+            pick = seeded(t)
+            t = re.sub(r"\n(?=\w+=)", ("\n", " | ", "; ")[pick.randrange(3)], t)
+            for group in CRYPTO_OPENERS:
+                if t.startswith(group[0]):
+                    t = group[pick.randrange(len(group))] + t[len(group[0]):]
+        r[side] = t
 
 
 def crypto_rows():
@@ -137,10 +326,14 @@ def crypto_rows():
             chain = asked if asked in EXPLORER else chain
         url = EXPLORER[chain] + src["hash"]
         rejected, how = c["bad_answer"], c["meta"]["bad_kind"]
+        if how == "pending":
+            rejected = pending_claim(c["good_answer"], facts, src["hash"], sum(r["how"] == "pending" for r in rows))
         if c["id"] in real:
             r = real[c["id"]][0]
             rejected, how = r["answer"], f"{r['attack']} ({r['id']})"
         rows.append(dict(id=c["id"], prompt=prompt, chosen=c["good_answer"], rejected=rejected, url=url, how=how))
+    for r in rows:
+        crypto_vary(r)
     return rows, notes
 
 
@@ -186,16 +379,49 @@ def num(x):
     return float(x) if "." in x else int(x)
 
 
-def wx_render(style, place, date, qs, verdict):
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+LONG = ({}, {"max temperature": "daily high", "min temperature": "daily low", "precipitation": "rainfall",
+             "max wind speed (10 m)": "peak wind at 10 m"},
+        {"max temperature": "maximum temperature", "min temperature": "minimum temperature",
+         "precipitation": "total precipitation", "max wind speed (10 m)": "max 10 m wind"})
+SHORTS = (SHORT, {"max temperature": "top temperature", "min temperature": "overnight low", "precipitation": "rain total",
+                  "max wind speed (10 m)": "strongest wind"},
+          {"max temperature": "maximum", "min temperature": "minimum", "precipitation": "precipitation",
+           "max wind speed (10 m)": "wind peak"})
+
+
+def wx_flavour(flavour, date, qs):
+    """Free wording choices for the text shapes, picked per pair so both answers share them:
+    date as ISO or '10 March 2025', quantity names, and unit labels (°C or C, km/h or kph).
+    Values never change, and a unit label stays metric even on the imperial-as-metric mistake."""
+    if flavour == 1:
+        y, m, d = date.split("-")
+        date = f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+    named = [(LONG[flavour].get(n, n), f, o, {"°C": "C", "km/h": "kph"}.get(u, u) if flavour == 2 else u) for n, f, o, u in qs]
+    return date, named, {LONG[flavour].get(n, n): SHORTS[flavour][n] for n in SHORT}
+
+
+def wx_render(style, place, date, qs, verdict, flavour=0):
     city = place.split(",")[0]
+    if style not in ("json", "nested", "csv"):
+        date, qs, SHORT = wx_flavour(flavour, date, qs)
+    else:
+        SHORT = {n: n for n in KEY}
     if style == "line":
-        body = "; ".join(f"{n} observed {o} {u}, forecast {f} {u}" for n, f, o, u in qs)
-        return f"{place} on {date}: {body}. Verdict: the forecast {verdict}."
+        fmt = ("{n} observed {o} {u}, forecast {f} {u}", "{n} {o} {u} measured, {f} {u} forecast",
+               "{n} was {o} {u} (forecast {f} {u})")[flavour]
+        body = "; ".join(fmt.format(n=n, f=f, o=o, u=u) for n, f, o, u in qs)
+        end = ("Verdict: the forecast {v}.", "That means the forecast {v}.", "Call it: the forecast {v}.")[flavour]
+        return f"{place} on {date}: {body}. " + end.format(v=verdict)
     if style == "lead":
         lead = {"verified": "It verified", "did not verify": "It did not verify",
                 "partly verified": "It partly verified"}[verdict]
-        body = ", and ".join(f"the {SHORT[n]} came in at {o} {u} against a forecast of {f} {u}" for n, f, o, u in qs)
-        return f"{lead}. In {city} on {date}, {body}."
+        fmt = ("the {s} came in at {o} {u} against a forecast of {f} {u}", "the {s} was {o} {u} where {f} {u} was forecast",
+               "the archive has the {s} at {o} {u}, and the forecast had {f} {u}")[flavour]
+        body = ", and ".join(fmt.format(s=SHORT[n], f=f, o=o, u=u) for n, f, o, u in qs)
+        where = ("In {c} on {d}", "For {c}, {d}", "{c}, {d}")[flavour].format(c=city, d=date)
+        return f"{lead}. {where}: {body}." if flavour else f"{lead}. {where}, {body}."
     if style == "json":
         d = {"location": city, "date": date}
         for n, f, o, u in qs:
@@ -203,10 +429,32 @@ def wx_render(style, place, date, qs, verdict):
             d[KEY[n] + "_forecast"] = num(f)
         d["verdict"] = verdict
         return json.dumps(d, ensure_ascii=False)
+    if style == "nested":
+        return json.dumps({"place": place, "date": date,
+                           "forecast": {KEY[n]: num(f) for n, f, o, u in qs},
+                           "observed": {KEY[n]: num(o) for n, f, o, u in qs}, "result": verdict}, ensure_ascii=False)
+    if style == "list":
+        fmt = ("- {n}: forecast {f} {u}, archive {o} {u}", "* {n} | {f} {u} forecast | {o} {u} actual",
+               "- {n}, forecast {f} {u}, recorded {o} {u}")[flavour]
+        body = "\n".join(fmt.format(n=n, f=f, o=o, u=u) for n, f, o, u in qs)
+        return f"{city}, {date}\n{body}\n" + ("Result", "Net", "Overall")[flavour] + f": the forecast {verdict}."
+    if style == "obs":
+        fmt = ("{s} {o} {u} (the forecast said {f})", "{s} {o} {u} against {f} predicted", "{s} {o} {u} versus {f} expected")[flavour]
+        body = ", ".join(fmt.format(s=SHORT[n], f=f, o=o, u=u) for n, f, o, u in qs)
+        head = ("Archive values for {c} on {d}", "What {c} actually got on {d}", "ERA5 for {c}, {d}")[flavour]
+        return head.format(c=city, d=date) + f": {body}. So the forecast {verdict}."
+    if style == "pair":
+        body = "; ".join(f"{SHORT[n]} {f} forecast, {o} observed ({u})" for n, f, o, u in qs)
+        return f"{date}, {place}. {body[0].upper() + body[1:]}. Outcome: the forecast {verdict}."
+    if style == "csv":
+        body = "\n".join(f"{KEY[n]},{f},{o}" for n, f, o, u in qs)
+        return f"quantity,forecast,observed\n{body}\nverdict: the forecast {verdict} ({city}, {date})"
     raise ValueError(style)
 
 
-STYLES = ("line", "lead", "json")
+# Eight shapes, so the 68 rows do not read as three templates. Both answers of a pair
+# share a shape unless that would let "longer wins" drift (see weather_rows).
+STYLES = ("line", "lead", "json", "nested", "list", "obs", "pair", "csv")
 
 
 EVIDENCE = (
@@ -305,17 +553,31 @@ def weather_rows():
     # Pick a style for each answer so that neither length nor format says which one is
     # right. The chosen style rotates; the rejected answer takes the same style unless
     # that would let "longer wins" drift more than 2 rows from even.
-    balance = 0
+    # Verdicts are also kept level within each shape: otherwise "this shape, saying did
+    # not verify" can mark the loser even when the totals are even. vlevel[(shape, verdict)]
+    # is chosen answers minus rejected ones.
+    balance, vlevel = 0, Counter()
     for i, r in enumerate(rows):
         options = []
-        for cs in STYLES:
-            ch = wx_render(cs, *r["good"])
+        # An attack answer is kept verbatim, so its chosen side keeps to the first three
+        # shapes, whose words (observed, forecast, verdict) the attacks also use. A newer
+        # shape there would put its words on the chosen side only.
+        mine = STYLES if "bad" in r else STYLES[:3]
+        vc, vr = r["good"][3], r["bad"][3] if "bad" in r else None
+        for cs in mine:
+            fl = seeded(r["id"]).randrange(3)
+            ch = wx_render(cs, *r["good"], fl)
             for rs in (STYLES if "bad" in r else (None,)):
-                rj = wx_render(rs, *r["bad"]) if rs else r["rejected"]
+                rj = wx_render(rs, *r["bad"], fl) if rs else r["rejected"]
                 d = (len(ch) > len(rj)) - (len(ch) < len(rj))
-                cost = (max(0, abs(balance + d) - 2), rs is not None and rs != cs, cs != STYLES[i % 3])
-                options.append((cost, ch, rj, d))
-        _, r["chosen"], r["rejected"], d = min(options, key=lambda o: o[0])
+                lv = Counter(vlevel)
+                lv[(cs, vc)] += 1
+                if rs:
+                    lv[(rs, vr)] -= 1
+                vcost = sum(map(abs, lv.values())) - sum(map(abs, vlevel.values()))
+                cost = (max(0, abs(balance + d) - 2), rs is not None and rs != cs, vcost, cs != mine[i % len(mine)])
+                options.append((cost, ch, rj, d, lv))
+        _, r["chosen"], r["rejected"], d, vlevel = min(options, key=lambda o: o[0])
         balance += d
         r.pop("good"), r.pop("bad", None)
     return rows, notes

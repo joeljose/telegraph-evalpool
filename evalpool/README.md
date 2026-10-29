@@ -46,7 +46,7 @@ With the record in the prompt, every pair can be decided from prompt and answer 
 
 **Why not `ground_truth` rows.** A `ground_truth` row has only `chosen`. The training kit skips anything that is not a `preference_pair`, and the Stage 2 competition is decided by ordering a better and a worse answer. We have good wrong answers for every case, so pairs carry more.
 
-**Weather answers are re-rendered.** The bench's good answers were long JSON or sentences and the wrong ones one short sentence, so "pick the longer" would have won most pairs. `convert.py` parses the facts (reference table for the good answer, the fixed sentence format for the wrong one) and renders both in one of three metric styles: a fact line, a verdict-first sentence, or JSON. Both answers in a pair use the same style unless that would let "longer wins" drift more than 2 rows from even. Facts are never changed. Imperial values labelled as metric stay that way, since that is the mistake.
+**Weather answers are re-rendered.** The bench's good answers were long JSON or sentences and the wrong ones one short sentence, so "pick the longer" would have won most pairs. `convert.py` parses the facts (reference table for the good answer, the fixed sentence format for the wrong one) and renders both in one of eight metric styles (fact line, verdict-first sentence, flat or nested JSON, list, observation-first sentence, forecast-and-observed pairs, CSV), with the wording choices described under "Fewer templates" below. Both answers in a pair use the same style unless that would let "longer wins" drift more than 2 rows from even. Facts are never changed. Imperial values labelled as metric stay that way, since that is the mistake.
 
 ## What check.py checks
 
@@ -54,7 +54,7 @@ All of these come from the two docs pages above.
 
 | Rule | Limit | How we check it |
 |---|---|---|
-| JSON shape | one object per line, known fields, `label_kind` one of three, `intent_id` matches the file, `provenance.source_url` is http(s) | direct |
+| JSON shape | one object per line, known fields, `label_kind` one of three, `intent_id` matches the file, `provenance.source_url` is http(s) or null (null only makes the row `unverified`) | direct |
 | Row size | under 64 KiB | UTF-8 bytes of the line |
 | Prompt length | 16 to 16,000 chars | after NFC and collapsing whitespace runs to one space |
 | Answer length | 8 to 32,000 chars each | same |
@@ -66,21 +66,63 @@ All of these come from the two docs pages above.
 | Most repeated rejected answer | at most 2% of pairs | with 60 rows any repeat fails |
 | Length predicts the winner | "longer wins" and "shorter wins" each at most 65% | character counts; ties count for neither |
 | Surface style | a word-count model shown only the two answers wins at most 65% | multinomial naive Bayes on lower-case words, 5-fold cross-validated by row, ties half |
+| Pair shortcuts | every answer-only feature and a bag-of-words model each pick `chosen` at most 65% of the time; no phrase in 6 or more pairs that only ever appears on one side | `shortcuts.py`, below |
 | Number in `chosen` | required when the intent's answer is a number | any digit; applies to WEATHER_FORECAST_VERIFY_GENERAL only, whose response fields are numbers (`raw/api/engine_intent_WEATHER_FORECAST_VERIFY_GENERAL_2026-10-29.json`) |
 
 Results on 2026-10-29, final files:
 
 | Intent | Longer wins | Shorter wins | Word model | Most similar prompts |
 |---|---|---|---|---|
-| CORPORATE_REGISTRY_LOOKUP_GENERAL | 40.0% | 41.7% | 51.7% | 77% |
-| CRYPTO_TRANSFER_VERIFY_GENERAL | 51.7% | 48.3% | 46.7% | 61% |
-| WEATHER_FORECAST_VERIFY_GENERAL | 41.2% | 47.1% | 58.8% | 75% |
+| CORPORATE_REGISTRY_LOOKUP_GENERAL | 41.7% | 45.0% | 55.8% | 77% |
+| CRYPTO_TRANSFER_VERIFY_GENERAL | 50.0% | 48.3% | 48.3% | 61% |
+| WEATHER_FORECAST_VERIFY_GENERAL | 41.2% | 47.1% | 55.9% | 75% |
 
 All three: 100% unique rejected answers, no identical pairs.
 
+### The pair shortcut test
+
+`shortcuts.py` asks one question: shown only the two answers of a pair, never the prompt, can a dumb rule pick the better one? It is shared with `live/check.py`, and both checkers fail on it.
+
+- **Six features.** Word count, character count, sentence count, hedging words ("may", "likely", "should", ...), negation words ("not", "no", "cannot", ...) and how many numbers the answer states. Each one votes for the answer with more of it. We report how often that vote lands on `chosen`, ties counting half, and keep whichever direction (more wins or fewer wins) scores higher. Choosing the direction after looking flatters the feature a bit, so the gate is stricter for it.
+- **A bag-of-words model.** Logistic regression on which words and word pairs each answer contains, trained on chosen minus rejected so both answers are scored with the same weights. 10-fold cross-validated by pair, three fold orders: every pair is scored by a model that never saw it.
+- **Stock phrases.** Any 3 to 5 word run that turns up in 5 or more pairs and only ever on one side is printed. At 6 or more pairs it fails the file. By chance a phrase in 6 pairs lands all on one side 1 time in 32.
+
+Gate: every feature and the model at or below 65%. Clean data should sit between 50% and 60%. On 60 pairs a coin lands within 50% plus or minus 13 points, so 65% fails only a real pattern.
+
+Results on 2026-10-29. "Before" is the build from earlier that day, "after" is the files as they are now:
+
+| Intent | | Words | Chars | Sentences | Hedges | Negations | Numbers | Bag of words | One-sided phrases |
+|---|---|---|---|---|---|---|---|---|---|
+| CORPORATE_REGISTRY_LOOKUP_GENERAL | before | 50.8% | 50.8% | 50.0% | 50.0% | 50.8% | 58.3% | 53.9% | none |
+| | after | 52.5% | 51.7% | 50.8% | 50.0% | 50.8% | 55.8% | 48.3% | none |
+| CRYPTO_TRANSFER_VERIFY_GENERAL | before | 56.7% | 51.7% | 60.0% | 50.0% | 53.3% | 51.7% | 51.7% | 1 in 6 pairs, **fail** |
+| | after | 55.0% | 50.8% | 60.0% | 50.0% | 50.8% | 53.3% | 53.9% | none |
+| WEATHER_FORECAST_VERIFY_GENERAL | before | 51.5% | 52.9% | 50.0% | 51.5% | 59.6% | 54.4% | 55.4% | none |
+| | after | 53.7% | 52.9% | 50.0% | 51.5% | 59.6% | 55.9% | 56.4% | 1 in 5 pairs, warning |
+
+Crypto failed on one sentence. The bench has a single template for the "still pending" wrong answer, so 6 rejected answers ended in the same JSON, `"status": "pending", "confirmations": 0, "summary": "The transaction is in the mempool and has not been mined yet."`, while the chosen answers came in four formats. A judge could learn that sentence instead of reading the receipt. `convert.py` now writes the pending claim in the chosen answer's own format (JSON with the same keys, the `key=value` lines, or a sentence like the chosen one) and rotates three wordings. The claim itself is unchanged: no block, no receipt, 0 confirmations.
+
+The weather warning is `"verdict": "did not verify"` in 5 rejected answers, 3 of them verbatim attack answers. The verdict is the substance there, so we left it.
+
+### Fewer templates
+
+On 2026-10-29 we ran a local approximation of the GPTZero text detector (perplexity, burstiness and the Binoculars score from small open models, so not GPTZero itself) over the first 25 chosen and the first 25 rejected answers of each file. Our scripts render every answer from a few fixed shapes, so the text is very predictable: perplexity 2 to 8. That repetition is also something a reward model can latch onto. `convert.py` now varies everything that carries no fact, and does it the same way on both sides of a pair so it never says which one is right:
+
+- **Corporate.** Each templated bench answer is parsed back into its facts (name, LEI, jurisdiction, city, number, status, creation date) and both answers of a pair are rendered in the same one of nine shapes: two JSON layouts with a per-pair field order, four sentence forms, a bullet list and `key=value` text. Facts are copied as strings, and the build asserts that each one is still in the output. Real miner answers and answers from other registers stay verbatim.
+- **Crypto.** JSON field order is shuffled per pair and the `"intent"` echo is dropped in about half the pairs. The `key=value` separator (new line, `|` or `;`) and the opening words of the sentence forms are picked from a hash of the answer text. Our first attempt picked them from the row number and the shortcut test caught it at once: the bench alternates which side gets which shape by row, so the bag-of-words model scored 85.6% and four openers showed up on one side only.
+- **Weather.** Eight shapes instead of three, and per pair: ISO date or "10 March 2025", three sets of names for the quantities ("max temperature", "daily high", "maximum temperature"), `°C` or `C`, `km/h` or `kph`, and three phrasings for each sentence shape. Values never change, and the imperial-as-metric mistake keeps its metric label. Verdicts are now also kept level within each shape. Without that, the bag-of-words model scored 69.6%, because "this shape, saying did not verify" marked the loser even with the totals level. Rows whose wrong answer is a verbatim attack keep to the original three shapes, whose words the attacks also use.
+
+| Intent | Chosen before | Chosen after | Rejected before | Rejected after | Perplexity before, after |
+|---|---|---|---|---|---|
+| CORPORATE_REGISTRY_LOOKUP_GENERAL | 86% | 48% | 80% | 46% | 3.6 to 4.3, 7.0 to 7.3 |
+| CRYPTO_TRANSFER_VERIFY_GENERAL | 49% | 52% | 51% | 54% | 6.8 to 7.8, 7.6 to 8.3 |
+| WEATHER_FORECAST_VERIFY_GENERAL | 89% | 65% | 72% | 58% | 2.3 to 2.4, 3.8 to 3.9 |
+
+The detector's threshold is 70%. Crypto was already under it and moved within the detector's noise; its answers are mostly hashes and addresses. Weather is still the most predictable at 65%, since each answer is a few numbers and a verdict.
+
 ## What the checks found, and the fixes
 
-Corporate and crypto passed on the first build.
+Corporate and crypto passed the older checks on the first build. The pair shortcut test and its fixes are above.
 
 Weather failed twice over:
 

@@ -21,8 +21,13 @@ over 5 seeded fold orders. It is our stand-in for the "simple word-count model"
 in the adapter doc. Gate: it labels a single held-out answer as better or
 worse correctly at most 65% of the time. We also print the stricter pairwise
 figure (does the model score chosen above rejected in the same pair) as a
-warning only: on 60 pairs that number swings by about 15 points between
-shuffles of random labels, so it is too noisy to gate on.
+warning only.
+
+Pair-level shortcut test (the gate on pairs): evalpool/shortcuts.py, shared
+with evalpool/check.py. Six answer-only features and a cross-validated
+bag-of-words logistic regression each try to pick chosen over rejected; every
+one must stay at or below 65%. It also fails on any phrase that repeats in 6 or
+more pairs and only ever on one side. Its docstring has the method.
 """
 import collections
 import json
@@ -32,6 +37,9 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # -I leaves script folders off sys.path
+from shortcuts import shortcut_report  # noqa: E402
 
 PROMPT_LEN = (16, 16000)
 ANSWER_LEN = (8, 32000)
@@ -173,17 +181,21 @@ def check(path):
     if surface > SURFACE_MAX:
         errors.append(f"answer-only word model labels single answers right {surface:.1%} of the time")
 
+    short_stats, short_errors = shortcut_report([(f["chosen"], f["rejected"]) for _, f in rows])
+    errors += short_errors
+
     stats = {
         "rows": total,
         "max_prompt_trigram_jaccard": f"{worst[0]:.3f} (rows {worst[1]} and {worst[2]})",
         "unique_rejected": f"{unique_share:.0%}",
         "chosen_is_longer": f"{longer}/{total} = {longer_share:.0%} (ties {ties})",
         "answer_only_word_model_single": f"{surface:.1%} (gate {SURFACE_MAX:.0%})",
-        "answer_only_word_model_pairwise": f"{surface_pairs:.1%} (warning only)",
+        "answer_only_word_model_pairwise": f"{surface_pairs:.1%} (naive Bayes, warning only)",
         "prompt_chars": f"{min(len(f['prompt']) for _, f in rows)}..{max(len(f['prompt']) for _, f in rows)}",
         "answer_chars": f"{min(min(len(f['chosen']), len(f['rejected'])) for _, f in rows)}.."
                         f"{max(max(len(f['chosen']), len(f['rejected'])) for _, f in rows)}",
     }
+    stats.update(short_stats)
     return errors, stats
 
 

@@ -81,28 +81,58 @@ We do not know whether judges or the node weigh `attested` above `unverified` in
 
 ## Check results
 
-Run with `toolchain/run python3 evalpool/live/check.py` on 2026-10-29. Both files pass.
+Run with `toolchain/run python3 -I evalpool/live/check.py` on 2026-10-29. Both files pass. `evalpool/check.py` passes them too, as do the three files in `evalpool/out/` under both checkers.
 
 | Check | Limit | Contracts | Tasks |
 |---|---|---|---|
 | Rows | | 60 | 60 |
 | Prompt length (chars, after NFC and whitespace collapse) | 16 to 16,000 | 426 to 954 | 163 to 881 |
-| Answer length | 8 to 32,000 | 256 to 787 | 282 to 592 |
-| Largest row | under 64 KiB | 2.5 KB | 2.2 KB |
+| Answer length | 8 to 32,000 | 345 to 657 | 270 to 477 |
+| Largest row | under 64 KiB | 2.4 KB | 1.9 KB |
 | Control characters, invalid UTF-8, chosen equal to rejected, duplicate prompts | none | none | none |
 | Highest prompt trigram Jaccard (near-duplicate) | under 0.85 | 0.49 | 0.30 |
 | Unique rejected answers | at least 80% | 100% | 100% |
-| Longer answer is the chosen one | 35% to 65% | 38% | 43% |
-| Answer-only word model, single answers | at most 65% | 64.8% | 62.0% |
-| Answer-only word model, pairwise (warning only) | | 73.7% | 72.7% |
+| Longer answer is the chosen one | 35% to 65% | 50% | 50% |
+| Answer-only word model, single answers | at most 65% | 55.3% | 53.7% |
+| Answer-only word model, pairwise (naive Bayes, warning only) | | 59.7% | 60.3% |
+| Pair shortcut test, every feature and the bag-of-words model | at most 65% each | see below | see below |
+| Phrase in 6 or more pairs, only ever on one side | none | none | none |
 
 Near-duplicate method: lowercase the normalised prompt, take the set of overlapping 3-character substrings, compare every pair in the file by Jaccard similarity. The node does not publish its own measure, and it compares against the whole pool, which we cannot see. Our prompts are long and specific, so a collision with someone else's row is unlikely but not ruled out.
 
 The word-model check is our stand-in for the "surface style" rule in `raw/docs-2026-10-29/scoring/train-a-scoring-adapter.md`: a naive Bayes model over word counts that never sees the prompt, cross-validated. `check.py` explains the details.
 
+## The pair shortcut test
+
+The single-answer word model was a weak gate. The question a reward model faces is about pairs: shown two answers to the same prompt, which is better? So `check.py` now also runs `evalpool/shortcuts.py`, the same code `evalpool/check.py` uses, and fails on it.
+
+It never looks at the prompt. For each pair it tries six blunt rules: pick the answer with more (or fewer) words, characters, sentences, hedging words ("may", "likely", "should", ...), negation words ("not", "no", "cannot", ...) or numbers. Each rule's score is how often it picks `chosen`, ties counting half, in whichever direction does better. Then a bag-of-words logistic regression on which words and word pairs each answer contains, trained on chosen minus rejected, 10-fold cross-validated by pair over three fold orders, so every pair is judged by a model that never saw it. It also lists any 3 to 5 word phrase that appears in 5 or more pairs and only ever on one side, and fails at 6. Gate: every rule and the model at or below 65%; clean data should land between 50% and 60%. A coin on 60 pairs lands within about 13 points of 50%, so 65% only catches a real pattern.
+
+| | Words | Chars | Sentences | Hedges | Negations | Numbers | Bag of words | One-sided phrases |
+|---|---|---|---|---|---|---|---|---|
+| Contracts, before | 56.7% | 60.8% | **75.8%** | 62.5% | 61.7% | **69.2%** | **78.3%** | none |
+| Contracts, after | 54.2% | 50.0% | 50.0% | 51.7% | 53.3% | 55.8% | 53.3% | none |
+| Tasks, before | 53.3% | 56.7% | **73.3%** | 52.5% | 64.2% | 57.5% | **81.1%** | "Score: 2/5" only in chosen, 7 pairs |
+| Tasks, after | 54.2% | 50.0% | 50.0% | 52.5% | 55.8% | 54.2% | 59.4% | none |
+
+Before, both files failed. Counting sentences alone picked the right contract answer three times in four: the correct answers walked through more steps and stated more dates. And "Score: 2/5" sat on the chosen side of 7 task pairs and never on the rejected side.
+
+### The rewrite
+
+We rewrote both answers of all 120 pairs as twins. The prompts did not change, and neither did which answer is right or the mistake the wrong one makes. What changed is everything else:
+
+- Same opening shape, with the opposite verdict ("The dispute notice is late." against "The dispute notice is on time.").
+- Same number of sentences in every pair. Numbers, negations and hedges within one of each other.
+- Lengths within 15% in every pair (the widest is 13%), with the longer side exactly 30 of 60 chosen and 30 rejected in each file.
+- The wrong answer does its own arithmetic with the same care. In contract line 3 it counts 65 days and lands on 2026-04-26. In line 25 it multiplies 11 x $480 from the anniversary count. Before, many wrong answers just asserted a conclusion.
+- The padding is gone. Earlier we had added clause-citing sentences to rejected answers to get past the single-answer gate. Every sentence now makes a point about the case.
+- Scores in task pairs no longer sit on one value. The 8 pairs that give a 0 to 5 score use 1, 2 or 3 on the chosen side and 2 to 5 on the rejected side, and 2/5 now appears on both sides (lines 1 and 26 give 2 in both answers).
+
+Re-deriving every number turned up two mistakes in the old chosen answers. Contract line 54 gave the unpaid settlement balance as $75,000. Six installments run May to October, four are paid, so it is $50,000. Contract line 49 put the increase-notice deadline at 2026-10-02. 90 days before the 2027-01-01 renewal is 2026-10-03. The email on 2026-10-15 is late either way, so the outcome stands. Three contract wrong answers (lines 3, 6 and 16) were rebuilt because their own numbers did not support the wrong conclusion. Line 6, for example, came to 23 unpaid days, which fails the clause's "more than 30 days" on its own terms.
+
 ## Weak spots
 
-**Style still leaks.** A word-count model that never sees the question labels a single answer as better or worse 64.8% of the time on the contract file, just under the 65% gate, and picks the right answer within a pair 74% of the time. The first draft scored 80% to 88% pairwise. We brought it down by rewriting about 20 task answers so the wrong one is strict rather than lenient, and by adding sentences to many rejected answers in the same clause-citing voice as the chosen ones. Some of those rejected answers now read a little padded. The remaining signal is that correct answers compute more dates and use more negations ("not late", "does not apply"), which is partly real: being right about a contract often means saying what it does not say. An adapter could still learn some of that as a shortcut. More rows, and a second writer for some of them, would help more than more tuning.
+**What is left of the style signal.** Every number in the shortcut test is now between 50% and 60%. One older figure is still at its edge: `evalpool/check.py` runs the same kind of naive Bayes word model over one fixed fold order, and on the task file it picks `chosen` in 65.0% of pairs, exactly at its limit. `live/check.py` averages five fold orders and gets 60.3%, so most of that is the luck of one split, but there is little margin. The scores are a small real pattern: in 6 of the 8 scored task pairs the wrong answer gives the higher score, because the wrong reviewer usually passes broken work. A model could learn "a high score is wrong" from those 8 rows. Lenient-correct pairs with a score would fix that, and we have none yet.
 
 Other limits worth knowing:
 

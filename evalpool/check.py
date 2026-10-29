@@ -18,6 +18,8 @@ from collections import Counter
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "out"
+sys.path.insert(0, str(OUT.parent))  # -I leaves the script's folder off sys.path
+from shortcuts import shortcut_report  # noqa: E402  pair-level answer-only shortcut test
 
 # Intents whose answer is a number: the node rejects a row (schema_mismatch) when
 # chosen states none. WEATHER_FORECAST_VERIFY_GENERAL's response fields are numbers
@@ -126,7 +128,8 @@ def check_file(path):
                 errors.append(f"{where}: provenance must be an object with source_kind and source_url")
             elif not str(prov.get("source_kind") or "").strip():
                 errors.append(f"{where}: provenance.source_kind is empty")
-            elif not re.match(r"https?://\S+$", str(prov.get("source_url") or "")):
+            elif prov.get("source_url") is not None and not re.match(r"https?://\S+$", str(prov["source_url"])):
+                # A missing or null URL is allowed: the row is just `unverified` (contribute-evaluation-data.md).
                 errors.append(f"{where}: provenance.source_url is not an http(s) URL")
         fields = {}
         for f in ("prompt", "chosen", "rejected"):
@@ -197,6 +200,9 @@ def check_file(path):
             stats[name] = f"{v:.1%} (limit {op} {lim:.0%}){'' if ok else '  FAIL'}"
             if not ok:
                 errors.append(f"{name} is {v:.1%}, limit {op} {lim:.0%}")
+        short_stats, short_errors = shortcut_report(pairs)
+        stats.update(short_stats)
+        errors += short_errors
     return intent, errors, stats
 
 

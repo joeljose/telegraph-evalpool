@@ -2,32 +2,34 @@
 
 Ten pairs per intent, every sixth line starting at line 1. One line each on why the chosen answer beats the rejected one. Open the JSONL at the given line to check.
 
+Rewritten on 2026-10-29 so that both answers in a pair match in shape, sentence count and length, and differ only in the decisive fact named below. See "The pair shortcut test" in `README.md`.
+
 ## CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl
 
 | Line | Why chosen wins |
 |---|---|
-| 1 | Invoice is paid by transfer, so the dispute had to come before the 2026-03-31 due date; rejected applies the "30 days of an automatic payment" branch to a non-automatic payment. |
-| 7 | The required-disclosure clause still needs advance notice when the law allows it; rejected treats compelled disclosure as a full carve-out and accepts notice a week after production. |
-| 13 | June's failure notice was due by 2026-07-07 and went out 2026-07-10, so only one notified failure exists; rejected ignores the notice condition in the termination right. |
-| 19 | The DPA's 3-year record retention runs to 2029-06-30 and is separate from deleting customer content; rejected lets the deletion request wipe the compliance log. |
-| 25 | The true-up counts the year's highest Named Users (163), not the anniversary figure, and bars proration: 23 x $480 = $11,040; rejected uses 151. |
-| 31 | 53 days out is the 50% band ($20,000) and the clause credits the $10,000 already paid, so $10,000 is owed; rejected ignores the crediting sentence and asks for $20,000 more. |
-| 37 | Deposit return was due 2026-06-21 and went out 2026-06-25, and a repaint after four years is ordinary wear; rejected calls it on time with valid deductions. |
-| 43 | 60 days from delivery on 2026-08-25 ended 2026-10-24 with no reply, so the Manuscript is deemed accepted and $10,000 is due; rejected invents a clock that starts when the editor logs receipt. |
-| 49 | The increase notice was due by 2026-10-02 (90 days before renewal), so no increase applies at all; rejected allows a 5% rise despite the late notice. |
-| 55 | The claims period runs from delivery (2026-01-12), so a claim on 2026-09-30 is timely, capped at $1,600; rejected counts from pickup and calls it late. |
+| 1 | Customer pays by bank transfer, so the dispute had to reach Provider before the 2026-03-31 due date; the 2026-04-10 email is late and the undisputed $18,000 is overdue. |
+| 7 | Nothing barred notice, so the vendor owed advance notice; telling the client on 2026-09-10, a week after producing on 2026-09-03, is a breach. |
+| 13 | June's failure notice was due by 2026-07-07 and went out on 2026-07-10, so only April counts as a notified failure and the termination right has not arisen. |
+| 19 | The compliance log is Provider's own record and must be kept to 2029-06-30, three years after the DPA ended, so purging it on 2027-01-15 breaches the retention clause. |
+| 25 | The true-up counts the highest number in the year, 163, so 23 excess users at the full $480 come to $11,040, not the anniversary figure of 151. |
+| 31 | Cancellation 53 days out lands in the 50% band ($20,000), and the clause credits the $10,000 deposit already paid, so $10,000 more is owed, not $20,000. |
+| 37 | The 21 days are calendar days, so the deadline was 2026-06-21 and the 2026-06-25 check is late; a repaint after four years is ordinary wear, so the $600 deduction fails. |
+| 43 | The 60 days run from actual delivery on 2026-08-25 and expired on 2026-10-24, so the Manuscript is deemed accepted and the second $10,000 is payable now. |
+| 49 | Vendor's increase notice was due 90 days before renewal (2026-10-03); the 2026-10-15 email missed it, so no increase applies and the fee stays $64,000. |
+| 55 | For damaged cargo the nine months run from delivery on 2026-01-12, so the 2026-09-30 claim is timely, with recovery capped at $2.00 x 800 lbs = $1,600. |
 
 ## TASK_EXECUTION_QUALITY_GENERAL.jsonl
 
 | Line | Why chosen wins |
 |---|---|
-| 1 | The source writes 3 April 2026, so the fix is 2026-04-03 and a number for total; rejected spots the schema failures but "corrects" the date to 2026-03-04. |
-| 7 | TP668 is non-refundable and KL1696 (EUR 274) is the cheapest flight meeting every constraint; rejected treats "refundable" as a soft preference. |
-| 13 | `find` recurses by default, so the command deletes logs in other services' subdirectories; it needs `-maxdepth 1`. Rejected passes it. |
-| 19 | There are four 5xx lines (502, 500, 503, 504); rejected accepts the count of 3 and criticises the output format instead. |
-| 25 | The title is 62 characters against a 60 limit; rejected says it fits. |
-| 31 | The table is valid GitHub Markdown and alignment was never asked for; rejected fails it on an invented right-alignment rule. |
-| 37 | The $1,200 refund is over the USD 500 threshold and must go to finance-escalations; rejected misroutes D to identity and misses C entirely. |
-| 43 | Under the platform rule the URL counts as 23, so the weighted length is 231 of 280; rejected judges by raw length and invents client-side expansion. |
-| 49 | "512M" is decimal megabytes, about 24.9 MB less than the required "512Mi"; rejected misses it and demands a CPU limit the task did not ask for. |
-| 55 | "The package arrived on Tuesday" states a fact, which the instructions define as neutral; rejected reads satisfaction into it. |
+| 1 | The source text says 3 April 2026, so the date has to be 2026-04-03; the rejected answer reads the slash date month first and proposes 2026-03-04. |
+| 7 | TP668 is non-refundable and the goal required a refundable fare, so the booking fails; the cheapest qualifying flight was KL1696 at EUR 274. |
+| 13 | find recurses by default, so without -maxdepth 1 the command deletes old .log files in the subdirectories the task put off limits. |
+| 19 | The last log line is a 504, so there are four 5xx responses, not three; the rejected answer accepts the agent's count. |
+| 25 | The title is 62 characters, two over the 60-character limit; the rejected answer miscounts it as 58 and passes it. |
+| 31 | The task sets no alignment, so the plain `|---|` delimiter row is valid GFM and the table passes; the rejected answer fails it on a right-alignment rule the task never stated. |
+| 37 | Ticket C is a USD 1,200 refund, over the USD 500 line, so it belongs in finance-escalations; the rejected answer passes C and invents an identity rule for the API question in D. |
+| 43 | URLs count as 23 characters, so the weighted length is 278 - 70 + 23 = 231, well under 280; the rejected answer judges the raw length against a 250 limit nobody set. |
+| 49 | The limit is 512M, not the 512Mi the task asked for, about 24.9 MB short; the rejected answer calls the memory values a match and demands a CPU limit the task never asked for. |
+| 55 | The comment states a delivery day and no opinion, which is the case the instructions reserve for neutral; the rejected answer reads satisfaction into a plain fact. |
