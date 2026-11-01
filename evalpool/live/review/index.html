@@ -130,17 +130,15 @@ function reveal() { if (state.pick === null) { state.pick = "hidden"; render(); 
 function guess(g) { state.guess = g; state.pick = "done"; render(); }
 
 async function save(status) {
-  if (status === "pass" && !state.checks.every(Boolean)) { if (!confirmInline()) return; }
   const body = { key: cur, status, checks: state.checks, note: state.note };
-  await fetch("/api/verdict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let ok = false;
+  try { ok = (await fetch("/api/verdict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).ok; } catch {}
+  if (!ok) { // Never move on without a saved verdict.
+    document.getElementById("main").insertAdjacentHTML("afterbegin", "<p class='fail'><b>Not saved.</b> The app server is not running. Start it with evalpool/live/review/run, reload, and try again.</p>");
+    return;
+  }
   if (status) verdicts[cur] = { status, checks: state.checks, note: state.note }; else delete verdicts[cur];
   if (status) step(1); else { render(); renderList(); }
-}
-// Pass needs all five boxes ticked; show the reason in place instead of a browser dialog.
-function confirmInline() {
-  const m = document.querySelector("main .row span.muted");
-  if (m) m.textContent = "Tick all five boxes to pass, or mark Fail with a note.";
-  return false;
 }
 
 function step(d) {
