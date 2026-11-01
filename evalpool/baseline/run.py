@@ -37,6 +37,9 @@ FILES = [
     "evalpool/out/CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
     "evalpool/out/CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
     "evalpool/out/WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+    "evalpool/out/QUESTION_ANSWERING_GENERAL.jsonl",
+    "evalpool/out/LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+    "evalpool/out/DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
 ]
 MODELS = ["Skywork/Skywork-Reward-V2-Qwen3-0.6B", "Skywork/Skywork-Reward-V2-Qwen3-1.7B"]
 NODE_TOKENS = 512

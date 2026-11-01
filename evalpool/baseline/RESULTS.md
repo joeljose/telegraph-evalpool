@@ -23,6 +23,11 @@ Telegraph's own adapter weights are not public, by design (`raw/docs-2026-10-29/
 | CORPORATE_REGISTRY_LOOKUP_GENERAL | 60 | pass | 48% | 48% | 1 | 88% (78 to 94) | 92% (82 to 96) |
 | CRYPTO_TRANSFER_VERIFY_GENERAL | 60 | pass | 51% | 54% | 19 | 70% (58 to 80) | 75% (63 to 84) |
 | WEATHER_FORECAST_VERIFY_GENERAL | 68 | **fail** | 47% | 56% | 0 | 82% (72 to 90) | 94% (86 to 98) |
+| QUESTION_ANSWERING_GENERAL (new, 2026-11-01) | 91 | pass | 51% | 64% | 0 | 87% (78 to 92) | 96% (89 to 98) |
+| LIQUIDITY_DEPTH_VERIFY_GENERAL (new) | 80 | pass | 53% | 61% | 0 | 65% (54 to 75) | 76% (66 to 84) |
+| DELIVERY_WINDOW_VERIFY_GENERAL (new) | 80 | pass | 42% | 57% | 0 | 71% (61 to 80) | 81% (71 to 88) |
+
+The three new files were added the same day. Question answering is easy for a general judge (the passage holds the answer); liquidity depth is the hardest set we have, because the judge has to walk an order book.
 
 ## What it says
 
