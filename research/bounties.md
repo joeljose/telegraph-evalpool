@@ -33,3 +33,23 @@ TASK_EXECUTION_QUALITY and CONTRACT_OBLIGATION_AUDIT have no bounty issue.
 - Competition on corporate and weather is real and well built. Our 60 and 86 rows are smaller sets. Crypto is uncontested.
 - The pool-share cap holds part of large uploads in quarantine (`rate_limited`), so volume alone does not win.
 - zkasuran's correction lists defects worth checking in our corporate rows too: no as-of date in the prompt, names that match several LEIs, GLEIF EntityCreationDate called incorporation date.
+
+## What the existing submissions show (read 2026-11-01)
+
+Active evaluator contributors: zkasuran (0xDB6c...7777, also the Season I winner and miner 0x8b22...), fexx301 (0xe9d1...c70a), jayhemnani9910 (0xc4c1...5B90), Iniwura (SECURITY_REVIEW, building an adapter, repo github.com/Iniwura/falsum). No maintainer has ticked a "Done when" box yet.
+
+Patterns in the strong submissions:
+
+- **`source_kind: "api"` with a per-row `source_url`**, so every row is `attested`. They fetch real records (GLEIF, NOAA GHCN-Daily, OFAC, World Bank WDI, Federal Reserve H.15, mempool.space, eth_getBalance from two RPCs) and say so. Our `out/` rows were also built from real API records (GLEIF, Open-Meteo, chain reads) but went up as `synthetic` with no URL, so they are `unverified`. The first upload of a prompt keeps its row, so this cannot be redone for those prompts.
+- **One error per worse answer, same wording otherwise**, with the error kinds listed (wrong entity, flipped status, swapped digits, unit or scale errors, wrong block or week).
+- **Numbers they quote:** pair count, node readback (eligible / quarantine / rejected), kit gate passes, maximum prompt similarity (74%), and a conflict disclosure when they also run a miner on the intent.
+- **The pool-share cap is about 199 eligible rows per contributor per intent**; the rest wait in quarantine as `rate_limited`. More rows than that add nothing now.
+- **Truth sources for deterministic intents** (FX_NOW, CRYPTO_PRICE, STOCK_PRICE, CURRENCY_EXCHANGE): a single keyless public API registered as a truth source, probed against the intent's question keys. Small effort per intent; zkasuran did several. One was refused `source_url_rejected`, one `duplicate_case`.
+- **Self-correction in public** (zkasuran on #79): an independent review found defects, a corrected set was uploaded, and the maintainers were asked to revoke the first rows. That suggests revocation is possible on request.
+- Low-quality noise exists too: one account posted generic "please assign me" plans on many issues, signed as machine-written. None did any work.
+
+Lessons for us:
+
+1. Next material we build goes up as `source_kind: "api"` with a per-row source URL when the facts come from an API.
+2. Our `/submit` lines should carry the same evidence: counts, node readback, kit gate, similarity, error kinds.
+3. Mission coverage, not row count, decides the delivery awards. Truth sources and small, clean sets on uncontested multi-mission intents raise coverage cheaply.
