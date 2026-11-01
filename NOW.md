@@ -54,6 +54,8 @@ New intents, uploaded 2026-11-01 after Joel reviewed every row (labels `api-huma
 
 Total on the network: 577 rows across 8 intents. Claimed bounty #148 (CRYPTO_TRANSFER_VERIFY); `/progress` due by 2026-11-04 07:30 UTC.
 
+All 577 rows `eligible` (2026-11-01). `/submit` posted and in review on bounties #76, #79, #85, #109, #131, #148. Keep posting `/progress` within 72 hours where a claim is open.
+
 Entry must describe the human review and the review app: `evalpool/REVIEW_PROCEDURE.md`.
 
 Next: improvement test (train the kit adapter on part of our pairs, test on the rest), then the entry write-up.
