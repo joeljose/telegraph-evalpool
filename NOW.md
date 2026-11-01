@@ -1,6 +1,6 @@
 # Now
 
-Updated 2026-10-29. Read this first in a new session.
+Updated 2026-11-01. Read this first in a new session.
 
 ## Where we are
 
@@ -30,6 +30,15 @@ Direction since 2026-10-29 (`notes/DECISIONS.md`): lead with evaluation material
 | Convert our bench sets to pool rows for CORPORATE_REGISTRY_LOOKUP_GENERAL, CRYPTO_TRANSFER_VERIFY_GENERAL, WEATHER_FORECAST_VERIFY_GENERAL, with a local rule checker | `evalpool/` | done, style shortcuts removed, all checks pass |
 | New material for two intents whose pools are already live | `evalpool/live/` | done, 120 rows rewritten as matched pairs; hand-reviewed, labelled `synthetic-human-reviewed` (2026-11-01) |
 | Old `rank_answer` modules | `scoring/` | retired, kept for their logic |
+
+## Uploaded (2026-11-01)
+
+Testnet address `0xeD75d715Aa9CF3aB85bC40D110207cFe4D5f1E92` (key in untracked `.env`, made by `toolchain/newkey`). Uploaded with `evalpool/upload`:
+
+- TASK_EXECUTION_QUALITY_GENERAL: 60 received, 60 accepted, 0 rejected, all `admitted`.
+- CONTRACT_OBLIGATION_AUDIT_GENERAL: 60 received, 60 accepted, 0 rejected, all `admitted` (20 `attested`, 40 `unverified`).
+
+Node responses are in `raw/api/evalpool_*_2026-11-01*`. Next: check that rows move to `eligible` after the next snapshot.
 
 ## Next steps
 
