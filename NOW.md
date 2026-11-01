@@ -46,6 +46,14 @@ Node responses are in `raw/api/evalpool_*_2026-11-01*`. - CORPORATE_REGISTRY_LOO
 
 Checked 2026-11-01 07:22 UTC: the first 68 weather rows and all 120 live rows are `eligible`. Baseline and audit: `evalpool/baseline/RESULTS.md`.
 
+New intents, uploaded 2026-11-01 after Joel reviewed every row (labels `api-human-reviewed` / `synthetic-human-reviewed`):
+
+- QUESTION_ANSWERING_GENERAL: 91/91 accepted, all `attested`. Bounty #109.
+- LIQUIDITY_DEPTH_VERIFY_GENERAL: 80/80 accepted, all `attested`. Bounty #85.
+- DELIVERY_WINDOW_VERIFY_GENERAL: 80/80 accepted, 6 `attested`, 74 `unverified`. Bounty #131. We are the only contributor.
+
+Total on the network: 577 rows across 8 intents. Claimed bounty #148 (CRYPTO_TRANSFER_VERIFY); `/progress` due by 2026-11-04 07:30 UTC.
+
 Next: improvement test (train the kit adapter on part of our pairs, test on the rest), then the entry write-up.
 
 ## Next steps
