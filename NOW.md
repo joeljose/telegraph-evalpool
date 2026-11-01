@@ -42,7 +42,11 @@ Node responses are in `raw/api/evalpool_*_2026-11-01*`. - CORPORATE_REGISTRY_LOO
 - CRYPTO_TRANSFER_VERIFY_GENERAL: 60/60 accepted, `admitted`. We are the only submitter.
 - WEATHER_FORECAST_VERIFY_GENERAL: 68/68 accepted, `admitted`. Pool has 2 submitters (1 eligible).
 
-Next: check that rows move to `eligible` after the next snapshot.
+- WEATHER_FORECAST_VERIFY_GENERAL add-on: 18/18 accepted (`evalpool/out/WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl`), to balance verdict words; the set of 86 passes the kit gate.
+
+Checked 2026-11-01 07:22 UTC: the first 68 weather rows and all 120 live rows are `eligible`. Baseline and audit: `evalpool/baseline/RESULTS.md`.
+
+Next: improvement test (train the kit adapter on part of our pairs, test on the rest), then the entry write-up.
 
 ## Next steps
 
