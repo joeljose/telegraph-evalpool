@@ -66,6 +66,11 @@ def main():
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--grad-accum", type=int, default=16)
+    ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--patience", type=int, default=1)
+    ap.add_argument("--tag", default="", help="results-<tag>.json instead of results.json")
     args = ap.parse_args()
 
     rows = []  # (intent, file, line, pair)
@@ -83,7 +88,8 @@ def main():
         for k, i in enumerate(idx):
             fold_of[i] = k % args.folds
 
-    hp = Hyperparams(epochs=args.epochs, seed=args.seed)
+    hp = Hyperparams(epochs=args.epochs, seed=args.seed, lr=args.lr, grad_accum=args.grad_accum,
+                     lora_rank=args.rank, es_patience=args.patience)
     import torch
     scores = {"before": [None] * len(rows), "after": [None] * len(rows)}
     for k in range(args.folds):
@@ -100,7 +106,7 @@ def main():
         del model
         torch.cuda.empty_cache()
 
-        model, tok, _ = train(DEFAULT_BASE, tr, val, Path(f"/cache/runs/improve/fold{k}/adapter"), hp)
+        model, tok, _ = train(DEFAULT_BASE, tr, val, Path(f"/cache/runs/improve{args.tag}/fold{k}/adapter"), hp)
         for i, d in zip(test_idx, diffs(model, tok, test, hp)):
             scores["after"][i] = d
         del model
@@ -115,13 +121,13 @@ def main():
         table[intent] = t
     out = {
         "kit": "tools/adapterkit (telegraph-wasm-baseline 1ed063e)", "base_model": DEFAULT_BASE,
-        "folds": args.folds, "seed": args.seed, "hyperparameters": vars(hp) if hasattr(hp, "__dict__") else str(hp),
+        "folds": args.folds, "seed": args.seed, "hyperparameters": vars(hp),
         "per_intent": table,
         "rows": [{"intent": r[0], "file": r[1], "line": r[2], "fold": fold_of[i],
                   "before": round(scores["before"][i], 4), "after": round(scores["after"][i], 4)}
                  for i, r in enumerate(rows)],
     }
-    (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / (f"results-{args.tag}.json" if args.tag else "results.json")).write_text(json.dumps(out, indent=1) + "\n")
     for intent, t in table.items():
         print(f"{intent:34} n={t['pairs']:3}  untrained {t['before']['accuracy']:.0%} {t['before']['wilson95']}"
               f"  trained {t['after']['accuracy']:.0%} {t['after']['wilson95']}")
