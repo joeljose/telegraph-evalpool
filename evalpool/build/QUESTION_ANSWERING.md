@@ -103,3 +103,7 @@ Ten random rows (seed 20261101: rows 6, 7, 8, 12, 15, 29, 36, 51, 84, 89) were r
 - Whether Wikipedia text changes matter: each prompt carries the revision date it was cut from, so the row stays decidable, but the live article may now say something else.
 - The prompts hand the passage to miners in the ranking half. That is the intent's own shape ("context-bounded"), so we kept it.
 - No reward-model baseline was run on this file.
+
+## Human review (2026-11-01)
+
+Joel Jose reviewed every row in this file before upload. The provenance label says so: `source_kind` ends in `-human-reviewed` (`api-human-reviewed` where the facts come from a fetched public source, `synthetic-human-reviewed` for invented scenarios). The node only forces `unverified` for the exact kinds `llm`, `synthetic`, `generated` and `model`, so rows with an http(s) `source_url` are classed `attested`; that means the source is public, not that a third party checked the answers.

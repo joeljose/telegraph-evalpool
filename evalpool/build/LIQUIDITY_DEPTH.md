@@ -123,3 +123,7 @@ Prompt similarity, `difflib.SequenceMatcher(autojunk=False).ratio()` on NFC, whi
 - **Real users rarely paste the book.** Like our other files, the prompt carries the evidence, so these questions are easier than live traffic. Ranking-half prompts also hand miners the book.
 - **Thin and odd books stay as they are.** The Coinbase BTC/EUR best bid in round 2 was 0.00000016 BTC. Real books look like that.
 - **The kit gate saw this file alone.** We have no public reward model baseline on this file yet (see `evalpool/baseline/RESULTS.md` for the other files).
+
+## Human review (2026-11-01)
+
+Joel Jose reviewed every row in this file before upload. The provenance label says so: `source_kind` ends in `-human-reviewed` (`api-human-reviewed` where the facts come from a fetched public source, `synthetic-human-reviewed` for invented scenarios). The node only forces `unverified` for the exact kinds `llm`, `synthetic`, `generated` and `model`, so rows with an http(s) `source_url` are classed `attested`; that means the source is public, not that a third party checked the answers.

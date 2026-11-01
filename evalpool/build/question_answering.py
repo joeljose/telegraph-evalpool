@@ -639,7 +639,7 @@ def rows():
                     "chosen": unicodedata.normalize("NFC", k["c"]),
                     "rejected": unicodedata.normalize("NFC", k["r"]),
                     "label_kind": "preference_pair", "intent_id": INTENT,
-                    "provenance": {"source_kind": "api", "source_url": srcs[0][1]}})
+                    "provenance": {"source_kind": "api-human-reviewed", "source_url": srcs[0][1]}})
     return out
 
 

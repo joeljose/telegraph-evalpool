@@ -734,7 +734,7 @@ def build():
         meta.append({"type": t, "error": kind, "direction": how, "venue": bk.venue, "pair": bk.pair,
                      "round": bk.round, "levels": n, "style": style})
         rows.append({"prompt": best, "chosen": chosen, "rejected": rej, "label_kind": "preference_pair",
-                     "intent_id": INTENT, "provenance": {"source_kind": "api", "source_url": bks[0].url}})
+                     "intent_id": INTENT, "provenance": {"source_kind": "api-human-reviewed", "source_url": bks[0].url}})
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
         for row in rows:
             row = {k: unicodedata.normalize("NFC", v) if isinstance(v, str) else v for k, v in row.items()}

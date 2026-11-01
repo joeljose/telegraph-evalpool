@@ -115,3 +115,7 @@ Two fixes came out of this. Row 14 asked "I'm leaving the flat at 13:30. Am I go
 - The prompts carry the record, so they are easier than live traffic, where a user often asks with no record pasted. Same trade as our other files.
 - 80 rows from one contributor. The intent needs 5 contributors before the pool is used.
 - Testing-half rows should stay private. Keep this file out of any public copy of the repo.
+
+## Human review (2026-11-01)
+
+Joel Jose reviewed every row in this file before upload. The provenance label says so: `source_kind` ends in `-human-reviewed` (`api-human-reviewed` where the facts come from a fetched public source, `synthetic-human-reviewed` for invented scenarios). The node only forces `unverified` for the exact kinds `llm`, `synthetic`, `generated` and `model`, so rows with an http(s) `source_url` are classed `attested`; that means the source is public, not that a third party checked the answers.

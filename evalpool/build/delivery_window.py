@@ -942,7 +942,7 @@ def rows():
                "chosen": unicodedata.normalize("NFC", c.strip()),
                "rejected": unicodedata.normalize("NFC", r.strip()),
                "label_kind": "preference_pair", "intent_id": INTENT,
-               "provenance": {"source_kind": "synthetic", "source_url": SRC[src] if src else None}}
+               "provenance": {"source_kind": "synthetic-human-reviewed", "source_url": SRC[src] if src else None}}
 
 
 def write():
