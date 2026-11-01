@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Like toolchain/run, but with the GPU and the ML image (toolchain/ml/Dockerfile).
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+image=telegraph-ml
+if ! docker image inspect "$image" >/dev/null 2>&1; then docker build -t "$image" "$root/toolchain/ml"; fi
+tty=(); [ -t 0 ] && tty=(-it)
+exec docker run --rm "${tty[@]}" --gpus all -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$root:/repo" -v telegraph-cache:/cache -w "/repo${PWD#"$root"}" "$image" "$@"
