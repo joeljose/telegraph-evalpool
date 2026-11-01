@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Testnet tokens for the adapter bond, on Ethereum Sepolia. Every step only prints unless --send is given.
+#   evalpool/adapter/tokens status            balances, allowance, current bond
+#   evalpool/adapter/tokens mint [--send]     mint 10 test USDC to our address (anyone can)
+#   evalpool/adapter/tokens swap [--send]     swap 7 test USDC for MACHINA on the pool
+#   evalpool/adapter/tokens approve [--send]  let the Diamond take the bond (bond + 5%)
+# Gas needs a little Sepolia ETH first, from a public faucet. The key stays in .env and only reaches
+# the Foundry container. Addresses: raw/docs-2026-11-01/protocol/addresses-and-params.md.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+step="${1:?usage: evalpool/adapter/tokens status|mint|swap|approve [--send]}"
+send="${2:-}"
+RPC=https://ethereum-sepolia-rpc.publicnode.com
+DIAMOND=0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b
+USDC=0xcc194e1a843B658526D0D5C431f670028582Ae17
+MACHINA=0xd68305cA83C7AF42A4F720144E7416fB53F8AaF4
+ROUTER=0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E
+FOUNDRY=ghcr.io/foundry-rs/foundry:latest
+[ -f .env ] || { echo "no .env, run toolchain/newkey first" >&2; exit 1; }
+ADDR="$(grep '^TESTNET_ADDRESS=' .env | cut -d= -f2)"
+
+cast() { docker run --rm -e RPC=$RPC $FOUNDRY "cast $* --rpc-url \$RPC"; }
+# Single quotes inside: the key is expanded in the container, never in this shell.
+cast_send() {
+  echo "send: $*"
+  if [ "$send" != "--send" ]; then echo "dry run, nothing sent. Add --send."; return; fi
+  docker run --rm --env-file .env -e RPC=$RPC $FOUNDRY "cast send $* --rpc-url \$RPC --private-key \$TESTNET_PRIVATE_KEY"
+}
+bond() { cast call $DIAMOND '"entityBonds()(uint256,uint256,uint256,uint256)"' | sed -n 3p | cut -d' ' -f1; }
+
+case "$step" in
+  status)
+    echo "address  $ADDR"
+    echo "ETH      $(cast balance $ADDR --ether)"
+    echo "USDC     $(cast call $USDC '"balanceOf(address)(uint256)"' $ADDR) (6 decimals)"
+    echo "MACHINA  $(cast call $MACHINA '"balanceOf(address)(uint256)"' $ADDR) (18 decimals)"
+    echo "allowed  $(cast call $MACHINA '"allowance(address,address)(uint256)"' $ADDR $DIAMOND) to the Diamond"
+    echo "bond     $(bond) MACHINA wei"
+    ;;
+  mint)    cast_send $USDC '"mint(address,uint256)"' $ADDR 10000000 ;;
+  swap)
+    cast_send $USDC '"approve(address,uint256)"' $ROUTER 7000000
+    cast_send $ROUTER '"exactInputSingle((address,address,uint24,address,uint256,uint256,uint160))"' \
+      "\"($USDC,$MACHINA,3000,$ADDR,7000000,0,0)\""
+    ;;
+  approve)
+    b=$(bond); amt=$(python3 -c "print($b * 105 // 100)")
+    cast_send $MACHINA '"approve(address,uint256)"' $DIAMOND $amt
+    ;;
+  *) echo "unknown step $step" >&2; exit 1 ;;
+esac
