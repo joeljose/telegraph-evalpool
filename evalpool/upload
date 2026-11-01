@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Sign and upload one evaluation-pool file. Dry run by default: checks the file, signs locally,
+# verifies the signature, and prints what would be sent. Add --send to really upload.
+#   evalpool/upload evalpool/live/TASK_EXECUTION_QUALITY_GENERAL.jsonl [--send]
+# The intent is the file name. The key stays in .env and only ever reaches the Foundry container.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+file="${1:?usage: evalpool/upload <file.jsonl> [--send]}"
+send="${2:-}"
+intent="$(basename "$file" .jsonl)"
+NODE=https://devnode.telegraphprotocol.com
+CHAIN_ID=11155111
+FOUNDRY=ghcr.io/foundry-rs/foundry:latest
+
+[ -f .env ] || { echo "no .env, run toolchain/newkey first" >&2; exit 1; }
+ADDR="$(grep '^TESTNET_ADDRESS=' .env | cut -d= -f2)"
+
+case "$file" in
+  evalpool/live/*) toolchain/run python3 -I evalpool/live/check.py "$file" | grep '== ' ;;
+  *) toolchain/run python3 -I evalpool/check.py "$file" | grep '== ' ;;
+esac
+
+BODY_SHA="$(sha256sum "$file" | cut -d' ' -f1)"
+NONCE="$(head -c 16 /dev/urandom | xxd -p)"
+MSG="$(printf 'Telegraph eval-pool submission v1\nintent_id: %s\nbody_sha256: %s\nnonce: %s\nchain_id: %s' \
+  "$intent" "$BODY_SHA" "$NONCE" "$CHAIN_ID")"
+# Single quotes: the key is expanded inside the container, never in this shell.
+SIG="$(docker run --rm --env-file .env -e MSG="$MSG" $FOUNDRY 'cast wallet sign --private-key "$TESTNET_PRIVATE_KEY" "$MSG"')"
+docker run --rm -e MSG="$MSG" -e SIG="$SIG" -e ADDR="$ADDR" $FOUNDRY \
+  'cast wallet verify --address "$ADDR" "$MSG" "$SIG"' >/dev/null && echo "signature verifies for $ADDR"
+
+echo "intent:    $intent"
+echo "rows:      $(wc -l < "$file")"
+echo "bytes:     $(wc -c < "$file")"
+echo "sha256:    $BODY_SHA"
+echo "endpoint:  POST $NODE/api/evalpool/submissions?intent_id=$intent&submitter=$ADDR"
+
+if [ "$send" != "--send" ]; then
+  echo "dry run, nothing sent. Add --send to upload."
+  exit 0
+fi
+
+out="raw/api/evalpool_upload_${intent}_$(date -u +%FT%H%M%SZ).json"
+curl -sS -X POST "$NODE/api/evalpool/submissions?intent_id=$intent&submitter=$ADDR" \
+  -H "Content-Type: application/x-ndjson" \
+  -H "X-Evalpool-Signature: $SIG" \
+  -H "X-Evalpool-Nonce: $NONCE" \
+  --data-binary @"$file" | tee "$out"
+echo
+echo "saved response to $out"
