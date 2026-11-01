@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Make a fresh testnet-only wallet with Foundry in Docker and save it to .env (untracked, mode 600).
+# Prints only the address, never the private key. Refuses to overwrite an existing .env.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+env="$root/.env"
+[ -e "$env" ] && { echo ".env already exists, not overwriting" >&2; exit 1; }
+umask 077
+docker run --rm ghcr.io/foundry-rs/foundry:latest "cast wallet new --json" | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+w = (d["data"] if isinstance(d, dict) else d)[0]  # newer cast wraps output in {"data": [...]}
+open(sys.argv[1], "w").write("TESTNET_ADDRESS=%s\nTESTNET_PRIVATE_KEY=%s\n" % (w["address"], w["private_key"]))
+print("address:", w["address"])
+' "$env"
+echo "saved to .env (git-ignored). Testnet only: never send real funds to this address."
