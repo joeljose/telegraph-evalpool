@@ -1,4 +1,4 @@
-Draft GitHub issue for telegraphprotocol/telegraph-wasm-baseline. Not posted.
+Posted 2026-11-01 as https://github.com/telegraphprotocol/telegraph-wasm-baseline/issues/8 (joeljose).
 
 Title: Following the README end to end: export_adapter refuses train_adapter's output, plus three smaller bugs
 

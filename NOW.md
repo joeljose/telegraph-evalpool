@@ -56,6 +56,8 @@ Total on the network: 577 rows across 8 intents. Claimed bounty #148 (CRYPTO_TRA
 
 All 577 rows `eligible` (2026-11-01). `/submit` posted and in review on bounties #76, #79, #85, #109, #131, #148. Keep posting `/progress` within 72 hours where a claim is open.
 
+Crypto adapter built and checked (`evalpool/adapter/README.md`), waiting for 5 contributors on the crypto pool before registering. Kit bug report: telegraph-wasm-baseline issue #8.
+
 Entry must describe the human review and the review app: `evalpool/REVIEW_PROCEDURE.md`.
 
 Next: improvement test (train the kit adapter on part of our pairs, test on the rest), then the entry write-up.
