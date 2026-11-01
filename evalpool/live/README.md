@@ -37,7 +37,7 @@ The other four were weaker fits for material we can defend:
 
 ## How the rows are built
 
-Every row is `{"prompt","chosen","rejected","label_kind":"preference_pair","provenance":{"source_kind":"TODO_CHOOSE","source_url":...}}`.
+Every row is `{"prompt","chosen","rejected","label_kind":"preference_pair","provenance":{"source_kind":"synthetic-human-reviewed","source_url":...}}`.
 
 Each prompt is self-contained: the clause or task spec, the facts or the agent's output, and the question. The adapter only sees prompt plus answer, so nothing refers outside the row.
 
@@ -67,17 +67,13 @@ Dates and numbers in the chosen answers were checked by hand, and the ones easy 
 
 The URL supports the clause text only. The fact patterns and both answers are ours. The other 40 contract rows and all 60 task rows are original scenarios written in the style of common clause types and common agent tasks, with no public source, so `source_url` is `null`. Company names, people and numbers in them are made up.
 
-## `source_kind`: you choose
+## `source_kind`: `synthetic-human-reviewed`
 
-Every row carries `"source_kind": "TODO_CHOOSE"`. The node turns provenance into a class (`raw/docs-2026-10-29/scoring/contribute-evaluation-data.md`): a row with an http(s) `source_url` is `attested`; a row whose `source_kind` is `llm`, `synthetic`, `generated` or `model` is always `unverified`; anything else is `unverified`.
+Chosen on 2026-11-01. Every row carries `"source_kind": "synthetic-human-reviewed"`. The text was drafted with tooling and assembled by a script, and Joel Jose then read all 120 pairs against the checklist in `review/` (independent answer first, arithmetic redone, one decisive flaw, one fair answer, clause matches source). The label says both things.
 
-These rows were drafted with tooling and assembled into JSONL by a script, so `human` would overstate it. Honest options:
+How the node classes it (`raw/docs-2026-10-29/scoring/contribute-evaluation-data.md`): only an exact `llm`, `synthetic`, `generated` or `model` forces `unverified`. So the 20 Common Paper rows, which carry a real URL, are `attested`; the other 100 have no URL and stay `unverified`. `attested` here means "the clause text is public at this URL", not "a third party checked the answers". Say so in the entry.
 
-1. `synthetic` on every row. Accurate for how the text was produced. Every row becomes `unverified`, including the 20 with URLs.
-2. A plain description such as `expert_curated` or `authored_scenario`, but only if you have read and stand behind each pair. The 20 Common Paper rows would be `attested` because of their URL, the rest `unverified`. Note that `attested` here would mean "the clause is public", not "the answers were checked by a third party".
-3. Drop `provenance` from the 100 rows that have no URL, and use one of the above for the 20 that do.
-
-We do not know whether judges or the node weigh `attested` above `unverified` in sampling. The docs only say the class is recorded.
+The review verdicts were not saved by the app (a save bug, fixed in `fbc268e`), so there is no per-row record of this pass. A per-row record needs a second pass in `review/`.
 
 ## Check results
 

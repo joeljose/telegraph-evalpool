@@ -28,7 +28,7 @@ Direction since 2026-10-29 (`notes/DECISIONS.md`): lead with evaluation material
 | Item | Where | State |
 |---|---|---|
 | Convert our bench sets to pool rows for CORPORATE_REGISTRY_LOOKUP_GENERAL, CRYPTO_TRANSFER_VERIFY_GENERAL, WEATHER_FORECAST_VERIFY_GENERAL, with a local rule checker | `evalpool/` | done, style shortcuts removed, all checks pass |
-| New material for two intents whose pools are already live | `evalpool/live/` | done, 120 rows rewritten as matched pairs; provenance label still `TODO_CHOOSE` |
+| New material for two intents whose pools are already live | `evalpool/live/` | done, 120 rows rewritten as matched pairs; hand-reviewed, labelled `synthetic-human-reviewed` (2026-11-01) |
 | Old `rank_answer` modules | `scoring/` | retired, kept for their logic |
 
 ## Next steps
