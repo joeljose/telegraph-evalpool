@@ -1,0 +1,22 @@
+# cast reads 2026-11-01 11:54Z
+entityBonds:
+5000000 [5e6]
+1000000 [1e6]
+5136304868185186179 [5.136e18]
+1027260973637037236 [1.027e18]
+our ETH wei:
+0
+our MACHINA:
+0
+our allowance to Diamond:
+0
+metaTxNonce:
+0
+releasedMinerBond:
+0
+0
+isPrefix checks via getPrefixes count:
+134
+ "CONTRACT_OBLIGATION_AUDIT"
+ "WEATHER_FORECAST_VERIFY"
+ "CRYPTO_TRANSFER_VERIFY"
