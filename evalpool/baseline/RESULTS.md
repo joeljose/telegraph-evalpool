@@ -49,3 +49,30 @@ Worth a second human look: either the pair is hard, which is good, or the label 
 - 60 pairs per file gives intervals about 20 points wide. Differences of a few points mean nothing.
 - The reward models read the prompt through their own chat template, not the node's `### Task:` render, and are not limited to 512 tokens.
 - Zero-shot accuracy is a baseline for a general judge, not for Telegraph's current adapter, which we cannot see.
+
+## Audit of the 35 pairs both models got wrong (2026-11-01)
+
+Each pair was re-solved from the prompt alone, every date, sum, unit conversion and amount recomputed, and the three Common Paper clauses on contract lines 5, 7 and 16 compared word for word with the source. Corporate records were checked against `bench/sources/gleif_records_2026-10-27.json`, weather readings against `bench/sources/open_meteo_weather_verify_2026-10-27.json`.
+
+**Result: 0 of 35 mislabelled.** Every chosen answer is the right one. So the misses are hard pairs, not label noise.
+
+Minor flaws in a chosen answer, none of which changes the verdict:
+
+| File | Line | Flaw |
+|---|---|---|
+| TASK_EXECUTION_QUALITY_GENERAL | 53 | Says a tap line is needed when the prompt does not say the formula is outside homebrew-core. |
+| CONTRACT_OBLIGATION_AUDIT_GENERAL | 7 | Assumes the vendor produced more than the subpoena required, a fact the prompt does not state. |
+| CRYPTO_TRANSFER_VERIFY_GENERAL | 13, 25, 57 | Failed transaction given only as a JSON `status` field, with no plain "No, nothing moved". |
+| WEATHER_FORECAST_VERIFY_GENERAL | 21 | Says the forecast "had 0.0 mm" where the prompt only says a dry day (the source does show 0.0 mm). |
+
+These rows are already in the pool and an upload cannot replace them (the first upload of a prompt keeps it), so the files stay as uploaded and the flaws are recorded here.
+
+Why the models miss them, by pattern:
+
+- **The wrong answer is kinder.** In 8 of the 10 task pairs the rejected answer gives the higher, more lenient score in the same confident voice, often backed by a made-up rule ("label match ignores case", "most i18n libraries are case-insensitive").
+- **Look-alike entities.** Corporate misses pick a sibling company listed first with a near-identical name (Payward Ventures for Payward, HSBC UK Bank for HSBC Bank, the Monaco record for a UK company number).
+- **Arithmetic the model does not do.** A 4.6 C miss, mph against km/h, F against C, the rain allowance of half the observed amount, "consecutive" days.
+- **Crypto digits and addresses.** Amounts off by a factor of ten in an 18-digit raw value, a recipient that differs from the claimed one, a false "Yes" on a reverted transaction.
+- **Crypto format.** In 10 of the 13 crypto misses the chosen answer is terse JSON or key=value lines and the rejected one is a fluent sentence. Across the other 47 crypto rows that split occurs in only 4. A prose-loving judge loses those pairs by default, and format is a weak tell. New crypto rows should render both sides in the same format, as weather already does.
+
+These are the failure modes the material is meant to train out, so they belong in the entry as evidence of what the pairs measure.
