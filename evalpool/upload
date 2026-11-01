@@ -18,7 +18,8 @@ ADDR="$(grep '^TESTNET_ADDRESS=' .env | cut -d= -f2)"
 
 case "$file" in
   evalpool/live/*) toolchain/run python3 -I evalpool/live/check.py "$file" | grep '== ' ;;
-  *) toolchain/run python3 -I evalpool/check.py "$file" | grep '== ' ;;
+  # out/ files are checked as one set per intent (INTENT.jsonl plus INTENT.*.jsonl), as the pool sees them.
+  *) toolchain/run python3 -I evalpool/check.py | grep "== $intent: pass" ;;
 esac
 
 BODY_SHA="$(sha256sum "$file" | cut -d' ' -f1)"
