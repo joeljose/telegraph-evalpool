@@ -38,7 +38,11 @@ Testnet address `0xeD75d715Aa9CF3aB85bC40D110207cFe4D5f1E92` (key in untracked `
 - TASK_EXECUTION_QUALITY_GENERAL: 60 received, 60 accepted, 0 rejected, all `admitted`.
 - CONTRACT_OBLIGATION_AUDIT_GENERAL: 60 received, 60 accepted, 0 rejected, all `admitted` (20 `attested`, 40 `unverified`).
 
-Node responses are in `raw/api/evalpool_*_2026-11-01*`. Next: check that rows move to `eligible` after the next snapshot.
+Node responses are in `raw/api/evalpool_*_2026-11-01*`. - CORPORATE_REGISTRY_LOOKUP_GENERAL: 60/60 accepted, `admitted`. Pool now has 3 submitters (2 eligible), so not used until 5.
+- CRYPTO_TRANSFER_VERIFY_GENERAL: 60/60 accepted, `admitted`. We are the only submitter.
+- WEATHER_FORECAST_VERIFY_GENERAL: 68/68 accepted, `admitted`. Pool has 2 submitters (1 eligible).
+
+Next: check that rows move to `eligible` after the next snapshot.
 
 ## Next steps
 
