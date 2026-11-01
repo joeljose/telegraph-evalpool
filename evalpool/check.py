@@ -89,10 +89,12 @@ def style_accuracy(pairs, folds=5):
     return hits / len(pairs)
 
 
-def check_file(path):
-    intent = path.stem
+def check_file(paths):
+    """One intent's files checked as one set, the way the pool holds them. Row numbers
+    count through the files in order."""
+    intent = paths[0].name.split(".")[0]
     errors, pairs, prompts = [], [], []
-    raw = path.read_bytes()
+    raw = b"".join(p.read_bytes() for p in paths)
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError as e:
@@ -210,10 +212,16 @@ def main():
     files = [Path(a) for a in sys.argv[1:]] or sorted(OUT.glob("*.jsonl"))
     if not files:
         sys.exit("no files to check")
-    failed = False
+    # INTENT.jsonl and add-ons like INTENT.add-2026-11.jsonl share an intent and a pool,
+    # so they are checked together: an add-on that corrects a lean in the first file is
+    # one-sided on its own by design.
+    groups = {}
     for path in files:
-        intent, errors, stats = check_file(path)
-        print(f"== {intent}: {'FAIL' if errors else 'pass'}")
+        groups.setdefault(path.name.split(".")[0], []).append(path)
+    failed = False
+    for paths in groups.values():
+        intent, errors, stats = check_file(paths)
+        print(f"== {intent}: {'FAIL' if errors else 'pass'} ({' + '.join(p.name for p in paths)})")
         for k, v in stats.items():
             print(f"   {k}: {v}")
         for e in errors[:50]:

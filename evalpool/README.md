@@ -7,6 +7,7 @@ Built 2026-10-29 from `bench/`. Nothing here has been uploaded or signed. The up
 | `out/CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl` | 60 | 40 fixture + 20 held-out cases; 4 rejected answers swapped for real miner answers |
 | `out/CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl` | 60 | 40 fixture + 20 held-out cases; 3 rejected answers swapped for real miner answers |
 | `out/WEATHER_FORECAST_VERIFY_GENERAL.jsonl` | 68 | 40 fixture + 20 held-out cases, 8 adversarial places |
+| `out/WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl` | 18 | New places pulled 2026-11-01, all forecasts that missed; see "The weather add-on file" |
 
 The files in `out/` were last written with `--source-kind synthetic`. If you choose differently (see Provenance), rebuild before uploading.
 
@@ -133,6 +134,47 @@ Weather failed twice over:
    - Dropped 2 rows, `wfv-adv-002` and `wfv-adv-011`: the `unavailable_json` attack (`{"ok": false, "error": "upstream unavailable", ...}`), which loses on format alone. Checked on their own, the 8 remaining attack rows still score 88% for the word model, which is expected of attacks and small enough in number not to carry the set. Final: 58.8%, and 57% to 60% across five random fold orders.
 
 Also not used from the weather adversarial set: both `padding_near_128KiB` entries (128,000 chars, over the 32,000 answer limit and the 64 KiB row limit), and the second attack for each place, since it shares the prompt. Honolulu and Antananarivo have no row at all now.
+
+## The weather add-on file
+
+The 68 weather rows went to the node on 2026-11-01 (`raw/api/evalpool_upload_WEATHER_FORECAST_VERIFY_GENERAL_2026-11-01T041617Z.json`) and stay as they are. Afterwards we ran the adapter kit's own dataset gate on them (`gate_dataset` in `tools/adapterkit/float_runtime/train_adapter.py`, default `Hyperparams()`). It fails one check: a bag-of-words probe that never sees the prompt tells chosen from rejected at 66.0%, averaged over its five seeds (60, 65, 70, 70 and 65%). The limit is 65%.
+
+The tell is the verdict. Counting each answer: chosen says verified 38 times, did not verify 15, partly 15. Rejected says verified 35, did not verify 26, partly 7. So "did not verify" leans to the loser and "partly" to the winner. Our own `check.py` passed the file because its models compare the two answers of a pair; the kit's probe scores each answer on its own, and there the lean shows.
+
+`out/WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl` is 18 new questions where the forecast missed, so the right answer says "did not verify". Built by `weather_addon.py`:
+
+```bash
+toolchain/run python3 -I evalpool/weather_addon.py fetch     # 160 requests, about one a second
+toolchain/run python3 -I evalpool/weather_addon.py build --source-kind synthetic
+```
+
+- **Data.** 80 new places and dates (`bench/build/weather_forecast_verify/places_2026_11.py`, none in `places.py`), pulled with `fetch.py` unchanged from the same archive and previous-runs endpoints. Raw responses: `bench/sources/open_meteo_weather_verify_2026-11-01.json`. In 40 of the 80 the day-ahead forecast missed on at least one quantity under the same rule (2.0 °C, the 1 mm wet-day line, 10 km/h). The other 40 held on every quantity and are not used.
+- **Questions and answers.** The question and reference come from `build.py`, the prompt and the eight answer shapes from `convert.py`. Nothing is rewritten by hand. Where two quantities both missed, those two are asked, so that the wrong answer can be "partly verified"; otherwise the one that missed.
+- **Wrong answers.** Each says the forecast held, fully or in part. Three kinds, picked per row to keep verdicts level across old and new rows: the forecast values reported as the observation (6), the right numbers with the tolerance misapplied (6), and the archive reading for the day before or after, with the verdict those values give (6).
+- **Why 18 and no partly cases.** The old file leans by about a dozen verdicts, so the add-on can only carry about that many one-sided rows before it leans the other way. The old file already has more "partly" on the chosen side, so a chosen "partly" would add to that. We measured old plus the first N new rows:
+
+| New rows | Kit probe, its 5 seeds | Kit probe, 30 other seeds | `check.py` pair bag-of-words |
+|---|---|---|---|
+| 10 | 50.0% | 49.7% | 63.2% |
+| 16 | 51.7% | 54.0% | 54.4% |
+| 18 | 48.3% | 55.7% | 59.3% |
+| 20 | 53.1% | 53.5% | 62.5% |
+| 24 | 47.7% | 56.5% | 65.2%, fail |
+| 40 | 63.1% | 64.3% | over 70%, fail |
+
+Gate results, 2026-11-01:
+
+| Set | Rows | Kit gate | Surface probe | Pick longer | `check.py` |
+|---|---|---|---|---|---|
+| Old file alone | 68 | fail | 66.0% | 52.9% | pass |
+| Old + add-on | 86 | pass | 48.3% (seeds 58, 46, 54, 38, 46%) | 51.2% | pass: word model 53.5%, pair bag-of-words 57.4%, most similar prompts 75% |
+| Add-on alone | 18 | fail | not run, under 20 rows | 66.7% | fail |
+
+The add-on fails on its own, and has to. Every row has "did not verify" on the chosen side, which is the point of it, so any word model on those 18 rows alone scores near 100%. The kit also fails any file under 50 rows on repetition: one rejected answer is already more than 2% of the rows. `check.py` now checks all files of one intent as one set (`INTENT.jsonl` plus `INTENT.<anything>.jsonl`), since that is how the pool holds them.
+
+Combined verdict mix, chosen: verified 38, did not verify 33, partly 15. Rejected: verified 48, did not verify 26, partly 12.
+
+One thing we cannot see: whether the node or the kit ever looks at one upload alone. The kit docs describe the gate on the training set, which would be the whole pool for the intent. If the node gated each upload separately, this file would fail it.
 
 ## What we cannot check here
 

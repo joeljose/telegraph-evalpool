@@ -8,7 +8,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 file="${1:?usage: evalpool/upload <file.jsonl> [--send]}"
 send="${2:-}"
-intent="$(basename "$file" .jsonl)"
+intent="$(basename "$file" .jsonl)"; intent="${intent%%.*}"  # INTENT.add-....jsonl uploads to INTENT
 NODE=https://devnode.telegraphprotocol.com
 CHAIN_ID=11155111
 FOUNDRY=ghcr.io/foundry-rs/foundry:latest
