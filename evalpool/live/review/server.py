@@ -1,6 +1,6 @@
-"""Hand-check app for the live pool rows.
+"""Hand-check app for every pool file (evalpool/live and evalpool/out).
 
-Serves index.html, the rows of both live JSONL files with the REVIEW.md notes,
+Serves index.html, every row of every pool file with the REVIEW.md notes,
 and saves each verdict to verdicts.json next to this file. Run with ./run.
 """
 import json
@@ -27,7 +27,7 @@ def review_notes():
 def rows():
     notes = review_notes()
     out = []
-    for path in sorted(LIVE.glob("*.jsonl")):
+    for path in sorted(LIVE.glob("*.jsonl")) + sorted((LIVE.parent / "out").glob("*.jsonl")):
         for n, line in enumerate(path.read_text().splitlines(), 1):
             r = json.loads(line)
             key = f"{path.name}:{n}"

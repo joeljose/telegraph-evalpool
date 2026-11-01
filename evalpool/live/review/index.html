@@ -43,8 +43,9 @@ kbd { font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0
       <option value="sample">Sample (20 with answer key)</option>
       <option value="todo">Not checked yet</option>
       <option value="fail">Failed</option>
-      <option value="all">All 120</option>
+      <option value="all">All rows</option>
     </select>
+    <select id="file"><option value="">All topics</option></select>
   </header>
   <div id="list"></div>
 </aside>
@@ -59,7 +60,7 @@ const CHECKS = [
 ];
 let rows = [], verdicts = {}, view = [], cur = null, state = {};
 
-const short = f => f.startsWith("CONTRACT") ? "Contract" : "Task";
+const short = f => f.replace(/_GENERAL.*$/, "").replace(/_/g, " ").toLowerCase();
 const isSample = r => (r.line - 1) % 6 === 0;
 const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 // Stable A/B order per row, so the right answer is not always on the left.
@@ -68,6 +69,8 @@ const flip = r => [...r.key].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 
 async function load() {
   const d = await (await fetch("/api/rows")).json();
   rows = d.rows; verdicts = d.verdicts;
+  document.getElementById("file").insertAdjacentHTML("beforeend",
+    [...new Set(rows.map(r => r.file))].map(f => `<option value="${f}">${short(f)}</option>`).join(""));
   try { document.getElementById("filter").value = localStorage.getItem("filter") || "sample"; } catch {}
   renderList(); open(view[0]?.key);
 }
@@ -75,10 +78,11 @@ async function load() {
 function renderList() {
   const f = document.getElementById("filter").value;
   try { localStorage.setItem("filter", f); } catch {}
-  view = rows.filter(r => f === "all" || (f === "sample" && isSample(r)) ||
+  const ff = document.getElementById("file").value;
+  view = rows.filter(r => !ff || r.file === ff).filter(r => f === "all" || (f === "sample" && isSample(r)) ||
     (f === "todo" && !verdicts[r.key]) || (f === "fail" && verdicts[r.key]?.status === "fail"));
   const done = Object.keys(verdicts).length, passed = Object.values(verdicts).filter(v => v.status === "pass").length;
-  document.getElementById("progress").textContent = `${done}/120 checked, ${passed} pass`;
+  document.getElementById("progress").textContent = `${done}/${rows.length} checked, ${passed} pass`;
   document.getElementById("list").innerHTML = view.map(r => {
     const v = verdicts[r.key]?.status;
     return `<div data-k="${r.key}" class="${r.key === cur ? "on" : ""}"><span>${short(r.file)} line ${r.line}${isSample(r) ? " *" : ""}</span>` +
@@ -150,7 +154,7 @@ function step(d) {
 }
 
 document.getElementById("list").onclick = e => { const k = e.target.closest("div[data-k]")?.dataset.k; if (k) open(k); };
-document.getElementById("filter").onchange = () => { renderList(); open(view[0]?.key); };
+document.getElementById("filter").onchange = document.getElementById("file").onchange = () => { renderList(); open(view[0]?.key); };
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "TEXTAREA") return;
   const k = e.key.toLowerCase();
