@@ -1,0 +1,4801 @@
+{
+ "kit": "tools/adapterkit (telegraph-wasm-baseline 1ed063e)",
+ "base_model": "answerdotai/ModernBERT-base",
+ "folds": 5,
+ "seed": 42,
+ "hyperparameters": {
+  "max_length": 512,
+  "batch_size": 1,
+  "grad_accum": 8,
+  "grad_checkpointing": true,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.1,
+  "epochs": 6,
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "eval_split": 0.15,
+  "seed": 42,
+  "eval_batch": 4,
+  "gate_min_acc": 0.65,
+  "gate_min_margin_over_baseline": 0.1,
+  "early_stopping": true,
+  "es_metric": "val_loss",
+  "es_patience": 2,
+  "es_min_delta": 0.001,
+  "loss_floor": 0.0001
+ },
+ "per_intent": {
+  "CONTRACT_OBLIGATION_AUDIT_GENERAL": {
+   "pairs": 60,
+   "before": {
+    "accuracy": 0.4667,
+    "wilson95": [
+     0.346,
+     0.591
+    ]
+   },
+   "after": {
+    "accuracy": 0.75,
+    "wilson95": [
+     0.628,
+     0.842
+    ]
+   }
+  },
+  "CORPORATE_REGISTRY_LOOKUP_GENERAL": {
+   "pairs": 60,
+   "before": {
+    "accuracy": 0.6,
+    "wilson95": [
+     0.474,
+     0.714
+    ]
+   },
+   "after": {
+    "accuracy": 0.65,
+    "wilson95": [
+     0.524,
+     0.758
+    ]
+   }
+  },
+  "CRYPTO_TRANSFER_VERIFY_GENERAL": {
+   "pairs": 60,
+   "before": {
+    "accuracy": 0.4667,
+    "wilson95": [
+     0.346,
+     0.591
+    ]
+   },
+   "after": {
+    "accuracy": 0.8167,
+    "wilson95": [
+     0.701,
+     0.894
+    ]
+   }
+  },
+  "DELIVERY_WINDOW_VERIFY_GENERAL": {
+   "pairs": 80,
+   "before": {
+    "accuracy": 0.525,
+    "wilson95": [
+     0.417,
+     0.631
+    ]
+   },
+   "after": {
+    "accuracy": 0.7375,
+    "wilson95": [
+     0.632,
+     0.821
+    ]
+   }
+  },
+  "LIQUIDITY_DEPTH_VERIFY_GENERAL": {
+   "pairs": 80,
+   "before": {
+    "accuracy": 0.525,
+    "wilson95": [
+     0.417,
+     0.631
+    ]
+   },
+   "after": {
+    "accuracy": 0.625,
+    "wilson95": [
+     0.515,
+     0.723
+    ]
+   }
+  },
+  "QUESTION_ANSWERING_GENERAL": {
+   "pairs": 91,
+   "before": {
+    "accuracy": 0.5495,
+    "wilson95": [
+     0.447,
+     0.648
+    ]
+   },
+   "after": {
+    "accuracy": 0.7692,
+    "wilson95": [
+     0.673,
+     0.844
+    ]
+   }
+  },
+  "TASK_EXECUTION_QUALITY_GENERAL": {
+   "pairs": 60,
+   "before": {
+    "accuracy": 0.5167,
+    "wilson95": [
+     0.393,
+     0.638
+    ]
+   },
+   "after": {
+    "accuracy": 0.7833,
+    "wilson95": [
+     0.664,
+     0.869
+    ]
+   }
+  },
+  "WEATHER_FORECAST_VERIFY_GENERAL": {
+   "pairs": 86,
+   "before": {
+    "accuracy": 0.4302,
+    "wilson95": [
+     0.331,
+     0.536
+    ]
+   },
+   "after": {
+    "accuracy": 0.7907,
+    "wilson95": [
+     0.693,
+     0.863
+    ]
+   }
+  },
+  "ALL": {
+   "pairs": 577,
+   "before": {
+    "accuracy": 0.5095,
+    "wilson95": [
+     0.469,
+     0.55
+    ]
+   },
+   "after": {
+    "accuracy": 0.74,
+    "wilson95": [
+     0.703,
+     0.774
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 1,
+   "fold": 1,
+   "before": -0.0859,
+   "after": 3.3125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 2,
+   "fold": 2,
+   "before": 0.1914,
+   "after": 7.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 3,
+   "fold": 3,
+   "before": 0.1328,
+   "after": 5.8125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 4,
+   "fold": 1,
+   "before": 0.0508,
+   "after": 2.5
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 5,
+   "fold": 4,
+   "before": -0.3633,
+   "after": -1.0625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 6,
+   "fold": 1,
+   "before": 0.0664,
+   "after": 4.875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 7,
+   "fold": 0,
+   "before": -0.1094,
+   "after": 5.25
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 8,
+   "fold": 3,
+   "before": 0.0625,
+   "after": 3.5
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 9,
+   "fold": 2,
+   "before": 0.0234,
+   "after": 11.9375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 10,
+   "fold": 0,
+   "before": -0.0938,
+   "after": 1.5
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 11,
+   "fold": 1,
+   "before": -0.0664,
+   "after": 7.875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 12,
+   "fold": 3,
+   "before": 0.0391,
+   "after": -0.125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 13,
+   "fold": 0,
+   "before": 0.0312,
+   "after": -0.25
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 14,
+   "fold": 0,
+   "before": -0.0234,
+   "after": 1.0625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 15,
+   "fold": 3,
+   "before": 0.0352,
+   "after": 6.0
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 16,
+   "fold": 4,
+   "before": 0.0684,
+   "after": 2.1875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 17,
+   "fold": 4,
+   "before": 0.0391,
+   "after": 2.1875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 18,
+   "fold": 0,
+   "before": -0.0352,
+   "after": 4.9375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 19,
+   "fold": 0,
+   "before": -0.1055,
+   "after": -0.625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 20,
+   "fold": 4,
+   "before": 0.0801,
+   "after": 4.4375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 21,
+   "fold": 0,
+   "before": -0.0156,
+   "after": 2.25
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 22,
+   "fold": 2,
+   "before": 0.0234,
+   "after": 2.5625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 23,
+   "fold": 3,
+   "before": -0.1035,
+   "after": -7.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 24,
+   "fold": 1,
+   "before": 0.0039,
+   "after": -0.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 25,
+   "fold": 0,
+   "before": 0.0039,
+   "after": 8.875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 26,
+   "fold": 3,
+   "before": -0.1309,
+   "after": 11.25
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 27,
+   "fold": 3,
+   "before": -0.0391,
+   "after": -0.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 28,
+   "fold": 4,
+   "before": -0.1016,
+   "after": -0.1875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 29,
+   "fold": 1,
+   "before": 0.0391,
+   "after": -2.125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 30,
+   "fold": 0,
+   "before": 0.0195,
+   "after": 7.875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 31,
+   "fold": 4,
+   "before": -0.0469,
+   "after": 0.75
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 32,
+   "fold": 2,
+   "before": 0.0391,
+   "after": 3.625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 33,
+   "fold": 3,
+   "before": -0.2539,
+   "after": 1.0
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 34,
+   "fold": 3,
+   "before": -0.2012,
+   "after": 2.75
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 35,
+   "fold": 2,
+   "before": 0.1484,
+   "after": 1.25
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 36,
+   "fold": 1,
+   "before": 0.1465,
+   "after": 8.3125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 37,
+   "fold": 1,
+   "before": -0.0469,
+   "after": -0.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 38,
+   "fold": 0,
+   "before": -0.0879,
+   "after": 4.875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 39,
+   "fold": 0,
+   "before": -0.0195,
+   "after": 4.75
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 40,
+   "fold": 2,
+   "before": -0.0195,
+   "after": -4.75
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 41,
+   "fold": 4,
+   "before": -0.0859,
+   "after": 3.5
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 42,
+   "fold": 4,
+   "before": -0.0664,
+   "after": 3.5
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 43,
+   "fold": 2,
+   "before": 0.1152,
+   "after": 1.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 44,
+   "fold": 4,
+   "before": -0.1387,
+   "after": 3.0625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 45,
+   "fold": 2,
+   "before": -0.0781,
+   "after": 1.5
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 46,
+   "fold": 3,
+   "before": 0.1992,
+   "after": 3.625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 47,
+   "fold": 1,
+   "before": -0.0977,
+   "after": 0.375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 48,
+   "fold": 1,
+   "before": -0.0703,
+   "after": -3.0
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 49,
+   "fold": 4,
+   "before": 0.1406,
+   "after": 3.9375
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 50,
+   "fold": 0,
+   "before": -0.2891,
+   "after": 11.875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 51,
+   "fold": 3,
+   "before": -0.2188,
+   "after": -0.75
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 52,
+   "fold": 3,
+   "before": -0.0039,
+   "after": -1.125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 53,
+   "fold": 4,
+   "before": 0.0742,
+   "after": 2.0
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 54,
+   "fold": 4,
+   "before": 0.0195,
+   "after": -0.75
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 55,
+   "fold": 2,
+   "before": 0.123,
+   "after": 4.125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 56,
+   "fold": 1,
+   "before": 0.0,
+   "after": 1.1875
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 57,
+   "fold": 1,
+   "before": 0.0967,
+   "after": 6.125
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 58,
+   "fold": 2,
+   "before": -0.041,
+   "after": 5.0625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 59,
+   "fold": 2,
+   "before": 0.0195,
+   "after": 1.625
+  },
+  {
+   "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+   "file": "CONTRACT_OBLIGATION_AUDIT_GENERAL.jsonl",
+   "line": 60,
+   "fold": 2,
+   "before": -0.0078,
+   "after": 8.0625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 1,
+   "fold": 2,
+   "before": -0.0742,
+   "after": 0.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 2,
+   "fold": 0,
+   "before": -0.1094,
+   "after": 1.125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 3,
+   "fold": 4,
+   "before": 0.1367,
+   "after": 1.125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 4,
+   "fold": 3,
+   "before": 0.1289,
+   "after": 3.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 5,
+   "fold": 0,
+   "before": -0.0469,
+   "after": 0.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 6,
+   "fold": 0,
+   "before": -0.1953,
+   "after": 0.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 7,
+   "fold": 3,
+   "before": 0.082,
+   "after": 2.5
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 8,
+   "fold": 3,
+   "before": -0.0664,
+   "after": 3.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 9,
+   "fold": 2,
+   "before": -0.1113,
+   "after": 1.625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 10,
+   "fold": 2,
+   "before": 0.0664,
+   "after": 0.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 11,
+   "fold": 3,
+   "before": 0.1445,
+   "after": 1.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 12,
+   "fold": 1,
+   "before": -0.2383,
+   "after": 1.125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 13,
+   "fold": 2,
+   "before": 0.0381,
+   "after": 1.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 14,
+   "fold": 0,
+   "before": -0.0039,
+   "after": 4.75
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 15,
+   "fold": 2,
+   "before": 0.0625,
+   "after": 1.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 16,
+   "fold": 1,
+   "before": -0.0078,
+   "after": -0.0625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 17,
+   "fold": 0,
+   "before": 0.0039,
+   "after": 0.1562
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 18,
+   "fold": 1,
+   "before": 0.0078,
+   "after": -0.75
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 19,
+   "fold": 1,
+   "before": -0.0234,
+   "after": 2.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 20,
+   "fold": 3,
+   "before": -0.1289,
+   "after": 0.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 21,
+   "fold": 1,
+   "before": -0.0591,
+   "after": -6.5
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 22,
+   "fold": 2,
+   "before": 0.3789,
+   "after": 3.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 23,
+   "fold": 1,
+   "before": -0.0469,
+   "after": 5.0312
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 24,
+   "fold": 4,
+   "before": -0.0098,
+   "after": 1.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 25,
+   "fold": 2,
+   "before": 0.2695,
+   "after": 9.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 26,
+   "fold": 2,
+   "before": -0.0496,
+   "after": 0.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 27,
+   "fold": 3,
+   "before": -0.0703,
+   "after": 11.5
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 28,
+   "fold": 0,
+   "before": -0.0195,
+   "after": 1.3125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 29,
+   "fold": 1,
+   "before": 0.0,
+   "after": 2.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 30,
+   "fold": 0,
+   "before": 0.0273,
+   "after": -3.375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 31,
+   "fold": 0,
+   "before": -0.043,
+   "after": -1.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 32,
+   "fold": 1,
+   "before": 0.0938,
+   "after": 1.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 33,
+   "fold": 1,
+   "before": 0.1055,
+   "after": 0.625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 34,
+   "fold": 0,
+   "before": -0.0859,
+   "after": 5.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 35,
+   "fold": 4,
+   "before": -0.0605,
+   "after": -4.6875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 36,
+   "fold": 4,
+   "before": 0.0703,
+   "after": 2.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 37,
+   "fold": 3,
+   "before": 0.1445,
+   "after": 6.4375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 38,
+   "fold": 4,
+   "before": -0.1934,
+   "after": -0.125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 39,
+   "fold": 2,
+   "before": 0.0547,
+   "after": 1.375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 40,
+   "fold": 2,
+   "before": 0.0762,
+   "after": 11.8125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 41,
+   "fold": 3,
+   "before": 0.0586,
+   "after": 2.375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 42,
+   "fold": 4,
+   "before": 0.0762,
+   "after": 8.625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 43,
+   "fold": 3,
+   "before": 0.2051,
+   "after": 1.0625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 44,
+   "fold": 2,
+   "before": 0.0762,
+   "after": 4.4375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 45,
+   "fold": 4,
+   "before": 0.1133,
+   "after": 10.5
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 46,
+   "fold": 1,
+   "before": -0.1016,
+   "after": 0.0625
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 47,
+   "fold": 4,
+   "before": -0.1289,
+   "after": 3.8125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 48,
+   "fold": 4,
+   "before": -0.082,
+   "after": 0.375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 49,
+   "fold": 1,
+   "before": 0.0547,
+   "after": -1.0
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 50,
+   "fold": 3,
+   "before": 0.0801,
+   "after": 7.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 51,
+   "fold": 3,
+   "before": 0.0352,
+   "after": 4.5
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 52,
+   "fold": 0,
+   "before": 0.1172,
+   "after": 3.125
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 53,
+   "fold": 3,
+   "before": 0.0508,
+   "after": 3.1875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 54,
+   "fold": 4,
+   "before": -0.0703,
+   "after": 0.75
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 55,
+   "fold": 4,
+   "before": -0.0176,
+   "after": 3.9375
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 56,
+   "fold": 0,
+   "before": -0.0234,
+   "after": 1.75
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 57,
+   "fold": 1,
+   "before": -0.0156,
+   "after": -0.25
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 58,
+   "fold": 2,
+   "before": 0.0156,
+   "after": 0.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 59,
+   "fold": 4,
+   "before": 0.0742,
+   "after": 2.875
+  },
+  {
+   "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+   "file": "TASK_EXECUTION_QUALITY_GENERAL.jsonl",
+   "line": 60,
+   "fold": 0,
+   "before": 0.0098,
+   "after": -1.625
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 1,
+   "fold": 1,
+   "before": 0.0391,
+   "after": -0.875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 2,
+   "fold": 0,
+   "before": -0.6641,
+   "after": 5.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 3,
+   "fold": 2,
+   "before": 0.1016,
+   "after": 1.75
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 4,
+   "fold": 4,
+   "before": 0.0371,
+   "after": 0.375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 5,
+   "fold": 2,
+   "before": 0.1484,
+   "after": 7.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 6,
+   "fold": 0,
+   "before": -0.0469,
+   "after": 0.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 7,
+   "fold": 4,
+   "before": 0.1094,
+   "after": 13.6875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 8,
+   "fold": 3,
+   "before": 0.0293,
+   "after": 1.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 9,
+   "fold": 3,
+   "before": -0.0156,
+   "after": 0.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 10,
+   "fold": 2,
+   "before": -0.0273,
+   "after": -0.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 11,
+   "fold": 0,
+   "before": -0.0469,
+   "after": 2.75
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 12,
+   "fold": 3,
+   "before": -0.0469,
+   "after": 0.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 13,
+   "fold": 3,
+   "before": 0.0586,
+   "after": 3.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 14,
+   "fold": 4,
+   "before": 0.0215,
+   "after": 3.6875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 15,
+   "fold": 4,
+   "before": 0.0,
+   "after": 1.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 16,
+   "fold": 4,
+   "before": 0.1367,
+   "after": 4.4375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 17,
+   "fold": 1,
+   "before": 0.1611,
+   "after": 2.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 18,
+   "fold": 1,
+   "before": -0.0508,
+   "after": -2.75
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 19,
+   "fold": 2,
+   "before": 0.1562,
+   "after": 1.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 20,
+   "fold": 0,
+   "before": 0.1016,
+   "after": -3.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 21,
+   "fold": 3,
+   "before": 0.1094,
+   "after": 5.375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 22,
+   "fold": 0,
+   "before": -0.0078,
+   "after": 1.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 23,
+   "fold": 1,
+   "before": 0.0098,
+   "after": 0.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 24,
+   "fold": 0,
+   "before": 0.125,
+   "after": -6.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 25,
+   "fold": 1,
+   "before": 0.0449,
+   "after": -1.625
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 26,
+   "fold": 1,
+   "before": -0.041,
+   "after": 0.625
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 27,
+   "fold": 1,
+   "before": -0.0586,
+   "after": -0.375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 28,
+   "fold": 3,
+   "before": 0.043,
+   "after": 0.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 29,
+   "fold": 1,
+   "before": -0.0479,
+   "after": 1.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 30,
+   "fold": 4,
+   "before": 0.0605,
+   "after": 0.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 31,
+   "fold": 2,
+   "before": 0.0703,
+   "after": 4.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 32,
+   "fold": 1,
+   "before": 0.0625,
+   "after": 2.625
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 33,
+   "fold": 2,
+   "before": 0.0938,
+   "after": 2.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 34,
+   "fold": 3,
+   "before": -0.0801,
+   "after": 0.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 35,
+   "fold": 2,
+   "before": -0.0156,
+   "after": 3.375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 36,
+   "fold": 3,
+   "before": -0.0527,
+   "after": 0.875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 37,
+   "fold": 0,
+   "before": -0.0156,
+   "after": 0.0
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 38,
+   "fold": 4,
+   "before": 0.4375,
+   "after": 5.75
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 39,
+   "fold": 3,
+   "before": 0.1406,
+   "after": 1.375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 40,
+   "fold": 2,
+   "before": 0.0,
+   "after": -0.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 41,
+   "fold": 1,
+   "before": 0.0547,
+   "after": 8.0625
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 42,
+   "fold": 2,
+   "before": 0.0859,
+   "after": 2.875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 43,
+   "fold": 0,
+   "before": 0.125,
+   "after": -0.375
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 44,
+   "fold": 0,
+   "before": -0.0234,
+   "after": -0.75
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 45,
+   "fold": 3,
+   "before": -0.1387,
+   "after": 0.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 46,
+   "fold": 3,
+   "before": 0.0625,
+   "after": 2.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 47,
+   "fold": 1,
+   "before": 0.0586,
+   "after": -0.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 48,
+   "fold": 4,
+   "before": -0.0352,
+   "after": -0.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 49,
+   "fold": 4,
+   "before": -0.0527,
+   "after": 0.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 50,
+   "fold": 2,
+   "before": 0.0742,
+   "after": 2.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 51,
+   "fold": 4,
+   "before": 0.1172,
+   "after": 0.875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 52,
+   "fold": 0,
+   "before": 0.1016,
+   "after": 0.25
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 53,
+   "fold": 4,
+   "before": -0.0703,
+   "after": -0.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 54,
+   "fold": 4,
+   "before": 0.2891,
+   "after": -0.875
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 55,
+   "fold": 2,
+   "before": 0.0508,
+   "after": -0.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 56,
+   "fold": 3,
+   "before": 0.0469,
+   "after": 2.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 57,
+   "fold": 2,
+   "before": -0.0625,
+   "after": -0.125
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 58,
+   "fold": 1,
+   "before": -0.0137,
+   "after": -1.75
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 59,
+   "fold": 0,
+   "before": 0.0391,
+   "after": 2.5
+  },
+  {
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "file": "CORPORATE_REGISTRY_LOOKUP_GENERAL.jsonl",
+   "line": 60,
+   "fold": 0,
+   "before": 0.4062,
+   "after": 0.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 1,
+   "fold": 4,
+   "before": 0.0781,
+   "after": 0.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 2,
+   "fold": 3,
+   "before": -0.0781,
+   "after": 0.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 3,
+   "fold": 1,
+   "before": 0.0977,
+   "after": 10.0
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 4,
+   "fold": 1,
+   "before": -0.0273,
+   "after": 1.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 5,
+   "fold": 4,
+   "before": -0.0352,
+   "after": 0.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 6,
+   "fold": 3,
+   "before": -0.1133,
+   "after": 3.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 7,
+   "fold": 1,
+   "before": 0.0078,
+   "after": -2.0
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 8,
+   "fold": 2,
+   "before": -0.375,
+   "after": 4.0
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 9,
+   "fold": 2,
+   "before": 0.1055,
+   "after": 9.4375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 10,
+   "fold": 2,
+   "before": 0.0742,
+   "after": -0.25
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 11,
+   "fold": 3,
+   "before": 0.0039,
+   "after": 13.6875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 12,
+   "fold": 3,
+   "before": -0.0664,
+   "after": 6.25
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 13,
+   "fold": 3,
+   "before": 0.0195,
+   "after": -0.125
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 14,
+   "fold": 4,
+   "before": -0.0234,
+   "after": 0.875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 15,
+   "fold": 2,
+   "before": 0.1562,
+   "after": -0.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 16,
+   "fold": 2,
+   "before": -0.125,
+   "after": 2.25
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 17,
+   "fold": 2,
+   "before": -0.0508,
+   "after": 15.6875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 18,
+   "fold": 2,
+   "before": -0.0352,
+   "after": 2.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 19,
+   "fold": 3,
+   "before": -0.0938,
+   "after": 0.125
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 20,
+   "fold": 3,
+   "before": -0.0078,
+   "after": 5.0
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 21,
+   "fold": 4,
+   "before": 0.1484,
+   "after": 0.25
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 22,
+   "fold": 0,
+   "before": -0.2031,
+   "after": 3.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 23,
+   "fold": 1,
+   "before": 0.1543,
+   "after": 6.5625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 24,
+   "fold": 1,
+   "before": -0.0977,
+   "after": 3.875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 25,
+   "fold": 4,
+   "before": -0.0859,
+   "after": 0.875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 26,
+   "fold": 1,
+   "before": 0.0508,
+   "after": 6.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 27,
+   "fold": 0,
+   "before": 0.2891,
+   "after": -3.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 28,
+   "fold": 0,
+   "before": 0.3125,
+   "after": 3.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 29,
+   "fold": 2,
+   "before": -0.0156,
+   "after": 1.5
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 30,
+   "fold": 1,
+   "before": 0.1445,
+   "after": 2.0
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 31,
+   "fold": 0,
+   "before": -0.0078,
+   "after": 11.9375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 32,
+   "fold": 4,
+   "before": -0.0625,
+   "after": 3.875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 33,
+   "fold": 4,
+   "before": -0.0391,
+   "after": 0.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 34,
+   "fold": 1,
+   "before": 0.0078,
+   "after": 6.0625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 35,
+   "fold": 3,
+   "before": -0.0508,
+   "after": 4.25
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 36,
+   "fold": 4,
+   "before": 0.1523,
+   "after": 0.125
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 37,
+   "fold": 4,
+   "before": -0.0703,
+   "after": 0.5
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 38,
+   "fold": 1,
+   "before": 0.1094,
+   "after": 10.875
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 39,
+   "fold": 0,
+   "before": 0.1094,
+   "after": 10.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 40,
+   "fold": 0,
+   "before": 0.0078,
+   "after": 4.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 41,
+   "fold": 0,
+   "before": -0.2188,
+   "after": -0.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 42,
+   "fold": 3,
+   "before": 0.0781,
+   "after": 1.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 43,
+   "fold": 1,
+   "before": 0.0234,
+   "after": 3.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 44,
+   "fold": 3,
+   "before": -0.1523,
+   "after": -3.625
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 45,
+   "fold": 0,
+   "before": -0.3203,
+   "after": 6.25
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 46,
+   "fold": 0,
+   "before": 0.0312,
+   "after": 2.125
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 47,
+   "fold": 1,
+   "before": -0.0234,
+   "after": 4.8125
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 48,
+   "fold": 1,
+   "before": 0.0234,
+   "after": 1.5
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 49,
+   "fold": 2,
+   "before": -0.1055,
+   "after": 0.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 50,
+   "fold": 2,
+   "before": -0.0352,
+   "after": -0.125
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 51,
+   "fold": 4,
+   "before": 0.0273,
+   "after": 1.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 52,
+   "fold": 4,
+   "before": -0.2637,
+   "after": 0.0
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 53,
+   "fold": 0,
+   "before": -0.2266,
+   "after": 2.5
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 54,
+   "fold": 0,
+   "before": -0.1719,
+   "after": 3.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 55,
+   "fold": 4,
+   "before": -0.0059,
+   "after": -1.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 56,
+   "fold": 2,
+   "before": 0.084,
+   "after": 0.5
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 57,
+   "fold": 2,
+   "before": -0.0938,
+   "after": 2.75
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 58,
+   "fold": 3,
+   "before": 0.0703,
+   "after": -0.375
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 59,
+   "fold": 3,
+   "before": 0.1406,
+   "after": 4.5
+  },
+  {
+   "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+   "file": "CRYPTO_TRANSFER_VERIFY_GENERAL.jsonl",
+   "line": 60,
+   "fold": 0,
+   "before": 0.1016,
+   "after": 1.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 1,
+   "fold": 3,
+   "before": -0.0107,
+   "after": 6.2812
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 2,
+   "fold": 4,
+   "before": -0.0098,
+   "after": -5.875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 3,
+   "fold": 4,
+   "before": 0.0469,
+   "after": 0.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 4,
+   "fold": 0,
+   "before": 0.125,
+   "after": -3.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 5,
+   "fold": 3,
+   "before": -0.0811,
+   "after": 0.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 6,
+   "fold": 2,
+   "before": -0.0684,
+   "after": -0.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 7,
+   "fold": 1,
+   "before": 0.0273,
+   "after": 7.25
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 8,
+   "fold": 4,
+   "before": -0.0059,
+   "after": 0.625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 9,
+   "fold": 4,
+   "before": 0.0723,
+   "after": 0.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 10,
+   "fold": 2,
+   "before": -0.2207,
+   "after": 0.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 11,
+   "fold": 2,
+   "before": 0.0361,
+   "after": -7.875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 12,
+   "fold": 2,
+   "before": -0.1201,
+   "after": 4.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 13,
+   "fold": 4,
+   "before": 0.0684,
+   "after": 3.0625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 14,
+   "fold": 4,
+   "before": -0.0537,
+   "after": 0.5625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 15,
+   "fold": 3,
+   "before": 0.0737,
+   "after": 1.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 16,
+   "fold": 4,
+   "before": 0.042,
+   "after": 3.1875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 17,
+   "fold": 2,
+   "before": -0.0771,
+   "after": 2.5938
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 18,
+   "fold": 1,
+   "before": 0.1221,
+   "after": 8.0
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 19,
+   "fold": 0,
+   "before": 0.0703,
+   "after": 0.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 20,
+   "fold": 3,
+   "before": 0.0078,
+   "after": 1.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 21,
+   "fold": 3,
+   "before": 0.0234,
+   "after": 6.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 22,
+   "fold": 2,
+   "before": 0.1387,
+   "after": 0.875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 23,
+   "fold": 0,
+   "before": -0.1016,
+   "after": -0.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 24,
+   "fold": 1,
+   "before": 0.0781,
+   "after": 4.5312
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 25,
+   "fold": 0,
+   "before": -0.1055,
+   "after": 3.9375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 26,
+   "fold": 4,
+   "before": -0.0391,
+   "after": 0.0625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 27,
+   "fold": 2,
+   "before": -0.041,
+   "after": -0.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 28,
+   "fold": 4,
+   "before": 0.0444,
+   "after": 0.0312
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 29,
+   "fold": 0,
+   "before": 0.0586,
+   "after": 4.1875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 30,
+   "fold": 0,
+   "before": 0.1094,
+   "after": 6.0
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 31,
+   "fold": 3,
+   "before": 0.0811,
+   "after": 0.6562
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 32,
+   "fold": 3,
+   "before": -0.0052,
+   "after": -5.3125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 33,
+   "fold": 0,
+   "before": -0.1133,
+   "after": -0.1875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 34,
+   "fold": 1,
+   "before": -0.1006,
+   "after": -0.875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 35,
+   "fold": 1,
+   "before": -0.0469,
+   "after": 3.7188
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 36,
+   "fold": 1,
+   "before": -0.0742,
+   "after": 2.875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 37,
+   "fold": 1,
+   "before": -0.2207,
+   "after": 2.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 38,
+   "fold": 2,
+   "before": -0.0029,
+   "after": 3.25
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 39,
+   "fold": 2,
+   "before": 0.0791,
+   "after": -2.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 40,
+   "fold": 1,
+   "before": -0.0273,
+   "after": 11.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 41,
+   "fold": 1,
+   "before": -0.1133,
+   "after": 0.625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 42,
+   "fold": 3,
+   "before": -0.1113,
+   "after": -0.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 43,
+   "fold": 0,
+   "before": -0.0234,
+   "after": 1.5625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 44,
+   "fold": 4,
+   "before": 0.0371,
+   "after": -1.4062
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 45,
+   "fold": 4,
+   "before": -0.0967,
+   "after": 2.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 46,
+   "fold": 1,
+   "before": 0.167,
+   "after": 19.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 47,
+   "fold": 1,
+   "before": 0.168,
+   "after": 15.9375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 48,
+   "fold": 0,
+   "before": -0.1445,
+   "after": 12.3125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 49,
+   "fold": 2,
+   "before": 0.002,
+   "after": 0.0
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 50,
+   "fold": 4,
+   "before": 0.125,
+   "after": 2.6562
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 51,
+   "fold": 0,
+   "before": -0.1328,
+   "after": 4.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 52,
+   "fold": 1,
+   "before": -0.0674,
+   "after": 4.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 53,
+   "fold": 1,
+   "before": 0.0293,
+   "after": 2.25
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 54,
+   "fold": 3,
+   "before": 0.0391,
+   "after": 0.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 55,
+   "fold": 0,
+   "before": 0.1094,
+   "after": 2.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 56,
+   "fold": 2,
+   "before": -0.0322,
+   "after": 8.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 57,
+   "fold": 0,
+   "before": 0.0938,
+   "after": 3.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 58,
+   "fold": 4,
+   "before": 0.0908,
+   "after": 1.3125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 59,
+   "fold": 2,
+   "before": 0.0156,
+   "after": 2.9688
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 60,
+   "fold": 3,
+   "before": -0.0508,
+   "after": 2.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 61,
+   "fold": 4,
+   "before": 0.031,
+   "after": -0.6875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 62,
+   "fold": 3,
+   "before": -0.0166,
+   "after": -3.625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 63,
+   "fold": 4,
+   "before": 0.0129,
+   "after": 3.5
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 64,
+   "fold": 0,
+   "before": 0.1328,
+   "after": 7.9375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 65,
+   "fold": 0,
+   "before": -0.0078,
+   "after": -1.1875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 66,
+   "fold": 2,
+   "before": 0.1387,
+   "after": 12.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 67,
+   "fold": 2,
+   "before": -0.0664,
+   "after": -1.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 68,
+   "fold": 2,
+   "before": 0.1582,
+   "after": 10.625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 69,
+   "fold": 3,
+   "before": 0.1289,
+   "after": 5.625
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 70,
+   "fold": 3,
+   "before": 0.2363,
+   "after": 1.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 71,
+   "fold": 1,
+   "before": 0.0098,
+   "after": 3.0
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 72,
+   "fold": 4,
+   "before": 0.0996,
+   "after": 2.375
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 73,
+   "fold": 0,
+   "before": 0.1641,
+   "after": 5.75
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 74,
+   "fold": 1,
+   "before": 0.0088,
+   "after": -2.875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 75,
+   "fold": 2,
+   "before": 0.0059,
+   "after": 14.0
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 76,
+   "fold": 3,
+   "before": -0.0176,
+   "after": -3.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 77,
+   "fold": 0,
+   "before": -0.0391,
+   "after": 1.1875
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 78,
+   "fold": 1,
+   "before": -0.1152,
+   "after": -3.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 79,
+   "fold": 3,
+   "before": -0.007,
+   "after": -3.125
+  },
+  {
+   "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+   "file": "DELIVERY_WINDOW_VERIFY_GENERAL.jsonl",
+   "line": 80,
+   "fold": 3,
+   "before": -0.1035,
+   "after": 0.375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 1,
+   "fold": 1,
+   "before": -0.0273,
+   "after": 0.125
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 2,
+   "fold": 3,
+   "before": -0.0156,
+   "after": 0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 3,
+   "fold": 0,
+   "before": 0.0,
+   "after": 1.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 4,
+   "fold": 3,
+   "before": 0.0703,
+   "after": 4.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 5,
+   "fold": 2,
+   "before": -0.0352,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 6,
+   "fold": 1,
+   "before": 0.0977,
+   "after": 3.0625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 7,
+   "fold": 2,
+   "before": 0.0586,
+   "after": 3.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 8,
+   "fold": 1,
+   "before": -0.0312,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 9,
+   "fold": 2,
+   "before": -0.0312,
+   "after": -0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 10,
+   "fold": 0,
+   "before": 0.0156,
+   "after": -0.125
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 11,
+   "fold": 4,
+   "before": -0.0273,
+   "after": 0.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 12,
+   "fold": 2,
+   "before": -0.0117,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 13,
+   "fold": 1,
+   "before": -0.0078,
+   "after": 0.4688
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 14,
+   "fold": 0,
+   "before": 0.0,
+   "after": 0.5625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 15,
+   "fold": 4,
+   "before": -0.0547,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 16,
+   "fold": 3,
+   "before": -0.0312,
+   "after": -2.0625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 17,
+   "fold": 1,
+   "before": -0.0156,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 18,
+   "fold": 2,
+   "before": 0.0391,
+   "after": -0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 19,
+   "fold": 1,
+   "before": 0.0195,
+   "after": 0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 20,
+   "fold": 0,
+   "before": 0.0547,
+   "after": -1.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 21,
+   "fold": 2,
+   "before": 0.0234,
+   "after": 0.125
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 22,
+   "fold": 0,
+   "before": -0.0703,
+   "after": -0.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 23,
+   "fold": 0,
+   "before": -0.0469,
+   "after": 1.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 24,
+   "fold": 3,
+   "before": 0.0664,
+   "after": 0.1875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 25,
+   "fold": 3,
+   "before": 0.0312,
+   "after": -1.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 26,
+   "fold": 4,
+   "before": 0.043,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 27,
+   "fold": 3,
+   "before": 0.0,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 28,
+   "fold": 0,
+   "before": 0.0234,
+   "after": -0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 29,
+   "fold": 1,
+   "before": 0.0234,
+   "after": 4.9375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 30,
+   "fold": 4,
+   "before": 0.041,
+   "after": -0.9375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 31,
+   "fold": 0,
+   "before": 0.0625,
+   "after": 3.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 32,
+   "fold": 2,
+   "before": 0.0,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 33,
+   "fold": 3,
+   "before": 0.082,
+   "after": 4.75
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 34,
+   "fold": 2,
+   "before": 0.0078,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 35,
+   "fold": 0,
+   "before": 0.0156,
+   "after": 0.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 36,
+   "fold": 1,
+   "before": 0.0234,
+   "after": 2.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 37,
+   "fold": 3,
+   "before": -0.0977,
+   "after": 1.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 38,
+   "fold": 2,
+   "before": -0.0469,
+   "after": -0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 39,
+   "fold": 4,
+   "before": -0.0703,
+   "after": -1.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 40,
+   "fold": 4,
+   "before": 0.0039,
+   "after": -0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 41,
+   "fold": 3,
+   "before": -0.0195,
+   "after": 0.75
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 42,
+   "fold": 1,
+   "before": 0.0078,
+   "after": 2.3125
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 43,
+   "fold": 4,
+   "before": -0.0078,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 44,
+   "fold": 1,
+   "before": -0.0234,
+   "after": 2.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 45,
+   "fold": 4,
+   "before": -0.0156,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 46,
+   "fold": 3,
+   "before": 0.0312,
+   "after": -0.1875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 47,
+   "fold": 1,
+   "before": 0.0508,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 48,
+   "fold": 1,
+   "before": 0.0195,
+   "after": -2.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 49,
+   "fold": 3,
+   "before": -0.0312,
+   "after": 0.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 50,
+   "fold": 0,
+   "before": -0.0156,
+   "after": 3.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 51,
+   "fold": 4,
+   "before": 0.0,
+   "after": 0.0625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 52,
+   "fold": 4,
+   "before": -0.0137,
+   "after": 1.125
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 53,
+   "fold": 3,
+   "before": 0.0625,
+   "after": 0.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 54,
+   "fold": 4,
+   "before": 0.0781,
+   "after": 0.375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 55,
+   "fold": 4,
+   "before": -0.0039,
+   "after": -0.0625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 56,
+   "fold": 2,
+   "before": 0.0234,
+   "after": 0.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 57,
+   "fold": 3,
+   "before": 0.0156,
+   "after": 1.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 58,
+   "fold": 3,
+   "before": -0.0625,
+   "after": 3.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 59,
+   "fold": 4,
+   "before": 0.0078,
+   "after": 0.625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 60,
+   "fold": 2,
+   "before": 0.0078,
+   "after": -0.3125
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 61,
+   "fold": 4,
+   "before": 0.0107,
+   "after": 0.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 62,
+   "fold": 0,
+   "before": -0.0156,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 63,
+   "fold": 2,
+   "before": 0.0469,
+   "after": 2.75
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 64,
+   "fold": 2,
+   "before": 0.0547,
+   "after": 0.0625
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 65,
+   "fold": 4,
+   "before": 0.0039,
+   "after": -0.5
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 66,
+   "fold": 0,
+   "before": 0.0391,
+   "after": -3.75
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 67,
+   "fold": 0,
+   "before": 0.0781,
+   "after": 2.4375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 68,
+   "fold": 3,
+   "before": 0.0781,
+   "after": 1.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 69,
+   "fold": 1,
+   "before": 0.0859,
+   "after": -0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 70,
+   "fold": 4,
+   "before": 0.0703,
+   "after": 0.375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 71,
+   "fold": 1,
+   "before": -0.0059,
+   "after": 2.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 72,
+   "fold": 3,
+   "before": 0.0156,
+   "after": -0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 73,
+   "fold": 1,
+   "before": 0.0234,
+   "after": 0.1875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 74,
+   "fold": 2,
+   "before": -0.0039,
+   "after": 0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 75,
+   "fold": 0,
+   "before": -0.0156,
+   "after": 0.0
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 76,
+   "fold": 0,
+   "before": 0.0234,
+   "after": -0.875
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 77,
+   "fold": 2,
+   "before": -0.0898,
+   "after": -0.375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 78,
+   "fold": 2,
+   "before": 0.0,
+   "after": 0.25
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 79,
+   "fold": 0,
+   "before": -0.0312,
+   "after": 0.375
+  },
+  {
+   "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+   "file": "LIQUIDITY_DEPTH_VERIFY_GENERAL.jsonl",
+   "line": 80,
+   "fold": 1,
+   "before": -0.0391,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 1,
+   "fold": 3,
+   "before": -0.0059,
+   "after": 2.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 2,
+   "fold": 4,
+   "before": 0.0469,
+   "after": 4.5
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 3,
+   "fold": 2,
+   "before": 0.0229,
+   "after": 6.4375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 4,
+   "fold": 1,
+   "before": -0.0039,
+   "after": -0.875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 5,
+   "fold": 4,
+   "before": -0.0137,
+   "after": 0.3125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 6,
+   "fold": 4,
+   "before": 0.0254,
+   "after": 1.875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 7,
+   "fold": 4,
+   "before": 0.0361,
+   "after": 3.875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 8,
+   "fold": 3,
+   "before": 0.0,
+   "after": 0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 9,
+   "fold": 1,
+   "before": 0.0055,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 10,
+   "fold": 2,
+   "before": -0.0156,
+   "after": 0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 11,
+   "fold": 3,
+   "before": 0.0039,
+   "after": 0.4375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 12,
+   "fold": 3,
+   "before": -0.0195,
+   "after": 7.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 13,
+   "fold": 3,
+   "before": 0.0186,
+   "after": 1.1875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 14,
+   "fold": 0,
+   "before": -0.0117,
+   "after": 0.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 15,
+   "fold": 3,
+   "before": 0.0566,
+   "after": 3.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 16,
+   "fold": 3,
+   "before": 0.0039,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 17,
+   "fold": 1,
+   "before": 0.0088,
+   "after": 6.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 18,
+   "fold": 0,
+   "before": -0.1426,
+   "after": 5.9375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 19,
+   "fold": 2,
+   "before": 0.1836,
+   "after": 4.3125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 20,
+   "fold": 1,
+   "before": 0.002,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 21,
+   "fold": 4,
+   "before": -0.0137,
+   "after": 0.75
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 22,
+   "fold": 3,
+   "before": 0.0371,
+   "after": 4.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 23,
+   "fold": 1,
+   "before": -0.0771,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 24,
+   "fold": 2,
+   "before": 0.0781,
+   "after": 4.4688
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 25,
+   "fold": 2,
+   "before": 0.1367,
+   "after": 1.5
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 26,
+   "fold": 2,
+   "before": 0.0059,
+   "after": 1.75
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 27,
+   "fold": 2,
+   "before": -0.0586,
+   "after": 2.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 28,
+   "fold": 0,
+   "before": -0.1484,
+   "after": 12.1875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 29,
+   "fold": 2,
+   "before": 0.1074,
+   "after": -0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 30,
+   "fold": 4,
+   "before": 0.1172,
+   "after": 4.0625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 31,
+   "fold": 4,
+   "before": 0.0508,
+   "after": -0.4062
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 32,
+   "fold": 0,
+   "before": -0.1191,
+   "after": 4.4375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 33,
+   "fold": 0,
+   "before": -0.1016,
+   "after": 2.5625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 34,
+   "fold": 0,
+   "before": -0.0156,
+   "after": -0.6875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 35,
+   "fold": 2,
+   "before": 0.0039,
+   "after": 0.0625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 36,
+   "fold": 0,
+   "before": 0.0625,
+   "after": 0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 37,
+   "fold": 4,
+   "before": -0.0273,
+   "after": 0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 38,
+   "fold": 1,
+   "before": -0.0215,
+   "after": -1.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 39,
+   "fold": 0,
+   "before": -0.0312,
+   "after": -0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 40,
+   "fold": 3,
+   "before": 0.0039,
+   "after": 0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 41,
+   "fold": 3,
+   "before": 0.0078,
+   "after": 0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 42,
+   "fold": 2,
+   "before": 0.002,
+   "after": -0.5
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 43,
+   "fold": 2,
+   "before": -0.0332,
+   "after": -3.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 44,
+   "fold": 4,
+   "before": 0.0137,
+   "after": 0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 45,
+   "fold": 1,
+   "before": 0.0352,
+   "after": 0.0625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 46,
+   "fold": 3,
+   "before": -0.0078,
+   "after": -1.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 47,
+   "fold": 4,
+   "before": 0.0273,
+   "after": 0.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 48,
+   "fold": 3,
+   "before": 0.0269,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 49,
+   "fold": 1,
+   "before": 0.0273,
+   "after": -0.5
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 50,
+   "fold": 4,
+   "before": -0.0039,
+   "after": 0.5
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 51,
+   "fold": 4,
+   "before": 0.123,
+   "after": 1.2812
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 52,
+   "fold": 3,
+   "before": -0.0098,
+   "after": 0.1875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 53,
+   "fold": 4,
+   "before": 0.0273,
+   "after": 0.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 54,
+   "fold": 4,
+   "before": -0.0195,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 55,
+   "fold": 1,
+   "before": -0.0898,
+   "after": 1.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 56,
+   "fold": 1,
+   "before": 0.0771,
+   "after": 0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 57,
+   "fold": 3,
+   "before": 0.1055,
+   "after": 2.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 58,
+   "fold": 1,
+   "before": -0.0234,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 59,
+   "fold": 2,
+   "before": -0.0273,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 60,
+   "fold": 0,
+   "before": 0.0117,
+   "after": 1.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 61,
+   "fold": 1,
+   "before": 0.0332,
+   "after": 0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 62,
+   "fold": 1,
+   "before": -0.0195,
+   "after": -0.3125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 63,
+   "fold": 0,
+   "before": 0.043,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 64,
+   "fold": 1,
+   "before": 0.0469,
+   "after": 1.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 65,
+   "fold": 2,
+   "before": 0.0078,
+   "after": 0.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 66,
+   "fold": 0,
+   "before": -0.0469,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 67,
+   "fold": 3,
+   "before": 0.0,
+   "after": 1.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 68,
+   "fold": 4,
+   "before": 0.0117,
+   "after": -0.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 69,
+   "fold": 1,
+   "before": -0.0039,
+   "after": -1.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 70,
+   "fold": 0,
+   "before": 0.043,
+   "after": 0.5625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 71,
+   "fold": 2,
+   "before": -0.0312,
+   "after": 0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 72,
+   "fold": 0,
+   "before": 0.1914,
+   "after": -1.75
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 73,
+   "fold": 0,
+   "before": 0.0977,
+   "after": 1.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 74,
+   "fold": 0,
+   "before": -0.0176,
+   "after": -1.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 75,
+   "fold": 0,
+   "before": -0.0312,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 76,
+   "fold": 4,
+   "before": 0.0293,
+   "after": 2.1875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 77,
+   "fold": 4,
+   "before": 0.0903,
+   "after": 2.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 78,
+   "fold": 3,
+   "before": -0.0625,
+   "after": -0.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 79,
+   "fold": 0,
+   "before": -0.0605,
+   "after": 3.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 80,
+   "fold": 1,
+   "before": -0.0356,
+   "after": 1.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 81,
+   "fold": 2,
+   "before": -0.0444,
+   "after": -1.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 82,
+   "fold": 2,
+   "before": 0.1523,
+   "after": 9.0
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 83,
+   "fold": 2,
+   "before": 0.0664,
+   "after": -0.5
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 84,
+   "fold": 0,
+   "before": 0.0391,
+   "after": 0.125
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 85,
+   "fold": 4,
+   "before": -0.0488,
+   "after": -0.875
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 86,
+   "fold": 3,
+   "before": -0.084,
+   "after": 0.625
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 87,
+   "fold": 1,
+   "before": 0.0156,
+   "after": 4.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 88,
+   "fold": 0,
+   "before": -0.0469,
+   "after": 2.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 89,
+   "fold": 2,
+   "before": 0.0,
+   "after": 0.375
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 90,
+   "fold": 1,
+   "before": 0.0391,
+   "after": 1.25
+  },
+  {
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "file": "QUESTION_ANSWERING_GENERAL.jsonl",
+   "line": 91,
+   "fold": 3,
+   "before": 0.0332,
+   "after": 0.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 1,
+   "fold": 4,
+   "before": 0.0117,
+   "after": 2.0625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 2,
+   "fold": 4,
+   "before": -0.043,
+   "after": 0.8125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 3,
+   "fold": 2,
+   "before": -0.0312,
+   "after": -0.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 4,
+   "fold": 1,
+   "before": 0.0117,
+   "after": 1.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 5,
+   "fold": 0,
+   "before": -0.0186,
+   "after": 0.0
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 6,
+   "fold": 1,
+   "before": 0.0078,
+   "after": 9.9375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 7,
+   "fold": 1,
+   "before": 0.0117,
+   "after": 4.2812
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 8,
+   "fold": 3,
+   "before": -0.0117,
+   "after": 2.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 9,
+   "fold": 4,
+   "before": 0.0312,
+   "after": 4.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 10,
+   "fold": 1,
+   "before": -0.0293,
+   "after": 5.4688
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 11,
+   "fold": 1,
+   "before": -0.0625,
+   "after": -3.625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 12,
+   "fold": 1,
+   "before": 0.0664,
+   "after": 2.875
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 13,
+   "fold": 0,
+   "before": -0.043,
+   "after": 6.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 14,
+   "fold": 4,
+   "before": 0.0078,
+   "after": -0.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 15,
+   "fold": 1,
+   "before": -0.0049,
+   "after": 8.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 16,
+   "fold": 4,
+   "before": -0.0137,
+   "after": 0.5625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 17,
+   "fold": 0,
+   "before": 0.4766,
+   "after": -1.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.add-2026-11.jsonl",
+   "line": 18,
+   "fold": 0,
+   "before": -0.0234,
+   "after": 8.875
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 1,
+   "fold": 3,
+   "before": 0.0254,
+   "after": 1.875
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 2,
+   "fold": 1,
+   "before": -0.0293,
+   "after": 6.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 3,
+   "fold": 1,
+   "before": 0.0332,
+   "after": 6.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 4,
+   "fold": 2,
+   "before": 0.0098,
+   "after": -0.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 5,
+   "fold": 3,
+   "before": -0.0332,
+   "after": -0.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 6,
+   "fold": 1,
+   "before": 0.0117,
+   "after": 2.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 7,
+   "fold": 3,
+   "before": -0.0488,
+   "after": 4.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 8,
+   "fold": 2,
+   "before": 0.0586,
+   "after": 1.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 9,
+   "fold": 2,
+   "before": 0.0234,
+   "after": 2.0
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 10,
+   "fold": 1,
+   "before": -0.0117,
+   "after": 5.4375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 11,
+   "fold": 0,
+   "before": -0.0713,
+   "after": 11.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 12,
+   "fold": 4,
+   "before": -0.0254,
+   "after": 2.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 13,
+   "fold": 4,
+   "before": 0.0117,
+   "after": -0.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 14,
+   "fold": 1,
+   "before": -0.0078,
+   "after": 2.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 15,
+   "fold": 2,
+   "before": 0.0273,
+   "after": 7.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 16,
+   "fold": 4,
+   "before": 0.002,
+   "after": 0.5625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 17,
+   "fold": 3,
+   "before": 0.0215,
+   "after": 0.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 18,
+   "fold": 2,
+   "before": 0.0488,
+   "after": 1.0625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 19,
+   "fold": 4,
+   "before": -0.0527,
+   "after": 2.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 20,
+   "fold": 0,
+   "before": -0.0332,
+   "after": 5.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 21,
+   "fold": 4,
+   "before": 0.0371,
+   "after": 0.0625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 22,
+   "fold": 2,
+   "before": 0.0234,
+   "after": 3.3125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 23,
+   "fold": 0,
+   "before": -0.001,
+   "after": 1.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 24,
+   "fold": 3,
+   "before": 0.0195,
+   "after": 3.625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 25,
+   "fold": 3,
+   "before": -0.0059,
+   "after": -1.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 26,
+   "fold": 3,
+   "before": -0.0195,
+   "after": 5.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 27,
+   "fold": 1,
+   "before": 0.0117,
+   "after": 4.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 28,
+   "fold": 2,
+   "before": 0.0,
+   "after": 2.5625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 29,
+   "fold": 1,
+   "before": 0.0,
+   "after": -0.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 30,
+   "fold": 1,
+   "before": -0.0078,
+   "after": -1.7188
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 31,
+   "fold": 3,
+   "before": -0.0078,
+   "after": 2.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 32,
+   "fold": 0,
+   "before": 0.0,
+   "after": 1.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 33,
+   "fold": 2,
+   "before": -0.0469,
+   "after": 0.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 34,
+   "fold": 2,
+   "before": -0.0859,
+   "after": -0.1875
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 35,
+   "fold": 4,
+   "before": 0.0508,
+   "after": 2.4375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 36,
+   "fold": 3,
+   "before": -0.0195,
+   "after": 5.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 37,
+   "fold": 4,
+   "before": -0.0156,
+   "after": 0.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 38,
+   "fold": 2,
+   "before": -0.127,
+   "after": 1.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 39,
+   "fold": 4,
+   "before": 0.0195,
+   "after": 0.4375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 40,
+   "fold": 2,
+   "before": -0.0039,
+   "after": 3.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 41,
+   "fold": 2,
+   "before": -0.0352,
+   "after": -2.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 42,
+   "fold": 3,
+   "before": 0.0391,
+   "after": 4.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 43,
+   "fold": 3,
+   "before": -0.0078,
+   "after": 3.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 44,
+   "fold": 1,
+   "before": 0.1289,
+   "after": -0.625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 45,
+   "fold": 0,
+   "before": 0.0312,
+   "after": 1.625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 46,
+   "fold": 0,
+   "before": -0.0332,
+   "after": 0.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 47,
+   "fold": 1,
+   "before": -0.0156,
+   "after": 18.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 48,
+   "fold": 2,
+   "before": -0.0352,
+   "after": -0.9062
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 49,
+   "fold": 3,
+   "before": -0.0156,
+   "after": -0.625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 50,
+   "fold": 0,
+   "before": -0.0176,
+   "after": 4.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 51,
+   "fold": 2,
+   "before": 0.0156,
+   "after": 4.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 52,
+   "fold": 0,
+   "before": 0.0312,
+   "after": 1.75
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 53,
+   "fold": 0,
+   "before": 0.0078,
+   "after": -0.25
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 54,
+   "fold": 3,
+   "before": 0.0195,
+   "after": 8.5
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 55,
+   "fold": 0,
+   "before": -0.0371,
+   "after": -0.6875
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 56,
+   "fold": 4,
+   "before": 0.0176,
+   "after": 1.3125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 57,
+   "fold": 2,
+   "before": -0.0137,
+   "after": 4.9375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 58,
+   "fold": 0,
+   "before": -0.0029,
+   "after": 4.4375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 59,
+   "fold": 3,
+   "before": -0.1172,
+   "after": 7.625
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 60,
+   "fold": 3,
+   "before": 0.0449,
+   "after": 2.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 61,
+   "fold": 3,
+   "before": -0.1914,
+   "after": 11.0
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 62,
+   "fold": 0,
+   "before": -0.7422,
+   "after": 20.375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 63,
+   "fold": 0,
+   "before": -0.0635,
+   "after": 4.9375
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 64,
+   "fold": 4,
+   "before": 0.1445,
+   "after": 1.5312
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 65,
+   "fold": 4,
+   "before": -0.123,
+   "after": 3.8125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 66,
+   "fold": 0,
+   "before": -0.1992,
+   "after": 14.125
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 67,
+   "fold": 2,
+   "before": 0.334,
+   "after": 2.0
+  },
+  {
+   "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+   "file": "WEATHER_FORECAST_VERIFY_GENERAL.jsonl",
+   "line": 68,
+   "fold": 4,
+   "before": 0.1885,
+   "after": 9.4375
+  }
+ ]
+}

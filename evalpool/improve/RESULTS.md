@@ -41,3 +41,23 @@ Paired view: training turned 167 wrong pairs right and 89 right pairs wrong. A t
 - One seed, one hyperparameter setting, no tuning. Intervals per intent are about 20 points wide.
 - One model trained on all intents together. The network registers an adapter per family and tests it on that family's material, which includes other contributors' pairs we cannot see.
 - The held-out pairs come from the same builders as the training pairs, so this measures learning our distribution, not transfer to live miner answers.
+
+## Longer training (2026-11-01, `evalpool/improve/sweep.sh`)
+
+Three more settings, same folds and seed, each run once. All three are reported; none was picked after the fact.
+
+| Intent | 6 epochs | 6 epochs, lr 2e-4, accum 8 | same, LoRA rank 16 |
+|---|---|---|---|
+| CONTRACT_OBLIGATION_AUDIT_GENERAL | 63% to 78% | 63% to 85% | 47% to 75% |
+| CORPORATE_REGISTRY_LOOKUP_GENERAL | 45% to 60% | 43% to 65% | 60% to 65% |
+| CRYPTO_TRANSFER_VERIFY_GENERAL | 60% to 80% | 55% to 83% | 47% to 82% |
+| DELIVERY_WINDOW_VERIFY_GENERAL | 59% to 72% | 68% to 71% | 52% to 74% |
+| LIQUIDITY_DEPTH_VERIFY_GENERAL | 52% to 62% | 52% to 59% | 52% to 62% |
+| QUESTION_ANSWERING_GENERAL | 52% to 68% | 57% to 70% | 55% to 77% |
+| TASK_EXECUTION_QUALITY_GENERAL | 65% to 77% | 68% to 75% | 52% to 78% |
+| WEATHER_FORECAST_VERIFY_GENERAL | 50% to 80% | 49% to 79% | 43% to 79% |
+| **All 577** | **55% to 72% (68 to 76)** | **57% to 73% (69 to 76)** | **51% to 74% (70 to 77)** |
+
+Untrained numbers differ between runs because the fresh reward head starts from a different random draw; each run compares before and after on its own head.
+
+What changes with longer training: all three settings land at 72% to 74% held out, so the result does not hinge on one lucky setting. Crypto and weather gain most (to about 80%). Liquidity now moves a little (to about 60%). Every setting clears the node's 70% floor on our own held-out pairs; the node's hidden test also includes other contributors' material, so that is a sign, not a guarantee.

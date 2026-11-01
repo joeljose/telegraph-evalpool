@@ -42,7 +42,7 @@ Numbers on the uploaded files (50% means no tell; the gates fail above 65%):
 
 Every rejected answer is unique (100% in every file) and no single one exceeds 1.7% of a file, so nothing can be memorised.
 
-The outcome test: Telegraph's adapter, trained with the official kit on our pairs and scored on pairs it never saw, goes from 53% to 67% held out with the default settings, and 55% to 72% with six epochs (`evalpool/improve/RESULTS.md`). If it were learning a surface trait, the answer-only tests above would be high too, and they are not.
+The outcome test: Telegraph's adapter, trained with the official kit on our pairs and scored on pairs it never saw, goes from 53% to 67% held out with the default settings, and to 72% to 74% across three longer settings (`evalpool/improve/RESULTS.md`). If it were learning a surface trait, the answer-only tests above would be high too, and they are not.
 
 ## Risk 2: wrong labels or invented facts
 
@@ -85,7 +85,7 @@ Half of each pool is meant to stay hidden from miners and adapter authors. Our r
 4. **Crypto prompts run long.** 19 crypto pairs render past the node's 512 tokens; the end of the fact list is cut. No pair becomes identical after cutting, but the last lines are lost.
 5. **Format tell in crypto.** In 10 of the 13 crypto pairs both public judges missed, the better answer was terse JSON and the worse a fluent sentence. The answer-only tests do not flag it (54%), but it is a lean we would remove in a new upload.
 6. **Easier than live traffic.** Prompts carry the record a careful user would paste. Real users often do not, so an adapter trained only on our pairs may learn to check an answer against a pasted record rather than to know the fact.
-7. **Liquidity does not train.** The adapter does not improve on liquidity pairs (54% to 55%): judging them means arithmetic over the book. The pairs are still valid tests, and they are where public judges struggle most.
+7. **Liquidity trains least.** The adapter barely improves on liquidity pairs (54% to 55% at 3 epochs, about 60% at 6): judging them means arithmetic over the book. The pairs are still valid tests, and they are where public judges struggle most.
 
 ## How to check all of this
 
