@@ -72,3 +72,8 @@ Next: improvement test (train the kit adapter on part of our pairs, test on the 
 ## Open questions
 
 - Whether we need KYC or a specific wallet to receive prizes.
+
+## 2026-11-04 changes (see research/update-2026-11-04.md)
+- Rules: Evaluator score now includes 20 points for public updates, tutorials and developer activation. Deadline 2026-12-01 23:59 UTC. Demo video 2 to 5 minutes.
+- Crypto, corporate and liquidity are now deterministic (truth sources and a comparator); weather is hybrid. Our pairs for the three deterministic ones won't be used. The crypto adapter is parked.
+
