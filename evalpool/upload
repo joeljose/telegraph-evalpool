@@ -18,6 +18,8 @@ ADDR="$(grep '^TESTNET_ADDRESS=' .env | cut -d= -f2)"
 
 case "$file" in
   evalpool/live/*) toolchain/run python3 -I evalpool/live/check.py "$file" | grep '== ' ;;
+  # Truth sources: rules plus a live call per sample question; rebuilds out/ and fails on any FAIL.
+  evalpool/truth/out/*) toolchain/run python3 -I evalpool/truth/check.py "$intent" | grep "== $intent" ;;
   # out/ files are checked as one set per intent (INTENT.jsonl plus INTENT.*.jsonl), as the pool sees them.
   *) toolchain/run python3 -I evalpool/check.py | grep "== $intent: pass" ;;
 esac

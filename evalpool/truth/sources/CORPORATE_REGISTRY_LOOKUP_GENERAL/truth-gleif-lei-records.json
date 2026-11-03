@@ -1,0 +1,102 @@
+{
+  "version": "1",
+  "kind": "miner",
+  "id": 7510001,
+  "slug": "truth-gleif-lei-records",
+  "protocol": "generic",
+  "name": "GLEIF LEI records (Global LEI Index)",
+  "description": "Free, public, no-key API of the Global Legal Entity Identifier Foundation. Looks up a legal entity by legal name and country and returns its registered name, LEI, jurisdiction, address and entity status (ACTIVE or INACTIVE). Data is CC0.",
+  "base_url": "https://api.gleif.org",
+  "auth": {
+    "type": "none"
+  },
+  "rate_limit_per_sec": 1,
+  "endpoints": [
+    {
+      "path": "/lei-records",
+      "external_path": "/api/v1/lei-records",
+      "method": "GET",
+      "description": "Legal entity by legal name and country. USE THIS for CORPORATE_REGISTRY_LOOKUP_GENERAL. The first record is the closest name match.",
+      "intents": [
+        "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+      ],
+      "params": {
+        "query": {
+          "required": [
+            {
+              "name": "legal_name",
+              "type": "string",
+              "intents": [
+                "*"
+              ],
+              "description": "Registered legal name of the company, e.g. Tesla, Inc."
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "intents": [
+                "*"
+              ],
+              "description": "ISO 3166-1 alpha-2 country code of the jurisdiction, e.g. US, GB, DE."
+            }
+          ],
+          "optional": [
+            {
+              "name": "page_size",
+              "type": "integer",
+              "intents": [
+                "*"
+              ],
+              "description": "Number of records to return. Use 1."
+            }
+          ]
+        }
+      },
+      "param_map": {
+        "legal_name": "filter[entity.legalName]",
+        "country": "filter[entity.legalAddress.country]",
+        "page_size": "page[size]"
+      }
+    }
+  ],
+  "intent_mapping": {
+    "CORPORATE_REGISTRY_LOOKUP_GENERAL": {
+      "endpoint": "/lei-records",
+      "input": {
+        "legal_name": {
+          "from": "company",
+          "how": "The company's registered legal name, as written in the question."
+        },
+        "country": {
+          "from": "jurisdiction",
+          "how": "Two-letter ISO country code, upper case: United States or Delaware -> US, United Kingdom or England -> GB, Germany -> DE."
+        },
+        "page_size": {
+          "from": "const",
+          "value": 1
+        }
+      },
+      "output": {
+        "active": {
+          "path": "data.0.attributes.entity.status",
+          "how": "ACTIVE means active; INACTIVE means not active."
+        },
+        "legal_name": {
+          "path": "data.0.attributes.entity.legalName.name"
+        },
+        "registration_id": {
+          "path": "data.0.id",
+          "how": "The 20-character LEI."
+        },
+        "jurisdiction": {
+          "path": "data.0.attributes.entity.jurisdiction"
+        }
+      }
+    }
+  },
+  "semantics": {
+    "supported_intents": [
+      "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+    ]
+  }
+}

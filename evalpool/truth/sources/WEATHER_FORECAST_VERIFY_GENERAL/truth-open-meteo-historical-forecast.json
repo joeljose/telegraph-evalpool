@@ -1,0 +1,53 @@
+{
+  "version": "1",
+  "kind": "miner",
+  "id": 7510005,
+  "slug": "truth-open-meteo-historical-forecast",
+  "protocol": "generic",
+  "name": "Open-Meteo historical forecast (high-resolution models)",
+  "description": "Free, public, no-key Open-Meteo historical forecast API. Daily high, low and precipitation for a past date at a latitude and longitude, from the first hours of each high-resolution weather model run, which track observations closely. Available up to yesterday, unlike the ERA5 archive.",
+  "base_url": "https://historical-forecast-api.open-meteo.com",
+  "auth": { "type": "none" },
+  "rate_limit_per_sec": 1,
+  "endpoints": [
+    {
+      "path": "/historical",
+      "external_path": "/v1/forecast",
+      "method": "GET",
+      "description": "Daily weather for one past date at one point. USE THIS for WEATHER_FORECAST_VERIFY_GENERAL. daily.temperature_2m_max[0] is the day's high in degrees Celsius.",
+      "intents": ["WEATHER_FORECAST_VERIFY_GENERAL"],
+      "params": {
+        "query": {
+          "required": [
+            { "name": "latitude", "type": "number", "intents": ["*"], "description": "Latitude of the place in decimal degrees, -90 to 90." },
+            { "name": "longitude", "type": "number", "intents": ["*"], "description": "Longitude of the place in decimal degrees, -180 to 180." },
+            { "name": "start_date", "type": "string", "intents": ["*"], "description": "The past date, YYYY-MM-DD." },
+            { "name": "end_date", "type": "string", "intents": ["*"], "description": "Same as start_date, YYYY-MM-DD." },
+            { "name": "daily", "type": "string", "intents": ["*"], "description": "Daily variables: temperature_2m_max,temperature_2m_min,precipitation_sum" },
+            { "name": "timezone", "type": "string", "intents": ["*"], "description": "auto, so the day is the local calendar day of the place." }
+          ]
+        }
+      }
+    }
+  ],
+  "intent_mapping": {
+    "WEATHER_FORECAST_VERIFY_GENERAL": {
+      "endpoint": "/historical",
+      "input": {
+        "latitude": { "from": "location", "how": "Latitude of the named place in decimal degrees, two decimals, e.g. London -> 51.51." },
+        "longitude": { "from": "location", "how": "Longitude of the named place in decimal degrees, two decimals, e.g. London -> -0.13." },
+        "start_date": { "from": "date", "time_format": "date" },
+        "end_date": { "from": "date", "time_format": "date" },
+        "daily": { "from": "const", "value": "temperature_2m_max,temperature_2m_min,precipitation_sum" },
+        "timezone": { "from": "const", "value": "auto" }
+      },
+      "output": {
+        "temp_max_c": { "path": "daily.temperature_2m_max.0", "unit": "degrees Celsius" },
+        "temp_min_c": { "path": "daily.temperature_2m_min.0", "unit": "degrees Celsius" },
+        "precipitation_mm": { "path": "daily.precipitation_sum.0", "unit": "mm" },
+        "date": { "path": "daily.time.0" }
+      }
+    }
+  },
+  "semantics": { "supported_intents": ["WEATHER_FORECAST_VERIFY_GENERAL"] }
+}
