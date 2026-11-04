@@ -77,3 +77,10 @@ Next: improvement test (train the kit adapter on part of our pairs, test on the 
 - Rules: Evaluator score now includes 20 points for public updates, tutorials and developer activation. Deadline 2026-12-01 23:59 UTC. Demo video 2 to 5 minutes.
 - Crypto, corporate and liquidity are now deterministic (truth sources and a comparator); weather is hybrid. Our pairs for the three deterministic ones won't be used. The crypto adapter is parked.
 
+
+## Truth sources uploaded (2026-11-04 05:15 UTC)
+Six truth sources, all accepted, 0 duplicates, now `admitted` (waiting to become `eligible`):
+- CORPORATE_REGISTRY_LOOKUP_GENERAL: GLEIF by legal name and country, GLEIF by LEI.
+- LIQUIDITY_DEPTH_VERIFY_GENERAL: GeckoTerminal pool, DEX Screener pair.
+- WEATHER_FORECAST_VERIFY_GENERAL: Open-Meteo ERA5 archive, Open-Meteo historical forecast.
+Node responses: `raw/api/evalpool_upload_*_2026-11-04T05*`. Next: read back until `eligible`, then draft `/submit` for #79, #85, #76.
