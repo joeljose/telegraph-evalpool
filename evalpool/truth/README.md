@@ -20,7 +20,7 @@ toolchain/run python3 -I evalpool/truth/check.py [INTENT]   # rules + live call 
 evalpool/upload evalpool/truth/out/INTENT.truth.jsonl        # dry run; add --send to upload
 ```
 
-The check applies the node's documented refusal rules (auth none, public https host, an endpoint listing the intent, closed endpoint keys, size limits) and calls each API with sample questions, reading every mapped path. Measured 2026-11-04: all 5 pass. The two liquidity sources agree within 0.3% on both sample pools; the two weather sources within 1.6 °C.
+The check applies the node's documented refusal rules (auth none, public https host, an endpoint listing the intent, closed endpoint keys, size limits) and calls each API with sample questions, reading every mapped path. Measured 2026-11-04: all 6 pass. The two liquidity sources agree within 0.3% on both sample pools; the two weather sources within 1.6 °C.
 
 ## Known limits
 
