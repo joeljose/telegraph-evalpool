@@ -5,6 +5,7 @@ On 2026-11-03 Telegraph changed three of our intents to **deterministic** (one r
 | Intent | Source | Scored field | Why this one |
 |---|---|---|---|
 | CORPORATE_REGISTRY_LOOKUP_GENERAL | GLEIF LEI records (`api.gleif.org`) | `active` from `entity.status` | The global legal-entity register, CC0, covers every jurisdiction with an LEI |
+| CORPORATE_REGISTRY_LOOKUP_GENERAL | GLEIF LEI record by identifier (`api.gleif.org`) | `active` from `entity.status` | Same register, for questions that give the company as an LEI. The LEI must match `^[A-Z0-9]{18}[0-9]{2}$`, so the node never sends a name to it |
 | LIQUIDITY_DEPTH_VERIFY_GENERAL | GeckoTerminal pool (`api.geckoterminal.com`) | `liquidity_usd` from `reserve_in_usd` | Pool reserve by network and address |
 | LIQUIDITY_DEPTH_VERIFY_GENERAL | DEX Screener pair (`api.dexscreener.com`) | `liquidity_usd` from `liquidity.usd` | A second, separately run indexer, so the median is not one company's number |
 | WEATHER_FORECAST_VERIFY_GENERAL | Open-Meteo archive (ERA5 reanalysis) | `temp_max_c` | Recorded daily high for a past date; lags about 5 days |
@@ -24,7 +25,7 @@ The check applies the node's documented refusal rules (auth none, public https h
 ## Known limits
 
 - **Weather needs coordinates.** Open-Meteo takes latitude and longitude, and the intent gives a place name. The node's extraction model has to fill them from the `how` text. If it cannot, the call is not made and the source simply does not count that epoch; it never produces a wrong value.
-- **GLEIF name match is fuzzy.** We filter by legal name and country and take the first record. A loose name ("Siemens AG" in DE) can return a sibling entity first. The scored field is only active or not, so a sibling usually gives the same answer, but not always.
+- **GLEIF name match is fuzzy.** We filter by legal name and country and take the first record. A loose name ("Siemens AG" in DE) can return a sibling entity first. The scored field is only active or not, so a sibling usually gives the same answer, but not always. Questions that give an LEI go to the second GLEIF source, which reads that exact record.
 - **GeckoTerminal's free tier is about 30 calls a minute.** Our checker hit a 429 on a rerun. The node calls a few sources per question, so this should not matter in use; `rate_limit_per_sec: 1` is set.
 - **Crypto is not covered.** The node reports `CRYPTO_TRANSFER_VERIFY_GENERAL` has no response format yet ("the intent has no response format"), so there is no field for a truth source to fill. Revisit when it has one.
 - Not tested against the node itself: the node checks a source only after upload.

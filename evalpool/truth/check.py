@@ -10,7 +10,7 @@ per source, ready for evalpool/upload.
 
 Run: toolchain/run python3 -I evalpool/truth/check.py [INTENT ...]   (needs network)
 """
-import json, pathlib, sys, urllib.parse, urllib.request
+import json, pathlib, re, sys, urllib.parse, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 ENDPOINT_KEYS = {"path", "external_path", "method", "description", "intents", "params",
@@ -25,9 +25,9 @@ TOP_KEYS = {"version", "kind", "id", "slug", "protocol", "name", "description", 
 # Lat/lon are what a reader of the place name would write; the node's extraction model fills them.
 SAMPLES = {
     "CORPORATE_REGISTRY_LOOKUP_GENERAL": [
-        ({"legal_name": "Tesla, Inc.", "country": "US", "page_size": 1}, "active", "ACTIVE"),
-        ({"legal_name": "Northern Rock Limited", "country": "GB", "page_size": 1}, "active", "INACTIVE"),
-        ({"legal_name": "Equinor ASA", "country": "NO", "page_size": 1}, "active", "ACTIVE"),
+        ({"legal_name": "Tesla, Inc.", "country": "US", "page_size": 1, "lei": "54930043XZGB27CTOV49"}, "active", "ACTIVE"),
+        ({"legal_name": "Northern Rock Limited", "country": "GB", "page_size": 1, "lei": "2138007SOIASKT5B1A91"}, "active", "INACTIVE"),
+        ({"legal_name": "Equinor ASA", "country": "NO", "page_size": 1, "lei": "OW6OFBNCKXC4US5C7523"}, "active", "ACTIVE"),
     ],
     "LIQUIDITY_DEPTH_VERIFY_GENERAL": [
         # Uniswap v3 WETH/USDC 0.05% on Ethereum
@@ -52,6 +52,9 @@ SAMPLES = {
 
 def rules(src, intent):
     errs = []
+    for k, v in src.get("input_schema", {}).get("properties", {}).items():
+        if "pattern" in v and re.fullmatch(v["pattern"], "Tesla, Inc."):
+            errs.append(f"pattern for {k} admits a company name")
     raw = json.dumps(src)
     if len(raw.encode()) > 32 * 1024: errs.append("over 32 KB")
     if set(src) - TOP_KEYS: errs.append(f"unknown top-level keys {set(src) - TOP_KEYS}")
@@ -107,7 +110,11 @@ def live(src, intent):
     ep = next(e for e in src["endpoints"] if e["path"] == m["endpoint"])
     names = {p["name"] for g in ep.get("params", {}).values() for grp in g.values() for p in grp}
     out, ok = [], True
+    pats = {k: v["pattern"] for k, v in src.get("input_schema", {}).get("properties", {}).items() if "pattern" in v}
     for values, field, expected in SAMPLES[intent]:
+        bad = [k for k, pat in pats.items() if k in values and not re.fullmatch(pat, str(values[k]))]
+        if bad:  # the node drops or refuses a value that fails its pattern
+            ok = False; out.append(f"    FAIL pattern rejects sample {bad}"); continue
         url = build_url(src, ep, {k: v for k, v in values.items() if k in names})
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "evalpool-truth-check"})
