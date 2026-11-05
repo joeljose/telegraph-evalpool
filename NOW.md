@@ -86,3 +86,6 @@ Six truth sources, all accepted, 0 duplicates, now `admitted` (waiting to become
 Node responses: `raw/api/evalpool_upload_*_2026-11-04T05*`. Next: read back until `eligible`, then draft `/submit` for #79, #85, #76.
 All 6 truth sources `eligible` (checked 2026-11-04 10:57 UTC). `/submit` posted 2026-11-04 on #79, #85, #76 (text in `notes/submit-truth-2026-11-04/`).
 Airport station truth source (Iowa Environmental Mesonet) uploaded for WEATHER_FORECAST_VERIFY_GENERAL 2026-11-05 08:22 UTC: 1 accepted, now `admitted`; the 2 Open-Meteo rows came back as duplicates, as expected.
+
+## Public updates (3 needed on separate dates)
+1. 2026-11-05 09:19 UTC, X: https://x.com/joelk1jose/status/2118272099190210645 (text in `notes/x-updates/2026-11-05.md`).
