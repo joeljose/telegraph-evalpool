@@ -1,0 +1,55 @@
+{
+  "version": "1",
+  "kind": "miner",
+  "id": 7510007,
+  "slug": "truth-iem-asos-station-daily",
+  "protocol": "generic",
+  "name": "Iowa Environmental Mesonet daily airport station summaries",
+  "description": "Free, public, no-key API of the Iowa Environmental Mesonet at Iowa State University. Daily high and low measured at an airport weather station (ASOS or METAR) for a past local calendar day. These are station readings, not model output. The station is at the airport, so it can differ from the city centre.",
+  "base_url": "https://mesonet.agron.iastate.edu",
+  "auth": { "type": "none" },
+  "rate_limit_per_sec": 1,
+  "input_schema": {
+    "type": "object",
+    "required": ["station", "network", "date"],
+    "properties": {
+      "station": { "type": "string", "pattern": "^[A-Z0-9]{3,4}$" },
+      "network": { "type": "string", "pattern": "^[A-Z]{2}(_[A-Z]{2}|_)?_ASOS$" },
+      "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+    }
+  },
+  "endpoints": [
+    {
+      "path": "/daily",
+      "external_path": "/api/1/daily.json",
+      "method": "GET",
+      "description": "Daily summary for one airport station on one past date. USE THIS for WEATHER_FORECAST_VERIFY_GENERAL. data[0].max_tmpf is the measured high and data[0].min_tmpf the low, both in degrees Fahrenheit. An unknown station or a station in the wrong network returns an empty data list.",
+      "intents": ["WEATHER_FORECAST_VERIFY_GENERAL"],
+      "params": {
+        "query": {
+          "required": [
+            { "name": "station", "type": "string", "intents": ["*"], "description": "Airport station code. United States: 3-letter code, e.g. LGA, ORD. Elsewhere: 4-letter ICAO code, e.g. EGLL, RJTT." },
+            { "name": "network", "type": "string", "intents": ["*"], "description": "United States: state code then _ASOS, e.g. NY_ASOS. Canada: CA_, province code, then _ASOS, e.g. CA_ON_ASOS. Elsewhere: country code then two underscores and ASOS, e.g. GB__ASOS." },
+            { "name": "date", "type": "string", "intents": ["*"], "description": "The past date, YYYY-MM-DD." }
+          ]
+        }
+      }
+    }
+  ],
+  "intent_mapping": {
+    "WEATHER_FORECAST_VERIFY_GENERAL": {
+      "endpoint": "/daily",
+      "input": {
+        "station": { "from": "location", "how": "Code of the main airport station for the named place: New York -> LGA, Chicago -> ORD, London -> EGLL, Tokyo -> RJTT, Toronto -> CYYZ." },
+        "network": { "from": "location", "how": "Network of that station: New York -> NY_ASOS, Chicago -> IL_ASOS, London -> GB__ASOS, Tokyo -> JP__ASOS, Toronto -> CA_ON_ASOS." },
+        "date": { "from": "date", "time_format": "date" }
+      },
+      "output": {
+        "temp_max_c": { "path": "data.0.max_tmpf", "unit": "Fahrenheit" },
+        "temp_min_c": { "path": "data.0.min_tmpf", "unit": "Fahrenheit" },
+        "date": { "path": "data.0.date" }
+      }
+    }
+  },
+  "semantics": { "supported_intents": ["WEATHER_FORECAST_VERIFY_GENERAL"] }
+}
