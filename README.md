@@ -134,3 +134,7 @@ The research files cite saved copies of Telegraph's site, docs and posts under `
 ## Upstream
 
 Kit bugs I hit while following the adapter README are reported in `telegraphprotocol/telegraph-wasm-baseline` issue #8 (text in `notes/kit-bug-report.md`).
+
+## Licence
+
+MIT (`LICENSE`), for my code, data and docs here. Copies of third-party code under `tools/` and `scoring/_reference/` keep their own licences. Each truth source's data keeps its provider's terms (GLEIF data is CC0).
