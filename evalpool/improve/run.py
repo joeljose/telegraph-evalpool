@@ -70,11 +70,15 @@ def main():
     ap.add_argument("--grad-accum", type=int, default=16)
     ap.add_argument("--rank", type=int, default=8)
     ap.add_argument("--patience", type=int, default=1)
+    ap.add_argument("--intents", default="", help="comma-separated intents to use; default all")
     ap.add_argument("--tag", default="", help="results-<tag>.json instead of results.json")
     args = ap.parse_args()
 
     rows = []  # (intent, file, line, pair)
+    keep = set(filter(None, args.intents.split(",")))
     for f in FILES:
+        if keep and intent_of(f) not in keep:
+            continue
         for n, p in enumerate(read_pairs_jsonl(f), 1):
             rows.append((intent_of(f), f.name, n, p))
     by_intent = defaultdict(list)
