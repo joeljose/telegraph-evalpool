@@ -89,3 +89,8 @@ Airport station truth source (Iowa Environmental Mesonet) uploaded for WEATHER_F
 
 ## Public updates (3 needed on separate dates)
 1. 2026-11-05 09:19 UTC, X: https://x.com/joelk1jose/status/2118272099190210645 (text in `notes/x-updates/2026-11-05.md`).
+
+## 2026-11-07 changes
+- Weather (#76) is judgment again. Maintainer, 2026-11-05: hybrid is on hold until hybrid scoring is ready, question pairs still count, truth sources aren't needed for now. The node also says `judgment`. This replaces the weather line in the 2026-11-04 section.
+- Corporate, liquidity and crypto are still deterministic on the node.
+- Airport station source now `eligible`. We have 584 eligible rows: 577 pairs and 7 truth sources.
