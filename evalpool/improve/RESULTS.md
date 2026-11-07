@@ -61,3 +61,22 @@ Three more settings, same folds and seed, each run once. All three are reported;
 Untrained numbers differ between runs because the fresh reward head starts from a different random draw; each run compares before and after on its own head.
 
 What changes with longer training: all three settings land at 72% to 74% held out, so the result does not hinge on one lucky setting. Crypto and weather gain most (to about 80%). Liquidity now moves a little (to about 60%). Every setting clears the node's 70% floor on our own held-out pairs; the node's hidden test also includes other contributors' material, so that is a sign, not a guarantee.
+
+## The five topics where pairs still count (2026-11-07)
+
+Corporate, liquidity and crypto became deterministic on 2026-11-03, so their pairs are no longer used. This run trains and tests only on the 377 pairs for the five judgment topics. Same kit, 5 folds stratified by intent, seed 42, 6 epochs, patience 2. It is one setting, chosen before the run to match the first column of the sweep above. Command: `evalpool/improve/safe.sh --tag judgment-e6 --epochs 6 --patience 2 --intents <the five>`. Per-pair differences are in `results-judgment-e6.json`.
+
+| Intent | Pairs | Untrained | Trained on these five |
+|---|---|---|---|
+| CONTRACT_OBLIGATION_AUDIT_GENERAL | 60 | 65% (52 to 76) | 82% (70 to 89) |
+| WEATHER_FORECAST_VERIFY_GENERAL | 86 | 60% (50 to 70) | 78% (68 to 85) |
+| DELIVERY_WINDOW_VERIFY_GENERAL | 80 | 59% (48 to 69) | 76% (66 to 84) |
+| TASK_EXECUTION_QUALITY_GENERAL | 60 | 62% (49 to 73) | 75% (63 to 84) |
+| QUESTION_ANSWERING_GENERAL | 91 | 57% (47 to 67) | 67% (57 to 76) |
+| **All** | **377** | **60% (55 to 65)** | **75% (71 to 79)** |
+
+Results by fold: 73% to 79% trained. Training turned 106 wrong pairs right and 50 right pairs wrong (two-sided sign test on those, p = 8.6e-6). The counts use per-pair differences rounded to 4 decimals, and 11 pairs round to exactly 0 after training, which those counts treat as wrong.
+
+Dropping the three deterministic topics did not change the result. The all-topic model at the same setting scored 75% on these same 377 pairs (`results-e6.json`), though its folds are different, so the two are not a paired comparison.
+
+Limits: one seed. The model is pooled across five topics, while the network registers an adapter per family. The 60% untrained figure depends on a random head; earlier runs on the same pairs ranged from 50% to 60%. Held-out pairs come from our own builders, so this measures learning our distribution, not transfer to live miner answers. Validation loss was still falling in the last epoch of the final fold, so more training might help. Question answering stays under the node's 70% floor on this test.
