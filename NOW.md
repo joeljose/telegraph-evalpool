@@ -60,7 +60,7 @@ Crypto adapter built and checked (`evalpool/adapter/README.md`), waiting for 5 c
 
 Entry must describe the human review and the review app: `evalpool/REVIEW_PROCEDURE.md`.
 
-Next: improvement test (train the kit adapter on part of our pairs, test on the rest), then the entry write-up.
+Improvement test: done 2026-11-01, rerun on the five judgment topics 2026-11-07 (`evalpool/improve/RESULTS.md`).
 
 ## Next steps
 
