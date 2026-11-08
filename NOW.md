@@ -94,3 +94,8 @@ Airport station truth source (Iowa Environmental Mesonet) uploaded for WEATHER_F
 - Weather (#76) is judgment again. Maintainer, 2026-11-05: hybrid is on hold until hybrid scoring is ready, question pairs still count, truth sources aren't needed for now. The node also says `judgment`. This replaces the weather line in the 2026-11-04 section.
 - Corporate, liquidity and crypto are still deterministic on the node.
 - Airport station source now `eligible`. We have 584 eligible rows: 577 pairs and 7 truth sources.
+
+## 2026-11-08 changes
+- Public repo: https://github.com/joeljose/telegraph-evalpool (MIT). It is a filtered copy: third-party pages under `raw/` (except `raw/api/`) are left out, and commits use the GitHub no-reply address. To update it, rebuild the filtered copy the same way and push. Do not push this local repo directly.
+- Kit PR for bugs 2 and 3 of issue #8: https://github.com/telegraphprotocol/telegraph-wasm-baseline/pull/10 (text in `notes/kit-pr/pr-10.md`).
+- README rewritten with a tutorial for adding material.
