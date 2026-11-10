@@ -99,5 +99,5 @@ Airport station truth source (Iowa Environmental Mesonet) uploaded for WEATHER_F
 
 ## 2026-11-08 changes
 - Public repo: https://github.com/joeljose/telegraph-evalpool (MIT). It is a filtered copy: third-party pages under `raw/` (except `raw/api/`) are left out, and commits use the GitHub no-reply address. To update it, rebuild the filtered copy the same way and push. Do not push this local repo directly.
-- Kit PR for bugs 2 and 3 of issue #8: https://github.com/telegraphprotocol/telegraph-wasm-baseline/pull/10 (text in `notes/kit-pr/pr-10.md`).
+- Kit PR for bugs 2 and 3 of issue #8: https://github.com/telegraphprotocol/telegraph-wasm-baseline/pull/10 (text in `notes/kit-pr/pr-10.md`). Closed by us 2026-11-10 as a duplicate of #9 (sadiqkhzn, opened 2026-11-07, same fix, credits #8), with our test result in the closing comment.
 - README rewritten with a tutorial for adding material.
