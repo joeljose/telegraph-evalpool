@@ -2,5 +2,6 @@
 # Start the hand-check app in Docker on http://localhost:8765 (local only). Ctrl-C stops it.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../../.." && pwd)"
-exec docker run --rm -it -u "$(id -u):$(id -g)" -p 127.0.0.1:8765:8765 \
+tty=(); [ -t 0 ] && tty=(-it)  # no terminal (a script, CI): run without one, as toolchain/run does
+exec docker run --rm "${tty[@]}" -u "$(id -u):$(id -g)" -p 127.0.0.1:8765:8765 \
   -v "$root:/repo" -w /repo/evalpool/live/review python:3.12-slim python3 -I server.py

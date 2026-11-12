@@ -28,7 +28,7 @@ Do the pairs actually teach an adapter anything? I trained Telegraph's own adapt
 
 ## Tutorial: add your own material
 
-This walks through the same steps I used, from a fresh clone to rows that are eligible on the node. You need Docker and about 15 minutes. Run every command from the repo root. The first `toolchain/run` builds the Docker image, which takes a few minutes once.
+This walks through the same steps I used, from a fresh clone to rows that are eligible on the node. You need Docker and about 15 minutes. Run every command from the repo root. The first `toolchain/run` builds the toolchain image, and the first `toolchain/newkey` or `evalpool/upload` pulls the Foundry image (about 870 MB). Both happen once and take a few minutes.
 
 ### 1. Make a testnet key
 
@@ -40,7 +40,7 @@ This runs Foundry in Docker, makes a new wallet and saves it to `.env`, which gi
 
 ### 2a. Preference pairs (judgment intents)
 
-Write one JSON object per line to `evalpool/live/<INTENT>.jsonl`, where the file name is the intent ID:
+Write one JSON object per line to `evalpool/live/<INTENT>.jsonl`, where the file name is the intent ID. Use `evalpool/live/` for every topic, including the ones where my own pairs sit in `evalpool/out/`. The files in `out/` are generated from `bench/` by `evalpool/convert.py` and are not meant to be edited by hand.
 
 ```json
 {"prompt": "...", "chosen": "...", "rejected": "...", "label_kind": "preference_pair", "provenance": {"source_kind": "synthetic-human-reviewed", "source_url": null}}
@@ -95,7 +95,7 @@ curl -s "https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=<IN
 Rows go from `quarantine` to `admitted` to `eligible`. Things that confused me:
 
 - `rate_limited` is not about speed. One contributor can hold only part of a pool, about half of it. Rows over that share wait in quarantine.
-- A pool waits for 5 contributors. Rows can be eligible and still unused until 5 different addresses have material in that pool.
+- A pool waits for 5 contributors. Rows can be eligible and still unused until 5 different addresses have material in that pool. The status reply shows how far a pool is: `eligible_submitters` is the count that has to reach 5.
 - The same truth source uploaded twice comes back `duplicate`. That is harmless.
 - Check the intent's kind first. `/engine/v1/intents/<INTENT>` shows whether it is judgment or deterministic. Kinds change. Weather went to hybrid on 2026-11-03 and back to judgment on 2026-11-05.
 
