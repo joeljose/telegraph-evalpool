@@ -4,8 +4,8 @@ This repo holds evaluation material for the Telegraph V2 testnet, along with the
 
 Telegraph is a marketplace for answers. An app sends a question of a known type, called an intent, such as `WEATHER_FORECAST_VERIFY_GENERAL`. Miners answer it, and a scoring adapter decides which answers are good. Evaluation material is what the network uses to train and test those adapters, and to check facts. It comes in two kinds:
 
-- **Preference pairs**, for judgment intents: a question, a better answer and a worse answer.
-- **Truth sources**, for deterministic intents: a description of a free public API that gives the right answer. The node calls it and compares miners against it.
+- Preference pairs, for judgment intents: a question, a better answer and a worse answer.
+- Truth sources, for deterministic intents: a description of a free public API that gives the right answer. The node calls it and compares miners against it.
 
 ## What is on the network
 
@@ -94,10 +94,10 @@ curl -s "https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=<IN
 
 Rows go from `quarantine` to `admitted` to `eligible`. Things that confused me:
 
-- **`rate_limited` is not about speed.** One contributor can hold only part of a pool, about half of it. Rows over that share wait in quarantine.
-- **A pool waits for 5 contributors.** Rows can be eligible and still unused until 5 different addresses have material in that pool.
-- **The same truth source uploaded twice comes back `duplicate`.** That is harmless.
-- **Check the intent's kind first.** `/engine/v1/intents/<INTENT>` shows whether it is judgment or deterministic. Kinds change. Weather went to hybrid on 2026-11-03 and back to judgment on 2026-11-05.
+- `rate_limited` is not about speed. One contributor can hold only part of a pool, about half of it. Rows over that share wait in quarantine.
+- A pool waits for 5 contributors. Rows can be eligible and still unused until 5 different addresses have material in that pool.
+- The same truth source uploaded twice comes back `duplicate`. That is harmless.
+- Check the intent's kind first. `/engine/v1/intents/<INTENT>` shows whether it is judgment or deterministic. Kinds change. Weather went to hybrid on 2026-11-03 and back to judgment on 2026-11-05.
 
 ## Layout
 
