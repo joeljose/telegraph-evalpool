@@ -28,7 +28,7 @@ Do the pairs actually teach an adapter anything? I trained Telegraph's own adapt
 
 ## Tutorial: add your own material
 
-This walks through the same steps I used, from a fresh clone to rows that are eligible on the node. You need Docker and about 15 minutes. Run every command from the repo root.
+This walks through the same steps I used, from a fresh clone to rows that are eligible on the node. You need Docker and about 15 minutes. Run every command from the repo root. The first `toolchain/run` builds the Docker image, which takes a few minutes once.
 
 ### 1. Make a testnet key
 
@@ -52,7 +52,7 @@ Then check the file:
 toolchain/run python3 -I evalpool/live/check.py evalpool/live/<INTENT>.jsonl
 ```
 
-The checker applies the node's length limits and catches near-duplicate prompts. It also tries to pick the better answer from surface features alone (length, hedging words, word counts). If a simple model can do that more than 65% of the time, the set fails, because an adapter would learn the shortcut and not the judgment. That check caught more problems in my sets than anything else.
+The checker applies the node's length limits and catches near-duplicate prompts. It also tries to pick the better answer from surface features alone (length, hedging words, word counts). If a simple model can do that more than 65% of the time, the set fails, because an adapter would learn the shortcut and not the judgment. That check caught more problems in my sets than anything else. It is noisy on small files: with a dozen pairs, a fail can be chance, so judge it on 40 pairs or more.
 
 Then read every row yourself:
 
@@ -74,7 +74,7 @@ Add two or three sample questions with known answers to `SAMPLES` in `evalpool/t
 toolchain/run python3 -I evalpool/truth/check.py <INTENT>
 ```
 
-It checks the node's refusal rules, calls the real API once per sample and reads every mapped path. If it passes, it writes `evalpool/truth/out/<INTENT>.truth.jsonl`, which is ready to upload.
+It checks the node's refusal rules, calls the real API once per sample and reads every mapped path. An intent with no samples fails with a message telling you to add them. If it passes, it writes `evalpool/truth/out/<INTENT>.truth.jsonl`, which is ready to upload.
 
 ### 3. Upload
 

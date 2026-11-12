@@ -113,6 +113,8 @@ def live(src, intent):
     names = {p["name"] for g in ep.get("params", {}).values() for grp in g.values() for p in grp}
     out, ok = [], True
     pats = {k: v["pattern"] for k, v in src.get("input_schema", {}).get("properties", {}).items() if "pattern" in v}
+    if not SAMPLES.get(intent):  # a pass with nothing called would mean nothing
+        return False, [f"    FAIL no sample questions for {intent}: add two or three with known answers to SAMPLES in this file"]
     for values, field, expected in SAMPLES[intent]:
         bad = [k for k, pat in pats.items() if k in values and not re.fullmatch(pat, str(values[k]))]
         if bad:  # the node drops or refuses a value that fails its pattern
