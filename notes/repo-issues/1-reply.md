@@ -2,7 +2,7 @@ Reply to https://github.com/joeljose/telegraph-evalpool/issues/1, posted 2026-11
 
 ---
 
-Thanks, all four were real. Fixed in the commit that closes this:
+Thanks, all four were real. Fixed in ee95d6a:
 
 - `evalpool/live/review/run` now adds `-it` only when it has a terminal, the same check `toolchain/run` uses. Started with no terminal, it serves on port 8765.
 - The README now says `newkey` and `upload` pull the Foundry image (about 870 MB) the first time.
