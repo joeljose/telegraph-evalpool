@@ -104,3 +104,12 @@ Airport station truth source (Iowa Environmental Mesonet) uploaded for WEATHER_F
 
 ## 2026-11-12 tutorial test
 Followed the README on a fresh clone of the public repo with a throwaway key: image built from scratch, key made, pair checker, review app, truth checker, three upload dry runs, state calls. All ran. One gap: `evalpool/truth/check.py` crashed with a KeyError for an intent that has no sample questions. It now fails with a message saying to add them. README gained three short notes (first build time, small files are noisy on the shortcut check, the samples message). Nothing was uploaded.
+
+## 2026-11-30, one day before the deadline
+- Deadline unchanged: 2026-12-01 23:59 UTC. Final entry goes through https://anjoman.ai/dashboard/hackathon (bounties README), not through GitHub comments.
+- Node: all 8 of our intents are judgment class again. 584 rows still eligible. Contributors: task 10, contract 11, weather 9, QA 6, delivery 1, liquidity 10, corporate 8, crypto 5.
+- Our six bounty issues were closed on 2026-11-15 when work moved to 15 mission issues (#189 to #203); submissions stay on the closed issues.
+- Rules now say adapter-only, material-only and combined entries are each judged on what they contribute. Decision: no adapter, submit material only.
+- Entry text: `notes/entry/ENTRY.md`. Video script: `notes/entry/VIDEO_SCRIPT.md`.
+- README corrected: it said every review verdict is in `verdicts.json`. That file is empty (the save bug in `evalpool/REVIEW_PROCEDURE.md`), and only the 120 live rows were reviewed in the app.
+- Still to do by Joel: star telegraphprotocol/bounties as joeljose, record the video, choose showcase permissions, submit the form.

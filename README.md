@@ -9,7 +9,7 @@ Telegraph is a marketplace for answers. An app sends a question of a known type,
 
 ## What is on the network
 
-All rows below are signed by one testnet address, `0xeD75d715Aa9CF3aB85bC40D110207cFe4D5f1E92`. Read back from the node on 2026-11-07, there were 584 eligible rows, none rejected and none on hold.
+All rows below are signed by one testnet address, `0xeD75d715Aa9CF3aB85bC40D110207cFe4D5f1E92`. Read back from the node on 2026-11-30, there were 584 eligible rows, none rejected and none on hold. All eight intents were judgment class that day, so the pairs are what the node uses now. The truth sources were uploaded while three intents were deterministic.
 
 | Intent | Kind | Rows | Files |
 |---|---|---|---|
@@ -22,7 +22,7 @@ All rows below are signed by one testnet address, `0xeD75d715Aa9CF3aB85bC40D1102
 | CORPORATE_REGISTRY_LOOKUP_GENERAL | pairs and 2 truth sources | 60 + 2 | `evalpool/out/`, `evalpool/truth/` |
 | CRYPTO_TRANSFER_VERIFY_GENERAL | pairs | 60 | `evalpool/out/` |
 
-I read every pair by hand before upload, using a small local review app. The app shows the question first, then the two answers blind, so I pick one before seeing the label. `evalpool/REVIEW_PROCEDURE.md` describes the app and the checklist, and every verdict is in `evalpool/live/review/verdicts.json`.
+I read every pair by hand before upload. For the 120 task and contract pairs I used a small local review app, which shows the question first and then the two answers blind, so I pick one before seeing the label. The other 457 I read directly against their sources. `evalpool/REVIEW_PROCEDURE.md` describes the app, the checklist and the checks that back the reading up. One limit, stated there too: the app did not save a per-row record of that first pass (a save bug, since fixed), so `evalpool/live/review/verdicts.json` is empty and the review rests on my word plus the scripted checks.
 
 Do the pairs actually teach an adapter anything? I trained Telegraph's own adapter kit, unmodified, on part of the pairs and tested it on the rest. On the five judgment topics, it picked the better answer 60% of the time untrained and 75% after training, on pairs it never saw. `evalpool/improve/RESULTS.md` has the method, the per-topic numbers and the limits.
 
@@ -97,7 +97,7 @@ Rows go from `quarantine` to `admitted` to `eligible`. Things that confused me:
 - `rate_limited` is not about speed. One contributor can hold only part of a pool, about half of it. Rows over that share wait in quarantine.
 - A pool waits for 5 contributors. Rows can be eligible and still unused until 5 different addresses have material in that pool. The status reply shows how far a pool is: `eligible_submitters` is the count that has to reach 5.
 - The same truth source uploaded twice comes back `duplicate`. That is harmless.
-- Check the intent's kind first. `/engine/v1/intents/<INTENT>` shows whether it is judgment or deterministic. Kinds change. Weather went to hybrid on 2026-11-03 and back to judgment on 2026-11-05.
+- Check the intent's kind first. `/engine/v1/intents/<INTENT>` shows whether it is judgment or deterministic. Kinds change. Three of my topics went deterministic on 2026-11-03, and by 2026-11-30 all eight were judgment again, so both my pairs and my truth sources have been the wanted kind at some point.
 
 ## Layout
 
