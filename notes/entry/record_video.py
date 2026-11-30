@@ -1,7 +1,19 @@
-"""Record the demo video: one browser page, captions injected on screen.
-Terminal shots replay output captured from real runs (s2.txt, s3.txt, s5a.txt, s5b.txt)."""
+"""Record the demo video in one browser page.
+Terminal shots replay output captured from real runs (s2.txt, s3.txt, s5a.txt, s5b.txt).
+
+  python3 rec.py             captions on screen, no sound
+  python3 rec.py sentences   print the narration as a JSON list, one sentence per item
+  python3 rec.py voice       no captions; each sentence waits for its audio (audio/durs.json)
+                             and its start time is written to audio/starts.json for the mix
+"""
+import json
 import re
-from playwright.sync_api import sync_playwright
+import sys
+import time
+
+MODE = sys.argv[1] if len(sys.argv) > 1 else "captions"
+SENT, STARTS, T0 = [], [], 0.0
+DURS = json.load(open("audio/durs.json")) if MODE == "voice" else []
 
 W, H = 1280, 720
 REPO = "https://github.com/joeljose/telegraph-evalpool"
@@ -22,10 +34,18 @@ for(const l of o.replace(/\\n$/,'').split('\\n')){t.textContent+=l+'\\n';await s
 def say(page, text, actions=()):
     """Show the text one sentence at a time. actions[i] runs when sentence i appears."""
     for i, s in enumerate(re.split(r"(?<=[.?!])\s+", text.strip())):
-        page.evaluate(CAP_JS, s)
+        SENT.append(s)
+        if MODE == "sentences":
+            continue
+        if MODE == "voice":
+            STARTS.append(time.monotonic() - T0)
+            wait = DURS[len(SENT) - 1] + 0.45
+        else:
+            page.evaluate(CAP_JS, s)
+            wait = max(2.4, len(s.split()) / 2.6)
         if i < len(actions) and actions[i]:
             actions[i]()
-        page.wait_for_timeout(int(max(2.4, len(s.split()) / 2.6) * 1000))
+        page.wait_for_timeout(int(wait * 1000))
 
 
 def term(page, cmd, out, fresh=True):
@@ -50,20 +70,21 @@ def out(name):
     return open(name, encoding="utf-8").read()
 
 
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    ctx = b.new_context(viewport={"width": W, "height": H}, record_video_dir="out",
-                        record_video_size={"width": W, "height": H})
-    page = ctx.new_page()
+class Dummy:  # stands in for the page when only the sentences are wanted
+    def __getattr__(self, name):
+        return lambda *a, **k: []
+
+
+def run(page):
 
     # Shot 1
     page.goto(REPO, wait_until="load")
     page.evaluate("()=>{const e=document.querySelector('article');if(e)e.scrollIntoView({block:'start'})}")
-    say(page, "I'm Joel. This is my Evaluator entry for Telegraph Hackathon Season Two. Telegraph ranks miners by "
+    say(page, ("I'm Joel. " if MODE == "captions" else "") + "This is my Evaluator entry for Telegraph Hackathon Season Two. Telegraph ranks miners by "
         "how good their answers are, and for judgment intents that ranking comes from a scoring adapter. An adapter "
         "is only as good as the examples it learns from and is tested on. I built those examples: 577 preference "
         "pairs and 7 truth sources, across eight intents. They are all live on the testnet.",
-        [None, None, scroll(page, 180), scroll(page, 200), scroll(page, 120)])
+        [None, None, scroll(page, 180), scroll(page, 200), scroll(page, 120)][MODE != "captions":])
 
     # Shot 2
     term(page, "head -1 evalpool/out/WEATHER_FORECAST_VERIFY_GENERAL.jsonl | python3 -m json.tool --no-ensure-ascii",
@@ -117,8 +138,11 @@ with sync_playwright() as p:
         "eight intents it is 584 rows, none rejected.")
 
     # Shot 6
-    page.goto(REPO + "/blob/main/evalpool/improve/RESULTS.md", wait_until="load")
-    page.wait_for_selector("article table")
+    for attempt in range(4):  # GitHub sometimes serves the page without the rendered file
+        page.goto(REPO + "/blob/main/evalpool/improve/RESULTS.md", wait_until="load")
+        if page.query_selector("article table") or MODE == "sentences":
+            break
+        page.wait_for_timeout(3000)
     to(page, heading("Results"))()
     say(page, "Does this material teach anything? I took Telegraph's own adapter kit, unchanged, trained it on "
         "part of my pairs and scored it on pairs it had never seen. Untrained it picks the better answer 53 percent "
@@ -135,5 +159,23 @@ with sync_playwright() as p:
         "not register an adapter, and the delivery-window pool still needs four more contributors. The repo is "
         "linked below. Thanks.", [None, scroll(page, 350), scroll(page, 350), scroll(page, 350)])
 
+
+
+if MODE == "sentences":
+    run(Dummy())
+    json.dump(SENT, sys.stdout)
+    sys.exit()
+
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    ctx = b.new_context(viewport={"width": W, "height": H}, record_video_dir="out",
+                        record_video_size={"width": W, "height": H})
+    page = ctx.new_page()
+    T0 = time.monotonic()
+    run(page)
     ctx.close()
     b.close()
+if MODE == "voice":
+    json.dump(STARTS, open("audio/starts.json", "w"))
