@@ -113,3 +113,7 @@ Followed the README on a fresh clone of the public repo with a throwaway key: im
 - Entry text: `notes/entry/ENTRY.md`. Video script: `notes/entry/VIDEO_SCRIPT.md`.
 - README corrected: it said every review verdict is in `verdicts.json`. That file is empty (the save bug in `evalpool/REVIEW_PROCEDURE.md`), and only the 120 live rows were reviewed in the app.
 - Still to do by Joel: star telegraphprotocol/bounties as joeljose, record the video, choose showcase permissions, submit the form.
+- Submit form (anjoman.ai/dashboard/submit, seen 2026-11-30): step 1 entry details, then Track 1 miners, Track 2 registered WASM modules only, Track 3 apps. No slot for material-only. Anjoman account wallet is 0x7AA1240bDCcb80Eb70df98c9063Bb91920cF5065, not our contributor address.
+- Discord #hackathon, 2026-11-30 04:43 to 04:44 UTC, Muhammad Talha (core team): a material-only Evaluator entry is valid and needs no adapter; where to file it without a WASM module is not confirmed yet and will come with an announcement. Until then: note the wallet used, keep links, IDs and eligibility evidence, prepare the 2 to 5 minute demo, how-to-run steps, a public-safe summary that does not expose protected test material, and the GitHub username that starred the bounties repo.
+- joeljose starred telegraphprotocol/bounties on 2026-11-30.
+- Open question: our public repo contains all 577 pairs. Half of each pool is the hidden test sample, so judges may see published pairs as exposed test material.
