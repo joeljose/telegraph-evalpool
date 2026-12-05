@@ -117,3 +117,10 @@ Followed the README on a fresh clone of the public repo with a throwaway key: im
 - Discord #hackathon, 2026-11-30 04:43 to 04:44 UTC, Muhammad Talha (core team): a material-only Evaluator entry is valid and needs no adapter; where to file it without a WASM module is not confirmed yet and will come with an announcement. Until then: note the wallet used, keep links, IDs and eligibility evidence, prepare the 2 to 5 minute demo, how-to-run steps, a public-safe summary that does not expose protected test material, and the GitHub username that starred the bounties repo.
 - joeljose starred telegraphprotocol/bounties on 2026-11-30.
 - Open question: our public repo contains all 577 pairs. Half of each pool is the hidden test sample, so judges may see published pairs as exposed test material.
+
+## 2026-12-05: deadline moved, form now has an eval material section
+
+- Announcements (Discord, 2026-12-03 and 2026-12-04): the official form opened on 2026-12-04 at https://anjoman.ai/dashboard/submit. Final development and submission deadline is Tuesday 2026-12-08 08:00 UTC. The form itself says submissions close Mon 2026-12-07 08:00 GMT. Work to the earlier one.
+- The form has a new "Eval material" section: "Pick any of the eval material rows you contributed. Every answer here is optional." It lists rows by the wallet of the logged-in Anjoman account.
+- Our Anjoman account wallet is 0x7AA1...5065, and the rows were signed by 0xeD75...1E92, so the section shows "No eval material contributed yet". The page says: "Registered miners, WASM modules or eval material with the script? Connect that same wallet and create an account here to see those registrations and make your submissions."
+- Nothing submitted yet. Demo video is made (two versions in ~/Videos), not uploaded. Entry text is in notes/entry/ENTRY.md.
