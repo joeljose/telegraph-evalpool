@@ -101,10 +101,11 @@ Anyone can try it or add material with Docker alone. The README has a four-step 
 
 Growth evidence:
 
-- Updates on three dates, each stating that I am entered in a prize contest:
+- Updates on four dates, each stating that I am entered in a prize contest:
   - 2026-11-05: https://x.com/joelk1jose/status/2118272099190210645
   - 2026-11-08: https://x.com/joelk1jose/status/2119323207245406608
   - 2026-11-10: https://x.com/joelk1jose/status/2120008032939815287
+  - 2026-12-06: https://x.com/joelk1jose/status/2129607401066438820 (posted after the form was submitted, so it is not in the form's link field)
 - Tutorial: the README of the repo above. I ran it myself on a fresh clone with a throwaway key on 2026-11-12.
 - Outside testing: one invited tester, `jeffreyjose07`, ran the tutorial at my request and reported four problems in https://github.com/joeljose/telegraph-evalpool/issues/1. All four were fixed the same day. His issue says he was asked, that the Docker images were already on his machine, and that he uploaded nothing, so count it as a light test.
 - Technical discussion: kit issue #8 and PR #10 above.
