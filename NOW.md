@@ -133,3 +133,10 @@ Followed the README on a fresh clone of the public repo with a throwaway key: im
 - Eval material section: all 584 rows ticked. Each row is its own entry with optional answers. Repo link on every row. Full answers (how to run, evidence, summary, growth links, video, missions from the bounty labels) on the first row of each of the 8 intents. Task and contract rows have no missions because they had no mission bounty.
 - Decision: pairs stay public in the repo and the entry says so.
 - Form deadline shown: Tue 2026-12-08 08:00 GMT.
+
+## 2026-12-06: submitted
+
+- All 584 eval material rows are submitted on https://anjoman.ai/dashboard/submit under the wallet account 0xeD75...1E92. "My submissions" lists 584 entries: weather 89, liquidity 82, corporate 62, delivery 80, question answering 91, crypto 60, contract 60, task 60.
+- One request with all 584 rows failed with "request entity too large" (reference c50b74cc), so the rows went in 8 batches, one per intent. Each batch returned "N submissions sent."
+- Each entry can be withdrawn from "My submissions". Nothing was withdrawn.
+- Not done: no adapter, no entry in the Miners, WASM or Apps tracks.
