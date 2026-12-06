@@ -16,7 +16,7 @@ Entry text for the Season II submission form (https://anjoman.ai/dashboard/hacka
 
 ## 2. Short demo
 
-Video link: https://youtu.be/jNNJNv4z9lw (unlisted, 3 min 4 s, synthetic voice narration; made by `notes/entry/record_video.py`)
+Video link: https://youtu.be/jNNJNv4z9lw (public, 3 min 4 s, synthetic voice narration; made by `notes/entry/record_video.py`)
 
 ## 3. How to run it
 

@@ -124,3 +124,12 @@ Followed the README on a fresh clone of the public repo with a throwaway key: im
 - The form has a new "Eval material" section: "Pick any of the eval material rows you contributed. Every answer here is optional." It lists rows by the wallet of the logged-in Anjoman account.
 - Our Anjoman account wallet is 0x7AA1...5065, and the rows were signed by 0xeD75...1E92, so the section shows "No eval material contributed yet". The page says: "Registered miners, WASM modules or eval material with the script? Connect that same wallet and create an account here to see those registrations and make your submissions."
 - Nothing submitted yet. Demo video is made (two versions in ~/Videos), not uploaded. Entry text is in notes/entry/ENTRY.md.
+
+## 2026-12-06: form filled, waiting for Joel to submit
+
+- Demo video: https://youtu.be/jNNJNv4z9lw (public, synthetic voice narration stated in the description).
+- Joel imported the contributor key into MetaMask himself and signed in to Anjoman with wallet 0xeD75...1E92 (a second Anjoman account; the email account uses 0x7AA1...5065).
+- Step 1 saved: project "Telegraph evaluation material (evalpool)", contact @joelk1jose on X, GitHub joeljose (the form confirmed the star), all five sharing boxes, buyer introductions agreed.
+- Eval material section: all 584 rows ticked. Each row is its own entry with optional answers. Repo link on every row. Full answers (how to run, evidence, summary, growth links, video, missions from the bounty labels) on the first row of each of the 8 intents. Task and contract rows have no missions because they had no mission bounty.
+- Decision: pairs stay public in the repo and the entry says so.
+- Form deadline shown: Tue 2026-12-08 08:00 GMT.
